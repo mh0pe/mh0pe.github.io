@@ -35,3 +35,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://mh0pe.github.io/sitemap.xml
+Sitemap: https://mh0pe.github.io/feed.xml

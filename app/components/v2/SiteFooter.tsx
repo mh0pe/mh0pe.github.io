@@ -152,6 +152,9 @@ export default function SiteFooter({
               <Arrow />
             </a>
           ))}
+          <a href="/feed.xml" type="application/rss+xml">
+            RSS feed<span className="visually-hidden">: new essays as they are published</span> <Arrow />
+          </a>
           <details className="site-footer__details">
             <summary>Go deeper</summary>
             <a href="/blog/">Writing <Arrow /></a>

@@ -62,6 +62,39 @@ test("the exported feed lists every article once, newest posting first, under it
   assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;|quot;|apos;)/, "every ampersand is escaped");
 });
 
+test("feed items carry each whole essay and its social card, and every footer links the feed", async () => {
+  const feed = await read("pages-dist/feed.xml");
+  assert.match(feed, /xmlns:content="http:\/\/purl\.org\/rss\/1\.0\/modules\/content\/"/);
+  assert.match(feed, /xmlns:media="http:\/\/search\.yahoo\.com\/mrss\/"/);
+  const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => item);
+  const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  for (const article of blogArticles) {
+    const url = origin + articlePath(article);
+    const item = items.find((candidate) => candidate.includes(`<link>${url}</link>`));
+    assert.ok(item, article.slug);
+    const content = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1];
+    assert.ok(content, article.slug);
+    for (const text of [article.overview, article.intro[0], article.takeaway, ...article.sections.map((section) => section.title)]) {
+      assert.ok(content.includes(escape(text)), `${article.slug}: ${text.slice(0, 40)}`);
+    }
+    assert.ok(content.includes(`<a href="${url}">`), article.slug);
+    const image = item.match(/<media:content url="([^"]+)" medium="image" type="image\/jpeg" width="1200" height="630"\/>/)?.[1];
+    assert.ok(image?.startsWith(`${origin}/social/`), article.slug);
+    await readFile(new URL(`pages-dist/${image.slice(origin.length + 1)}`, root));
+  }
+  assert.match(await read("pages-dist/robots.txt"), /^Sitemap: https:\/\/mh0pe\.github\.io\/feed\.xml$/m);
+
+  const catalog = await discoverExportCatalog(new URL("pages-dist/", root).pathname);
+  let footers = 0;
+  for (const { output } of catalog) {
+    const footer = (await read(`pages-dist/${output}`)).match(/<footer class="site-footer[\s\S]*?<\/footer>/)?.[0];
+    if (!footer) continue;
+    footers += 1;
+    assert.match(footer, /<a href="\/feed\.xml" type="application\/rss\+xml">RSS feed/, output);
+  }
+  assert.ok(footers >= 20, `${footers} pages carry the site footer`);
+});
+
 test("every exported page advertises the feed and the four owned profiles", async () => {
   const catalog = await discoverExportCatalog(new URL("pages-dist/", root).pathname);
   assert.ok(catalog.length >= 30);

@@ -19,6 +19,48 @@ function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+// Feed readers show the whole essay: its prose, step lists and sources, from
+// the same catalog the page renders. The illustrations stay on the page.
+export function feedContent(article) {
+  const url = socialOrigin + articlePath(article);
+  const paragraphs = (texts) => texts.map((text) => `<p>${escapeHtml(text)}</p>`);
+  const sources = article.sources.map((source) => (
+    `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a>` +
+    `${source.note ? ` — ${escapeHtml(source.note)}` : ""}</li>`
+  ));
+  return [
+    `<p><em>${escapeHtml(article.overview)}</em></p>`,
+    ...paragraphs(article.intro),
+    ...article.sections.flatMap((section) => [
+      `<h2>${escapeHtml(section.title)}</h2>`,
+      ...paragraphs(section.paragraphs),
+      ...(section.detail
+        ? [
+            `<p><strong>${escapeHtml(section.detail.title)}</strong></p>`,
+            `<ol>${section.detail.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`,
+            `<p>${escapeHtml(section.detail.caption)}</p>`,
+          ]
+        : []),
+    ]),
+    "<h2>What I take from it</h2>",
+    `<p>${escapeHtml(article.takeaway)}</p>`,
+    ...(sources.length ? ["<h2>Code and further reading</h2>", `<ul>${sources.join("")}</ul>`] : []),
+    `<p><a href="${escapeHtml(url)}">Read the illustrated essay on mh0pe.github.io</a></p>`,
+  ].join("\n");
+}
+
+function cdata(value) {
+  return `<![CDATA[${value.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
+}
+
 // The feed uses each article's document title, the same descriptive title a
 // reader sees in a browser tab or a search result, rather than its essay line.
 export function feedItemTitle(article) {
@@ -59,15 +101,17 @@ export function renderFeed(articles = blogArticles) {
       `      <link>${escapeXml(url)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
       `      <description>${escapeXml(article.deck)}</description>`,
+      `      <content:encoded>${cdata(feedContent(article))}</content:encoded>`,
       `      <pubDate>${feedDate(articleDates(article.slug).published)}</pubDate>`,
       `      <dc:creator>${escapeXml(author)}</dc:creator>`,
       ...categories,
+      `      <media:content url="${socialOrigin}/social/${socialPage(articlePath(article)).image}.jpg" medium="image" type="image/jpeg" width="1200" height="630"/>`,
       "    </item>",
     ].join("\n");
   });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">',
     "  <channel>",
     `    <title>${escapeXml(feedTitle)}</title>`,
     `    <link>${socialOrigin}/blog/</link>`,

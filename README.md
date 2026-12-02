@@ -43,8 +43,10 @@ adequate free space for both the build and the test suite.
 Search engines and feed readers find the site through four files at its root:
 `robots.txt`, `sitemap.xml`, `llms.txt`, and `feed.xml`. The feed is generated
 from the article catalog by `tools/build-feed.mjs` during every build and is
-not committed. Every page links to it and carries `rel="me"` links to the same
-four profiles the Person schema lists.
+not committed. Each item carries the whole essay in `content:encoded` and its
+social card as `media:content`. Every page links to the feed from its head and
+its footer, `robots.txt` lists it as a second sitemap, and every page carries
+`rel="me"` links to the same profiles the Person schema lists.
 
 After each deployment the workflow runs `tools/notify-indexnow.mjs`, which
 tells IndexNow (Bing and the other participating search engines) about any URL

@@ -34,7 +34,7 @@ export function contributionRecords(graph: ContributionGraph) {
 }
 
 function RecordLink({ node, kind, children }: { node: ContributionGraphNode; kind: string; children: ReactNode }) {
-  return <a className="source-records__link" href={node.href} data-source-kind={kind} data-source-id={node.id} target="_blank" rel="noreferrer">{children}<span className="source-records__arrow" aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span></a>;
+  return <a className="source-records__link" href={node.href} data-source-kind={kind} data-source-id={node.id} target="_blank" rel="noopener">{children}<span className="source-records__arrow" aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span></a>;
 }
 
 export default function ProjectLineageField({ caseStudy, compact = false, inlineSources = false }: {

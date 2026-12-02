@@ -15,6 +15,41 @@ export function StructuredData({ value }: { readonly value: unknown }) {
   );
 }
 
+/**
+ * One breadcrumb vocabulary for every page, matching the primary navigation, so
+ * Search Console and the results page show the same trail everywhere:
+ * Home › Work › …, Home › Writing › …, Home › Evidence, and so on.
+ */
+export const breadcrumbLabels = {
+  work: "Work",
+  blog: "Writing",
+  proof: "Evidence",
+  decisions: "Decisions",
+  method: "Philosophy",
+  capabilities: "Capabilities",
+  models: "Models",
+  about: "Experience",
+  credentials: "Credentials",
+} as const;
+
+export type BreadcrumbSection = keyof typeof breadcrumbLabels;
+
+export function breadcrumbList(trail: readonly { readonly name: string; readonly path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.path, `${siteUrl}/`).toString(),
+    })),
+  };
+}
+
+export function sectionBreadcrumb(section: BreadcrumbSection) {
+  return { name: breadcrumbLabels[section], path: `/${section}/` };
+}
+
 export function ProfilePageData() {
   return (
     <StructuredData
@@ -36,23 +71,30 @@ export function CollectionPageData({
   path,
   name,
   description,
+  section,
 }: {
   readonly path: string;
   readonly name: string;
   readonly description: string;
+  readonly section: BreadcrumbSection;
 }) {
   const url = new URL(path, `${siteUrl}/`).toString();
   return (
     <StructuredData
       value={{
         "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "@id": `${url}#collection`,
-        url,
-        name,
-        description,
-        author: { "@id": personId },
-        image: socialImageData(path), mainEntityOfPage: url,
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": `${url}#collection`,
+            url,
+            name,
+            description,
+            author: { "@id": personId },
+            image: socialImageData(path), mainEntityOfPage: url,
+          },
+          breadcrumbList([sectionBreadcrumb(section)]),
+        ],
       }}
     />
   );
@@ -97,11 +139,13 @@ export function CaseStudyData({
   title,
   description,
   sources,
+  mentions = [],
 }: {
   readonly path: string;
   readonly title: string;
   readonly description: string;
   readonly sources: readonly string[];
+  readonly mentions?: readonly unknown[];
 }) {
   const url = new URL(path, `${siteUrl}/`).toString();
   return (
@@ -118,16 +162,10 @@ export function CaseStudyData({
             image: socialImageData(path), mainEntityOfPage: url,
             author: { "@id": personId },
             citation: sources,
+            ...(mentions.length ? { mentions } : {}),
             isPartOf: { "@id": `${siteUrl}/work/#collection` },
           },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-              { "@type": "ListItem", position: 2, name: "Work", item: `${siteUrl}/work/` },
-              { "@type": "ListItem", position: 3, name: title, item: url },
-            ],
-          },
+          breadcrumbList([sectionBreadcrumb("work"), { name: title, path }]),
         ],
       }}
     />

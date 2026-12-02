@@ -62,7 +62,7 @@ export default function HomePage() {
             <p className="landing-lead">I help teams make AI, security, and cloud platforms work together at enterprise scale.</p>
             <div className="landing-actions">
               <a className="hope-button hope-button--primary" href="#work">Explore my work</a>
-              <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noreferrer">Talk with me on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
+              <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Talk with me on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
             </div>
             <p className="landing-opening__examples">From <a href="/blog/one-definition-many-agent-tools/">one shared definition across fifteen coding tools</a> to <a href="/work/nix-windows/">native Windows builds in Nix</a>.</p>
           </div>
@@ -181,7 +181,7 @@ export default function HomePage() {
                 <p className="landing-label">Experience</p>
                 <h2 id="experience-title">Different environments.<br />A wider perspective.</h2>
                 <p>My work spans cloud platforms, financial systems, consumer products, mobility, and media. Each brings a different set of constraints, and a different reason to get the architecture right.</p>
-                <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noreferrer">Talk with me about an architecture role on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
+                <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Talk with me about an architecture role on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
               </div>
             </div>
             <h3 className="landing-employers-title">Organizations where I have worked</h3>
@@ -221,7 +221,7 @@ export default function HomePage() {
                 <ul className="landing-credential-gallery">
                   {category.credentials.map((credential) => (
                     <li key={credential.id}>
-                      <a href={credential.href} target="_blank" rel="noreferrer">
+                      <a href={credential.href} target="_blank" rel="noopener">
                         {/* Badge files are preoptimized; avoid synthetic responsive variants of the same file. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={credential.image} alt="" width={128} height={128} loading="lazy" decoding="async" />

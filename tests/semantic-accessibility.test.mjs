@@ -173,7 +173,7 @@ test("all landing credentials use visible named category galleries without discl
   assert.match(section, /<h3 id=\{`badges-\$\{category\.id\}`\}>\{category\.label\}<\/h3>/);
   assert.match(section, /<ul className="landing-credential-gallery">/);
   assert.match(section, /category\.credentials\.map\(\(credential\)/);
-  assert.match(section, /<a href=\{credential\.href\} target="_blank" rel="noreferrer">/);
+  assert.match(section, /<a href=\{credential\.href\} target="_blank" rel="noopener">/);
   assert.match(section, /<img src=\{credential\.image\} alt=""[^>]*loading="lazy"[^>]*decoding="async"/);
   assert.match(section, /<strong>\{credential\.name\}<\/strong>/);
   assert.match(section, /Earned \{credential\.issued\}/);

@@ -44,12 +44,12 @@ export function SourceTrailDetails({ trail, label }: {
   return <details className="article-implementation">
     <summary>Explore this change<span className="visually-hidden">: {label}</span></summary>
     {trail.commits.length ? <><p>Selected changes</p><ul>{trail.commits.map(commit => <li key={commit.sha}>
-      <a href={commit.href} target="_blank" rel="noreferrer">{commit.label}<span className="visually-hidden">, opens in a new tab</span></a>
+      <a href={commit.href} target="_blank" rel="noopener">{commit.label}<span className="visually-hidden">, opens in a new tab</span></a>
     </li>)}</ul></> : null}
     {trail.files.length ? <><p>Inside the implementation</p><ul>{trail.files.map(file => <li key={file.path}>
-      <a href={file.href} target="_blank" rel="noreferrer">{file.path.split("/").at(-1)}<span className="visually-hidden">, {file.path}, opens in a new tab</span></a>
+      <a href={file.href} target="_blank" rel="noopener">{file.path.split("/").at(-1)}<span className="visually-hidden">, {file.path}, opens in a new tab</span></a>
     </li>)}</ul></> : null}
-    <a href={trail.allChangesHref} target="_blank" rel="noreferrer">See all changes on GitHub<span className="visually-hidden">, opens in a new tab</span></a>
+    <a href={trail.allChangesHref} target="_blank" rel="noopener">See all changes on GitHub<span className="visually-hidden">, opens in a new tab</span></a>
   </details>;
 }
 

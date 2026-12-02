@@ -888,7 +888,7 @@ export function ContributionConstellation({
                     <a
                       href={link.href}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener"
                       key={link.href}
                     >
                       {link.label}
@@ -1068,7 +1068,7 @@ export function ContributionConstellation({
                                   <a
                                     href={link.href}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener"
                                     key={link.href}
                                   >
                                     {link.label}

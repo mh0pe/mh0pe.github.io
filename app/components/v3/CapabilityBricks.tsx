@@ -89,7 +89,7 @@ export default function CapabilityBricks() {
                 <section className="cap-change" data-change={index} key={change.id} aria-labelledby={`cap-${change.id}`}>
                   <header className="cap-change__intro"><h3 id={`cap-${change.id}`}>{change.title}</h3><p>{change.meaning}</p></header>
                   <CapabilityScene change={change} color={index} />
-                  <a className="cap-source" href={change.href} target="_blank" rel="noreferrer">Read this contribution on GitHub <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a>
+                  <a className="cap-source" href={change.href} target="_blank" rel="noopener">Read this contribution on GitHub <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a>
                 </section>
               ))}
             </div>

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-css-tags -- Native links and stylesheet preserve the non-hydrated static article export. */
 import { articlePath, relatedArticles, topicFor, type BlogArticle } from "../../data/blog";
-import { StructuredData } from "../v2/StructuredData";
+import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../v2/StructuredData";
 import { RouteFrame } from "../v2/RouteFrame";
 import { artFor, artStyle } from "../../data/article-art";
 import { StoryStage } from "@/app/components/blog/StoryStage";
@@ -10,6 +10,8 @@ import { socialImageData } from "@/app/data/social";
 import { articleDates, formatDay, formatWorkRange, modifiedDate, workCoverage } from "@/app/data/article-dates";
 import ArticleSourceTrail from "./ArticleSourceTrail";
 import { ArtDrawing } from "./EditorialArt";
+import { articleLinkedInThreads } from "@/app/data/linkedin-writing";
+import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 
 const site = "https://mh0pe.github.io";
 
@@ -22,6 +24,8 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
   const url = site + articlePath(article);
   const dates = articleDates(article.slug);
   const coverage = workCoverage(dates.work);
+  const linkedinThreads = articleLinkedInThreads[article.slug] ?? [];
+  const mentions = linkedinMentions(linkedinThreads);
   return (
     <RouteFrame current="blog">
       {/* React places these in the document head. Vinext's current metadata
@@ -41,15 +45,12 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             isPartOf: { "@id": site + "/blog/#journal" }, articleSection: topic.label,
             keywords: article.tags, citation: article.sources.map((source) => source.href),
             ...(article.linkedinPost ? { discussionUrl: article.linkedinPost.href } : {}),
+            ...(mentions.length ? { mentions } : {}),
           },
-          { "@type": "BreadcrumbList", itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
-            { "@type": "ListItem", position: 2, name: "Writing", item: site + "/blog/" },
-            { "@type": "ListItem", position: 3, name: article.title, item: url },
-          ] },
+          breadcrumbList([sectionBreadcrumb("blog"), { name: article.title, path: articlePath(article) }]),
         ],
       }} />
-      <link rel="stylesheet" href="/living-feature.css?v=20261007-living-feature" precedence="living-feature" />
+      <link rel="stylesheet" href="/living-feature.css?v=20261202-linkedin-threads" precedence="living-feature" />
       <link rel="stylesheet" href="/article-mobile-labels.css" precedence="article-mobile-labels" />
       <script data-static-runtime="article-scroll" src="/article-scroll.js?v=20261007-living-feature" defer />
       <article className="journal article-page" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
@@ -112,10 +113,13 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 {section.detail ? <details className="article-implementation"><summary>{section.detail.title}</summary>
                   <ol>{section.detail.steps.map((item) => <li key={item}>{item}</li>)}</ol><p>{section.detail.caption}</p>
                 </details> : null}
+                {linkedinThreads.filter((thread) => thread.at === section.id).map((thread, index) => (
+                  <LinkedInThreadText thread={thread} className="article-linkedin" key={section.id + "-linkedin-" + index} />
+                ))}
                 {otherSources?.length ? <ul className="article-section__sources" aria-label={"Related code for " + section.title}>
                   {otherSources.map((id) => {
                     const source = article.sources.find((entry) => entry.id === id)!;
-                    return <li key={id}><a href={source.href} target="_blank" rel="noreferrer">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a></li>;
+                    return <li key={id}><a href={source.href} target="_blank" rel="noopener">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a></li>;
                   })}
                 </ul> : null}
               </section>
@@ -127,6 +131,9 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             <section className="article-takeaway" id="takeaway" aria-labelledby="takeaway-title">
               <h2 id="takeaway-title">What I take from it</h2>
               <p>{article.takeaway}</p>
+              {linkedinThreads.filter((thread) => thread.at === "takeaway").map((thread, index) => (
+                <LinkedInThreadText thread={thread} className="article-linkedin" key={"takeaway-linkedin-" + index} />
+              ))}
             </section>
           </div>
         </div>
@@ -135,12 +142,12 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               <h2 id="sources-title">Code and further reading</h2>
               <ul>{article.sources.map((source) => (
                 <li id={"source-" + source.id} key={source.id}>
-                  <a href={source.href} target="_blank" rel="noreferrer">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a>
+                  <a href={source.href} target="_blank" rel="noopener">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a>
                   {source.note ? <p>{source.note}</p> : null}
                   {article.slug === "workspace-security" ? <ArticleSourceTrail sourceHref={source.href} label={source.label} /> : null}
                 </li>
               ))}</ul>
-              {article.linkedinPost ? <a className="article-discussion" href={article.linkedinPost.href} target="_blank" rel="noreferrer">{article.linkedinPost.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a> : null}
+              {article.linkedinPost ? <a className="article-discussion" href={article.linkedinPost.href} target="_blank" rel="noopener">{article.linkedinPost.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a> : null}
               {article.relatedCase ? <a className="article-case-link" href={article.relatedCase.href}>{article.relatedCase.label} <span aria-hidden="true">→</span></a> : null}
             </section>
         </div>

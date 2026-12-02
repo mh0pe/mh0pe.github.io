@@ -21,7 +21,7 @@ function LearningOverview() {
         <p className="micro-label">Learning across disciplines</p>
         <h2 id="credential-overview-title">A wider view of the system.</h2>
         <p>Security, architecture, AI, and infrastructure are connected disciplines. This is the learning I bring to those connections.</p>
-        <a className="hope-text-link" href="https://www.credly.com/users/madisonhsteiner" target="_blank" rel="noreferrer">
+        <a className="hope-text-link" href="https://www.credly.com/users/madisonhsteiner" target="_blank" rel="noopener">
           View Madison&apos;s Credly profile<span className="visually-hidden">, opens in a new tab</span> <Arrow />
         </a>
       </div>
@@ -115,7 +115,7 @@ export default function CredentialsPage() {
                             className="credential-card__verify"
                             href={item.href}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener"
                             aria-label={`Verify on Credly: ${item.name}, opens in a new tab`}
                           >
                             Verify on Credly <Arrow />

@@ -100,7 +100,7 @@ test("renders 25 source-linked credentials without lifecycle claims", async () =
 
   for (const link of html.matchAll(/<a class="credential-card__verify"[^>]+>/g)) {
     assert.match(link[0], /target="_blank"/);
-    assert.match(link[0], /rel="noreferrer"/);
+    assert.match(link[0], /rel="noopener"/);
   }
 
   for (const item of records) {

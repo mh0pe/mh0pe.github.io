@@ -7,6 +7,8 @@ import { architectureAreas } from "../../data/architecture-atlas";
 import { AtlasMark, ContributionScene } from "../v3/LivingArchitecture";
 import { ashEngineeringNotes } from "../../data/recent-public-notes";
 import { PublicEngineeringNotes } from "./PublicEngineeringNotes";
+import { caseStudyLinkedInThreads } from "../../data/linkedin-writing";
+import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 
 const stageActions = {
   Pressure: "See the starting point",
@@ -26,6 +28,8 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
   const sourceUrls = [...new Set(
     [...caseStudy.claims, ...engineeringNotes].flatMap((claim) => claim.sourceIds.map((sourceId) => publicSources[sourceId].href)),
   )];
+  const linkedinThread = caseStudyLinkedInThreads[caseStudy.id];
+  const mentions = linkedinMentions(linkedinThread ? [linkedinThread] : []);
 
   return (
     <RouteFrame current="work" motif="case-study">
@@ -34,6 +38,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
         title={caseStudy.title}
         description={caseStudy.plainResult}
         sources={sourceUrls}
+        mentions={mentions}
       />
       <article className="case-study" data-area={layer?.id}>
         {layer ? <>
@@ -48,9 +53,9 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               <span>WORK</span>
             </div>
             <div className="case-hero__body">
-              <p className="section-code case-breadcrumb">
-                <a href="/work/">Selected work</a> <span aria-hidden="true">/</span> {caseStudy.family}
-              </p>
+              <nav className="section-code case-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/work/">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">{caseStudy.family}</span>
+              </nav>
               <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>
               <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>
               <p className="case-hero__result">{caseStudy.operatingResult}</p>
@@ -143,6 +148,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               <div>
                 <h2 id="case-source-title">Inspect the work behind the result.</h2>
                 <p>Open the working code, review discussions, exact changes, and documentation behind each part.</p>
+                {linkedinThread ? <LinkedInThreadText thread={linkedinThread} className="case-linkedin" /> : null}
               </div>
             </div>
             <div className="claim-ledger-grid">

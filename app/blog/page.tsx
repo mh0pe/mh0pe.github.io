@@ -2,7 +2,7 @@
 import { ArtDrawing, EditorialBeat } from "../components/blog/EditorialArt";
 import { artFor, artStyle } from "../data/article-art";
 import { RouteFrame } from "../components/v2/RouteFrame";
-import { StructuredData } from "../components/v2/StructuredData";
+import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../components/v2/StructuredData";
 import { articleBySlug, articlePath, blogArticles, blogTopics, legacyEntryPoints } from "../data/blog";
 import { routeMetadata } from "../data/route-metadata";
 import { socialImageData } from "../data/social";
@@ -19,11 +19,17 @@ export default function BlogPage() {
   return (
     <RouteFrame current="blog">
       <StructuredData value={{
-        "@context": "https://schema.org", "@type": "Blog", "@id": "https://mh0pe.github.io/blog/#journal",
-        url: "https://mh0pe.github.io/blog/", name: "Notes from the work",
-        image: socialImageData("/blog/"), mainEntityOfPage: "https://mh0pe.github.io/blog/",
-        author: { "@id": "https://mh0pe.github.io/#madison-hope-steiner" },
-        blogPost: blogArticles.map((article) => ({ "@type": "BlogPosting", headline: article.title, url: "https://mh0pe.github.io" + articlePath(article) })),
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog", "@id": "https://mh0pe.github.io/blog/#journal",
+            url: "https://mh0pe.github.io/blog/", name: "Notes from the work",
+            image: socialImageData("/blog/"), mainEntityOfPage: "https://mh0pe.github.io/blog/",
+            author: { "@id": "https://mh0pe.github.io/#madison-hope-steiner" },
+            blogPost: blogArticles.map((article) => ({ "@type": "BlogPosting", headline: article.title, url: "https://mh0pe.github.io" + articlePath(article) })),
+          },
+          breadcrumbList([sectionBreadcrumb("blog")]),
+        ],
       }} />
       <div className="journal journal-index" data-journal>
         <div className="shell journal-masthead"><span>Ideas in practice</span><span>By Madison Hope Steiner</span></div>

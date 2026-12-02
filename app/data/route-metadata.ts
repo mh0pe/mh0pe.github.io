@@ -16,7 +16,7 @@ export function routeMetadata(pathname: string, title: string, description: stri
       description,
       type: "website",
       url: canonical,
-      siteName: "Madison Hope Steiner | Open-Source Systems Portfolio",
+      siteName: "Madison Hope Steiner",
       locale: "en_US",
       images: [socialImage],
     },

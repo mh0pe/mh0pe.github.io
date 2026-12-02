@@ -49,7 +49,12 @@ export function RouteFrame({
         data-motif={routeMotif}
       >
         {collection ? (
-          <CollectionPageData path={collection[0]} name={collection[1]} description={collection[2]} />
+          <CollectionPageData
+            path={collection[0]}
+            name={collection[1]}
+            description={collection[2]}
+            section={collectionKey as keyof typeof routeCollections}
+          />
         ) : null}
         {children}
       </main>

@@ -354,7 +354,7 @@ export function ContributionCardPlayer({
           <a
             href={activeItem.href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             aria-label={`Open ${entityLabel(activeItem.kind)} source for ${activeItem.label} (opens in a new tab)`}
           >
             Open source

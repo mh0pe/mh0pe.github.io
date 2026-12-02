@@ -26,7 +26,7 @@ function NavigationLinks({ current, activeSection }: { readonly current?: string
           className={item.key === "connect" ? "primary-nav__conversation" : undefined}
           data-active-section={activeKey === item.key ? "true" : undefined}
           target={item.key === "connect" ? "_blank" : undefined}
-          rel={item.key === "connect" ? "noreferrer" : undefined}
+          rel={item.key === "connect" ? "noopener" : undefined}
         >
           {item.label}
           {activeKey === item.key ? <span className="visually-hidden">, current section</span> : null}

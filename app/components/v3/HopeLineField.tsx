@@ -361,7 +361,7 @@ function NodeLinkList({
       {nodes.map((node, index) => (
         <span key={node.id}>
           {index > 0 ? <span aria-hidden="true"> · </span> : null}
-          <a href={node.href} target="_blank" rel="noreferrer">
+          <a href={node.href} target="_blank" rel="noopener">
             {usePath ? (node.path ?? node.label) : node.label}
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
@@ -789,7 +789,7 @@ export default function HopeLineField({ compact = false }: { readonly compact?: 
                     className="source-link hope-line__source-link"
                     href={project.source.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener"
                   >
                     <span className="source-link__label">
                       Public work: {project.source.label}

@@ -1044,7 +1044,7 @@ export function ContributionStoryRail({
                 <a
                   href={beat.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   aria-label={`Open on GitHub: ${beat.label} (opens in a new tab)`}
                 >
                   Open on GitHub <span aria-hidden="true">↗</span>
@@ -1100,7 +1100,7 @@ export function ContributionStoryRail({
                       <a
                         href={inspectedGraphNode.href}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         aria-label={`Open source for ${inspectedGraphNode.path ?? inspectedGraphNode.label} on GitHub (opens in a new tab)`}
                       >
                         Open source <span aria-hidden="true">↗</span>
@@ -1128,7 +1128,7 @@ export function ContributionStoryRail({
                           <a
                             href={file.href}
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel="noopener"
                             data-status={file.status ?? "modified"}
                             onPointerEnter={() => {
                               setListHighlightedNodeId(file.id);

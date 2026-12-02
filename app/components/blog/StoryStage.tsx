@@ -45,7 +45,7 @@ export function StoryStage({ story, moment, rail = false, sources = [] }: { stor
             {entry.sourceIds.map(sourceId => {
               const source = sources.find(item => item.id === sourceId);
               if (!source) throw new Error("Missing story source: " + story + "/" + sourceId);
-              return <li key={sourceId}><a href={source.href} target="_blank" rel="noreferrer">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a></li>;
+              return <li key={sourceId}><a href={source.href} target="_blank" rel="noopener">{source.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a></li>;
             })}
           </ul>)}
         </div> : null}

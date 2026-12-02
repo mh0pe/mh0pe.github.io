@@ -42,7 +42,7 @@ export function SourceLink({
       className={["source-link", className].filter(Boolean).join(" ")}
       href={source.href}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener"
       data-proof-kind={source.kind}
     >
       <span className="source-link__label">{children ?? source.label}</span>

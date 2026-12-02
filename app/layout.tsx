@@ -6,7 +6,10 @@ import { socialImageFor } from "./data/social";
 const title = "Madison Hope Steiner | Principal AI Architect";
 const description =
   "Principal AI Architect Madison Hope Steiner (mh0pe, awsmadi) helps teams govern, ship, and scale AI, security, cloud, and developer systems.";
-const siteName = "Madison Hope Steiner | Open-Source Systems Portfolio";
+// Google picks the SERP site name from WebSite.name and og:site_name, so both
+// stay the plain personal name (a long tagline made Google fall back to "GitHub").
+const siteName = "Madison Hope Steiner";
+const siteAlternateNames = ["Madison Steiner", "mh0pe"] as const;
 const canonicalUrl = "https://mh0pe.github.io/";
 const profileUrls = [
   "https://github.com/mh0pe",
@@ -54,6 +57,7 @@ const structuredData = {
       "@id": `${canonicalUrl}#website`,
       url: canonicalUrl,
       name: siteName,
+      alternateName: siteAlternateNames,
       description,
       author: { "@id": `${canonicalUrl}#madison-hope-steiner` },
       publisher: { "@id": `${canonicalUrl}#madison-hope-steiner` },
@@ -181,7 +185,9 @@ export default function RootLayout({
           httpEquiv="Content-Security-Policy"
           content="default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
         />
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        {/* Outbound links always carry the full referring page (HTTPS → HTTPS), so
+            LinkedIn, GitHub and other destinations can see which page sent the visit. */}
+        <meta name="referrer" content="no-referrer-when-downgrade" />
         <script
           data-static-runtime="theme-bootstrap"
           dangerouslySetInnerHTML={{ __html: themeBootstrap }}

@@ -22,7 +22,7 @@ test("source records have readable destinations without invented source-flow geo
       assert.equal((html.match(/data-source-kind="change"/g) ?? []).length, 2);
       for (const [link] of html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
         assert.match(link, /target="_blank"/);
-        assert.match(link, /rel="noreferrer"/);
+        assert.match(link, /rel="noopener"/);
         assert.match(link, /opens in a new tab/);
       }
       // Reviewed changes are visible outside any implementation disclosure.

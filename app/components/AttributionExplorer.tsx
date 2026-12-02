@@ -207,7 +207,7 @@ export function EvidenceItem({
   if (compact) {
     return (
       <div className="attribution-evidence-compact">
-        <a href={commit.url} target="_blank" rel="noreferrer">
+        <a href={commit.url} target="_blank" rel="noopener">
           <span>{commit.repository}</span>
           <span aria-hidden="true"> / </span>
           <code>{commit.sha.slice(0, 7)}</code>
@@ -226,7 +226,7 @@ export function EvidenceItem({
           <a
             href={pullRequest.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             key={pullRequest.url}
           >
             {pullRequestLabel(pullRequest.url, pullRequest.number)}
@@ -255,7 +255,7 @@ export function EvidenceItem({
         {scope === "code" ? "code" : "text"} additions · {deliverySurface}
       </p>
       <div className="attribution-evidence-links">
-        <a href={commit.url} target="_blank" rel="noreferrer">
+        <a href={commit.url} target="_blank" rel="noopener">
           Open code change
           <span className="visually-hidden">
             {` in ${commit.repository}, ${commit.sha.slice(0, 7)} (opens in a new tab)`}
@@ -266,7 +266,7 @@ export function EvidenceItem({
           <a
             href={pullRequest.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             key={pullRequest.url}
           >
             {pullRequestLabel(pullRequest.url, pullRequest.number)}

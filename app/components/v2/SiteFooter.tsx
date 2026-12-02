@@ -125,7 +125,7 @@ export default function SiteFooter({
         <p className="site-footer__statement">
           Let&apos;s talk about what you&apos;re building.
         </p>
-        <a className="text-action" href={publicSources.linkedinMadison.href} target="_blank" rel="noreferrer">
+        <a className="text-action" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">
           Connect on LinkedIn<span className="visually-hidden">, opens in a new tab</span> <Arrow />
         </a>
       </div>
@@ -136,7 +136,7 @@ export default function SiteFooter({
         </div>
         <nav aria-label="Explore the portfolio">
           {landingNavigation.map((item) => (
-            <a href={item.href} key={item.key} target={item.key === "connect" ? "_blank" : undefined} rel={item.key === "connect" ? "noreferrer" : undefined}>{item.label}{item.key === "connect" ? <span className="visually-hidden">, opens in a new tab</span> : null} <Arrow /></a>
+            <a href={item.href} key={item.key} target={item.key === "connect" ? "_blank" : undefined} rel={item.key === "connect" ? "noopener" : undefined}>{item.label}{item.key === "connect" ? <span className="visually-hidden">, opens in a new tab</span> : null} <Arrow /></a>
           ))}
         </nav>
         <nav aria-label="Profiles and source">
@@ -144,7 +144,7 @@ export default function SiteFooter({
             <a
               href={profile.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener"
               key={profile.id}
             >
               {profile.display}

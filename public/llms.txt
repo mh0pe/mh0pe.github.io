@@ -42,6 +42,12 @@ Madison Hope Steiner, also known on GitHub as mh0pe and awsmadi, makes difficult
 - Give agent tools clear input and session boundaries: https://mh0pe.github.io/blog/aws-labs-mcp/
 - Make cloud development feedback more useful: https://mh0pe.github.io/blog/cloud-runtime/
 
+## Markdown versions
+
+- Every page above is also published as Markdown at its URL with index.html.md appended, for example https://mh0pe.github.io/blog/zero-findings/index.html.md
+- The whole site in one Markdown file: https://mh0pe.github.io/llms-full.txt
+- Content signals (robots.txt): search=yes, ai-input=yes, ai-train=yes
+
 ## Public profiles
 
 - GitHub, mh0pe: https://github.com/mh0pe

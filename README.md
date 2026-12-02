@@ -53,6 +53,25 @@ with `indexnow_all` checked. The key in `public/c6fb7dcb476b90e27fced94d329d965d
 is public by design; search engines read it to confirm the request came from
 this site.
 
+`robots.txt` grants every Content Signal (`search`, `ai-input`, `ai-train`).
+The export also writes a Markdown version of every route next to its HTML, at
+the page URL with `index.html.md` appended, links it from the page head as
+`rel="alternate" type="text/markdown"`, and collects the canonical pages in
+`llms-full.txt`. GitHub Pages cannot vary a response on the `Accept` header,
+so agents find the Markdown through those links and `llms.txt`.
+
+## Analytics
+
+The export bundles `posthog-js` into two same-origin scripts: a small
+`/analytics.js` runtime on every page, which wires the custom events in
+`app/components/analytics-entry.ts`, and the content-named SDK it loads after
+the page's own scripts. It reports only from the production origin and keeps
+visitors and sessions in a first-party cookie. Set `VITE_POSTHOG_PROJECT_TOKEN`
+and `VITE_POSTHOG_HOST` in the environment or an ignored `.env` file (see
+`.env.example`); without them a local export leaves analytics out. The Pages
+workflow sets both, and the content security policy allows only PostHog's US
+ingestion and asset hosts.
+
 ## Article dates
 
 `app/data/article-dates.json` holds three dates for each article, and each

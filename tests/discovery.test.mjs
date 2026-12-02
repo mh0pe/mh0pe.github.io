@@ -69,10 +69,14 @@ test("every exported page advertises the feed and the four owned profiles", asyn
     const html = await read(`pages-dist/${output}`);
     const head = html.slice(0, html.indexOf("</head>"));
     const links = [...head.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag);
-    const feeds = links.filter((tag) => /\brel="alternate"/.test(tag));
+    const alternates = links.filter((tag) => /\brel="alternate"/.test(tag));
+    const feeds = alternates.filter((tag) => /type="application\/rss\+xml"/.test(tag));
     assert.equal(feeds.length, 1, output);
-    assert.match(feeds[0], /type="application\/rss\+xml"/);
     assert.match(feeds[0], /href="\/feed\.xml"/);
+    // Every route also offers its Markdown version; the standalone 404 has none.
+    const markdown = alternates.filter((tag) => /type="text\/markdown"/.test(tag));
+    assert.equal(markdown.length, output === "404.html" ? 0 : 1, output);
+    assert.equal(alternates.length, feeds.length + markdown.length, output);
     const me = links.filter((tag) => /\brel="me"/.test(tag)).map((tag) => tag.match(/href="([^"]+)"/)[1]);
     assert.deepEqual(me, profiles, output);
   }

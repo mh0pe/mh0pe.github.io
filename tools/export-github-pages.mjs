@@ -12,6 +12,19 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { compactExportedStylesheets, sharedStylesheets } from "./export-stylesheets.mjs";
 import { createRuntimeAssetPinner } from "./export-runtime-assets.mjs";
+import {
+  assertPolicyAllowsAnalytics,
+  buildAnalyticsScripts,
+  injectAnalytics,
+  readAnalyticsConfig,
+} from "./export-analytics.mjs";
+import {
+  addMarkdownAlternate,
+  htmlToMarkdown,
+  llmsFull,
+  markdownHref,
+  markdownOutput,
+} from "./export-markdown.mjs";
 import { stageAndPromoteDirectory } from "./staged-directory.mjs";
 import { validateAttributionTransportFiles } from "./build-attribution-transport.mjs";
 import attributionTransport from "../app/data/attribution-transport.json" with { type: "json" };
@@ -26,6 +39,12 @@ const clientDirectory = resolve(projectRoot, "dist/client");
 const acceptedOutputDirectory = resolve(projectRoot, "pages-dist");
 let outputDirectory = acceptedOutputDirectory;
 const NOT_FOUND_TITLE = "Page not found | Madison Hope Steiner";
+const SITE_AUTHOR = "Madison Hope Steiner";
+const SITE_NAME = "Madison Hope Steiner | Principal AI Architect";
+// Mirrors the meta policy in app/layout.tsx. PostHog's US ingestion and asset
+// hosts are the only third-party origins: the SDK itself ships same-origin.
+const CONTENT_SECURITY_POLICY =
+  "default-src 'self'; base-uri 'self'; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; worker-src 'self' blob: data:";
 const NOT_FOUND_DESCRIPTION =
   "The requested path does not exist. Continue through Madison Hope Steiner's open-source systems work or public GitHub profiles.";
 const attributionArchiveFiles = new Set(attributionTransport.archive.map((chunk) => `${chunk.sha256}.json`));
@@ -385,8 +404,7 @@ function validateIndexHtml(html) {
   invariant(
     hasTag(html, "meta", {
       "http-equiv": "Content-Security-Policy",
-      content:
-        "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'",
+      content: CONTENT_SECURITY_POLICY,
     }),
     "The static document is missing its fallback content security policy.",
   );
@@ -603,6 +621,13 @@ async function exportArtifact() {
     "The model explorer must ship as one isolated script under 260 KB.");
   await writeFile(resolve(outputDirectory, "model-explorer.js"), explorerScript.contents);
 
+  const analytics = await readAnalyticsConfig(projectRoot);
+  if (analytics) {
+    assertPolicyAllowsAnalytics(CONTENT_SECURITY_POLICY, analytics);
+    const scripts = await buildAnalyticsScripts({ projectRoot, config: analytics, siteOrigin: EXPECTED_ORIGIN });
+    await Promise.all(scripts.map(([name, contents]) => writeFile(resolve(outputDirectory, name), contents)));
+  }
+
   const workerUrl = pathToFileURL(serverEntry);
   workerUrl.searchParams.set("github-pages-export", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -645,9 +670,15 @@ async function exportArtifact() {
       invariant(html.includes("</body>"), "The model explorer has no document body.");
       html = html.replace("</body>", '<script data-static-runtime="model-explorer" src="/model-explorer.js" defer></script></body>');
     }
-    return { ...route, html: await pinRuntimeAssets(html) };
+    const page = htmlToMarkdown(html, { origin: EXPECTED_ORIGIN, author: SITE_AUTHOR });
+    html = addMarkdownAlternate(html, markdownHref(route.output));
+    if (analytics) html = injectAnalytics(html);
+    return { ...route, html: await pinRuntimeAssets(html), page };
   }));
-  const exportedNotFoundHtml = await pinRuntimeAssets(normalizeNotFoundMetadata(notFoundHtml));
+  const notFoundDocument = normalizeNotFoundMetadata(notFoundHtml);
+  const exportedNotFoundHtml = await pinRuntimeAssets(
+    analytics ? injectAnalytics(notFoundDocument) : notFoundDocument,
+  );
   validateSocialMetadata(exportedNotFoundHtml, "/404.html");
   invariant(
     htmlTags(exportedNotFoundHtml, "title").length === 1 &&
@@ -677,8 +708,17 @@ async function exportArtifact() {
       const target = resolve(outputDirectory, route.output);
       await mkdir(dirname(target), { recursive: true });
       await writeFile(target, route.html, "utf8");
+      await writeFile(resolve(outputDirectory, markdownOutput(route.output)), route.page.markdown, "utf8");
     }),
     writeFile(resolve(outputDirectory, "404.html"), exportedNotFoundHtml, "utf8"),
+    writeFile(
+      resolve(outputDirectory, "llms-full.txt"),
+      llmsFull(exportedRouteHtml.filter((route) => !route.canonicalPath).map((route) => route.page), {
+        siteName: SITE_NAME,
+        origin: EXPECTED_ORIGIN,
+      }),
+      "utf8",
+    ),
   ]);
 
   await validateArtifactSurface();
@@ -723,6 +763,8 @@ async function exportArtifact() {
         files: files.length,
         staticRoutes: exportedRouteHtml.length,
         isolatedInteractiveRoutes: exportedRouteHtml.filter((route) => route.modelExplorer).length,
+        markdownPages: exportedRouteHtml.length,
+        analytics: Boolean(analytics),
         indexBytes: Buffer.byteLength(exportedIndexHtml),
         notFoundBytes: Buffer.byteLength(exportedNotFoundHtml),
       };

@@ -24,6 +24,9 @@ jobs:
       pages: read
     env:
       NEXT_PUBLIC_SITE_URL: https://mh0pe.github.io
+      # PostHog's project token is public and write-only; it ships in /analytics.js.
+      VITE_POSTHOG_PROJECT_TOKEN: phc_yUqhQ8VBknQMfUAC7rsrqqyzfmTYi8GkJg4kwn9baK9t
+      VITE_POSTHOG_HOST: https://us.i.posthog.com
 
     steps:
       - name: Checkout

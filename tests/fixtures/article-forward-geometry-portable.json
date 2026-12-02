@@ -6,7 +6,7 @@
     "node": "v22.23.3",
     "platform": "darwin",
     "arch": "arm64",
-    "packageLockSha256": "a7c80529caed5c870d71b4ba030edf3b310d44a6f57270d5820994a808823cda",
+    "packageLockSha256": "caf21e49395a65b0453b1aeae8dc4bfae281cdb95d4aefda0ac3dcd25dd4fbb7",
     "normalizerSha256": "083d288301d3a812a8ce84dd5f97f686862a84aad767432b0b0e5ccf52e2fe4a"
   },
   "chapters": [

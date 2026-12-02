@@ -181,9 +181,12 @@ export default function RootLayout({
         {profileUrls.map((url) => (
           <link rel="me" href={url} key={url} />
         ))}
+        {/* PostHog is the only third-party origin. The SDK ships same-origin as
+            /analytics.js; its hosts receive events and serve lazy-loaded
+            extensions such as session replay. Keep in step with the export. */}
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+          content="default-src 'self'; base-uri 'self'; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; worker-src 'self' blob: data:"
         />
         {/* Outbound links always carry the full referring page (HTTPS → HTTPS), so
             LinkedIn, GitHub and other destinations can see which page sent the visit. */}

@@ -34,7 +34,7 @@ const routes = [
 ];
 
 const staticRuntimePattern =
-  /data-static-runtime="(?:theme-bootstrap|theme|interactions)"/i;
+  /data-static-runtime="(?:theme-bootstrap|theme|interactions|analytics)"/i;
 const criticalFontPreloads = [
   "/fonts/instrument-sans-variable.woff2",
   "/fonts/newsreader-variable.woff2",
@@ -62,7 +62,7 @@ test("every exported document keeps one same-origin favicon without weakening it
     const csp = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag).find(tag => /http-equiv="Content-Security-Policy"/i.test(tag));
     assert.ok(csp, entry.output);
     const content = csp.match(/content="([^"]*)"/i)?.[1].replaceAll("&#x27;", "'");
-    assert.equal(content, "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'", entry.output);
+    assert.equal(content, "default-src 'self'; base-uri 'self'; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com; font-src 'self'; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; worker-src 'self' blob: data:", entry.output);
   }
 });
 

@@ -131,6 +131,17 @@ export const caseStudyLinkedInThreads: Readonly<Partial<Record<CaseStudyId, Link
   "agent-systems": { at: "source", parts: ["Two LinkedIn posts carry the same idea: ", ref("basePortabilityPost", "does the intent survive when the repository and runtime change"), ", and ", ref("carlSeedPost", "most portability failures begin before the main program has done anything useful"), "."] },
 };
 
+/** The LinkedIn pieces a page's threads cite, once each, in reading order. */
+export function linkedinPieces(threads: readonly LinkedInThread[] | undefined): LinkedInWriting[] {
+  const pieces = new Map<string, LinkedInWriting>();
+  for (const thread of threads ?? []) {
+    for (const part of thread.parts) {
+      if (typeof part !== "string") pieces.set(linkedinWriting[part.ref].href, linkedinWriting[part.ref]);
+    }
+  }
+  return [...pieces.values()];
+}
+
 export function linkedinHrefs(threads: readonly LinkedInThread[] | undefined): PublicUrl[] {
   const hrefs = (threads ?? []).flatMap((thread) =>
     thread.parts.flatMap((part) => (typeof part === "string" ? [] : [linkedinWriting[part.ref].href])),

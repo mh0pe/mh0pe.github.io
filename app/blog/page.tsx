@@ -4,6 +4,7 @@ import { artFor, artStyle } from "../data/article-art";
 import { RouteFrame } from "../components/v2/RouteFrame";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../components/v2/StructuredData";
 import { articleBySlug, articlePath, blogArticles, blogTopics, legacyEntryPoints } from "../data/blog";
+import { articleDates, formatDay, modifiedDate } from "../data/article-dates";
 import { routeMetadata } from "../data/route-metadata";
 import { socialImageData } from "../data/social";
 import { ashEngineeringNotes } from "../data/recent-public-notes";
@@ -26,7 +27,12 @@ export default function BlogPage() {
             url: "https://mh0pe.github.io/blog/", name: "Notes from the work",
             image: socialImageData("/blog/"), mainEntityOfPage: "https://mh0pe.github.io/blog/",
             author: { "@id": "https://mh0pe.github.io/#madison-hope-steiner" },
-            blogPost: blogArticles.map((article) => ({ "@type": "BlogPosting", headline: article.title, url: "https://mh0pe.github.io" + articlePath(article) })),
+            blogPost: blogArticles.map((article) => ({
+              "@type": "BlogPosting", headline: article.title, description: article.deck,
+              url: "https://mh0pe.github.io" + articlePath(article),
+              datePublished: articleDates(article.slug).published, dateModified: modifiedDate(articleDates(article.slug)),
+              author: { "@id": "https://mh0pe.github.io/#madison-hope-steiner" },
+            })),
           },
           breadcrumbList([sectionBreadcrumb("blog")]),
         ],
@@ -86,6 +92,7 @@ export default function BlogPage() {
                       <p className="journal-eyebrow">{article.project}</p>
                       <h3><a className="journal-entry__link" href={articlePath(article)}>{article.title} <span aria-hidden="true">↗</span></a></h3>
                       <p>{article.deck}</p>
+                      <p className="journal-entry__date">Posted <time dateTime={articleDates(article.slug).published}>{formatDay(articleDates(article.slug).published)}</time></p>
                       <ul className="journal-tags" aria-label={"Topics in " + article.title}>{article.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
                     </div>
                   </article>

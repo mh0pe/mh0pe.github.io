@@ -9,6 +9,7 @@ const origin = "https://mh0pe.github.io";
 const { blogArticles, articlePath } = await tsImport(new URL("app/data/blog.ts", root).href, import.meta.url);
 const { linkedinWriting, articleLinkedInThreads, caseStudyLinkedInThreads, linkedinHrefs } =
   await tsImport(new URL("app/data/linkedin-writing.ts", root).href, import.meta.url);
+const { articleDates, formatDay } = await tsImport(new URL("app/data/article-dates.ts", root).href, import.meta.url);
 
 const schema = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .flatMap(([, json]) => { const parsed = JSON.parse(json); return parsed["@graph"] ?? [parsed]; });
@@ -54,7 +55,7 @@ test("articles and case studies extend the same trail: Home › Writing or Home 
     const trail = crumbs(html);
     assert.deepEqual(trail.slice(0, 2), [[1, "Home", origin + "/"], [2, "Work", origin + "/work/"]], id);
     assert.equal(trail[2][2], `${origin}/work/${id}/`);
-    assert.match(html, /<nav class="section-code case-breadcrumb" aria-label="Breadcrumb"><a href="\/">Home<\/a> <span aria-hidden="true">\/<\/span> <a href="\/work\/">Work<\/a>/, id);
+    assert.match(html, /<nav class="section-code case-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="\/">Home<\/a><\/li><li><a href="\/work\/">Work<\/a><\/li><li aria-current="page">/, id);
     assert.doesNotMatch(html, />Selected work<\/a>/, id);
   }
 });
@@ -92,5 +93,41 @@ test("outbound links always send the referrer", async () => {
     const html = await exported(path);
     assert.match(html, /<meta name="referrer" content="no-referrer-when-downgrade"\/?>/, path);
     assert.doesNotMatch(html, /noreferrer/, path);
+  }
+});
+
+test("homepage writing tiles show their posting dates and link the LinkedIn writing behind them", async () => {
+  const home = await exported("/");
+  const section = home.match(/<section class="shell landing-writing"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const tiles = [...section.matchAll(/<article id="post-[^"]+">([\s\S]*?)<\/article>/g)].map(([, tile]) => tile);
+  assert.equal(tiles.length, 7);
+  for (const tile of tiles) {
+    const slug = tile.match(/<h3><a href="\/blog\/([^/]+)\/">/)?.[1];
+    assert.ok(blogArticles.some((article) => article.slug === slug), slug);
+    const { published } = articleDates(slug);
+    assert.ok(tile.includes(`Posted <time dateTime="${published}">${formatDay(published)}</time>`), slug);
+    const links = [...tile.matchAll(/<a href="(https:[^"]+)" target="_blank" rel="noopener" data-linkedin-kind="(?:article|post)">[\s\S]*?opens in a new tab[\s\S]*?<\/a>/g)].map(([, href]) => href);
+    assert.deepEqual(links, linkedinHrefs(articleLinkedInThreads[slug]), slug);
+    assert.ok(links.length >= 1 && links.length <= 3, slug);
+  }
+});
+
+test("indexable pages allow full snippets and large previews; the blog index dates every essay", async () => {
+  for (const path of ["/", "/blog/", "/blog/zero-findings/", "/work/nix-windows/", "/credentials/"]) {
+    const html = await exported(path);
+    assert.match(html, /<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"\/>/, path);
+  }
+  for (const path of ["/evidence/", "/career/"]) {
+    assert.match(await exported(path), /<meta name="robots" content="noindex, follow"\/>/, path);
+  }
+  const blog = await exported("/blog/");
+  const posts = schema(blog).find((record) => record["@type"] === "Blog").blogPost;
+  assert.equal(posts.length, blogArticles.length);
+  for (const article of blogArticles) {
+    const { published } = articleDates(article.slug);
+    assert.ok(blog.includes(`Posted <time dateTime="${published}">${formatDay(published)}</time>`), article.slug);
+    const record = posts.find((post) => post.url === origin + articlePath(article));
+    assert.equal(record.datePublished, published, article.slug);
+    assert.equal(record.description, article.deck, article.slug);
   }
 });

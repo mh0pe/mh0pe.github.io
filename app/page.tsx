@@ -14,6 +14,8 @@ import { developmentPhilosophy } from "./data/philosophy";
 import { credentialsByCategory } from "./data/credentials";
 import professionalHistory from "./data/professional-history.json";
 import { articleBySlug, articlePath, legacyEntryPoints, topicFor } from "./data/blog";
+import { articleDates, formatDay, formatWorkRange } from "./data/article-dates";
+import { articleLinkedInThreads, linkedinPieces } from "./data/linkedin-writing";
 import { ArtDrawing } from "./components/blog/EditorialArt";
 import { artFor, artStyle } from "./data/article-art";
 import {
@@ -155,16 +157,37 @@ export default function HomePage() {
             <a className="landing-link" href="/blog/">Explore all writing</a>
           </header>
           <div className="landing-writing__entries">
-            {[...recentEssays, ...writingEntries].map(({ id, article }) => <article id={`post-${id}`} key={id}>
-              <div className="landing-writing__art" aria-hidden="true" style={artStyle(artFor(article.slug))}>
-                <ArtDrawing direction={artFor(article.slug)} id={`home-preview-${article.slug}`} compact />
-              </div>
-              <div className="landing-writing__copy">
-                <p className="landing-writing__topic">{topicFor(article).label}</p>
-                <h3><a href={articlePath(article)}>{article.title}</a></h3>
-                <p>{article.deck}</p>
-              </div>
-            </article>)}
+            {[...recentEssays, ...writingEntries].map(({ id, article }) => {
+              const dates = articleDates(article.slug);
+              const linkedin = linkedinPieces(articleLinkedInThreads[article.slug]);
+              return <article id={`post-${id}`} key={id}>
+                <div className="landing-writing__art" aria-hidden="true" style={artStyle(artFor(article.slug))}>
+                  <ArtDrawing direction={artFor(article.slug)} id={`home-preview-${article.slug}`} compact />
+                </div>
+                <div className="landing-writing__copy">
+                  <p className="landing-writing__topic">{topicFor(article).label}</p>
+                  <h3><a href={articlePath(article)}>{article.title}</a></h3>
+                  <p className="landing-writing__deck">{article.deck}</p>
+                  <p className="landing-writing__meta">
+                    Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
+                    {dates.updated ? <>, updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
+                  </p>
+                  {linkedin.length ? (
+                    <p className="landing-writing__meta">
+                      On LinkedIn:{" "}
+                      {linkedin.map((piece, index) => (
+                        <Fragment key={piece.href}>
+                          {index ? ", " : null}
+                          <a href={piece.href} target="_blank" rel="noopener" data-linkedin-kind={piece.kind}>
+                            {piece.title}<span className="visually-hidden">, opens in a new tab</span>
+                          </a>
+                        </Fragment>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+              </article>;
+            })}
           </div>
         </section>
 

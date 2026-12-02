@@ -43,7 +43,8 @@ function articleDates(html) {
   const visit = (value) => {
     if (!value || typeof value !== "object" || found.published) return;
     if (Array.isArray(value)) return value.forEach(visit);
-    if (typeof value.datePublished === "string" && /Article|Posting/.test(String(value["@type"]))) {
+    // Only the page's own record: cited LinkedIn pieces (mentions) carry dates too.
+    if (typeof value.datePublished === "string" && /Article|Posting/.test(String(value["@type"])) && value.mainEntityOfPage) {
       found.published = value.datePublished;
       found.modified = typeof value.dateModified === "string" ? value.dateModified : undefined;
       return;

@@ -112,6 +112,15 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: "Madison Hope Steiner",
     publisher: "Madison Hope Steiner",
     category: "Technology",
+    // Let search results and AI answers quote and preview pages in full. Alias
+    // and missing routes override this with noindex.
+    robots: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
     keywords: [
       "Madison Hope Steiner",
       "mh0pe",

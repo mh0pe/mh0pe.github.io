@@ -32,6 +32,7 @@ const locations: readonly (readonly [string, string])[] = [
   [".article-linkedin", "article_linkedin_thread"],
   [".case-linkedin", "case_study_linkedin_thread"],
   [".article-sources", "article_sources"],
+  [".landing-writing", "home_writing_tile"],
   [".site-header, header", "header"],
   [".site-footer, footer", "footer"],
   ["nav", "navigation"],

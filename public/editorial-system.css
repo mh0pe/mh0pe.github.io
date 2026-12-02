@@ -578,3 +578,10 @@ html[data-theme="dark"] .hope-brand {
   box-shadow: none;
 }
 }
+/* Homepage essay tiles: posting date and the LinkedIn writing that continues each essay. */
+.hope-brand .landing-writing__copy > .landing-writing__deck { max-width: 56ch; font-size: 1rem; }
+.hope-brand .landing-writing__copy > p.landing-writing__meta { max-width: 56ch; margin: .55rem 0 0; font-size: .86rem; color: var(--hope-ink-muted); }
+.hope-brand .landing-writing__meta a { color: inherit; text-underline-offset: .14em; }
+.case-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .5ch; margin: 0; padding: 0; list-style: none; }
+.case-breadcrumb li + li::before { content: "/"; margin-right: .5ch; }
+.hope-brand .journal-entry__date { margin: .5rem 0 0; font-size: .86rem; color: var(--hope-ink-muted); }

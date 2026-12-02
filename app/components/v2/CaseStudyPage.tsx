@@ -55,7 +55,11 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
             </div>
             <div className="case-hero__body">
               <nav className="section-code case-breadcrumb" aria-label="Breadcrumb">
-                <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/work/">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">{caseStudy.family}</span>
+                <ol>
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/work/">Work</a></li>
+                  <li aria-current="page">{caseStudy.family}</li>
+                </ol>
               </nav>
               <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>
               <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>

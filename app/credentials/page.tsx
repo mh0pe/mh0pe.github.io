@@ -1,4 +1,5 @@
 import { Arrow } from "../components/v2/Evidence";
+import { CredentialBadge } from "../components/v2/CredentialBadge";
 import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import { CredentialListData } from "../components/v2/StructuredData";
 import {
@@ -87,16 +88,7 @@ export default function CredentialsPage() {
                     <li id={`credential-${item.id}`} key={item.id}>
                       <article className="credential-card">
                         <span className="credential-card__art">
-                          {/* Badge files are preoptimized; avoid synthetic responsive variants of the same file. */}
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={item.image}
-                            alt=""
-                            width="240"
-                            height="240"
-                            loading="lazy"
-                            decoding="async"
-                          />
+                          <CredentialBadge id={item.id} slot="catalog" />
                         </span>
                         <div className="credential-card__body">
                           <time className="credential-card__date" dateTime={item.issuedDate}>Earned {item.issued}</time>

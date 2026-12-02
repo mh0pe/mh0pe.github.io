@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
+import sharp from "sharp";
 
 const root = new URL("../", import.meta.url);
 
@@ -93,7 +94,7 @@ test("renders 25 source-linked credentials without lifecycle claims", async () =
       `${item.id} direct verification link`,
     );
     assert.ok(
-      html.includes(`src="/credentials/${item.id}.webp"`),
+      html.includes(`src="/credentials/${item.id}-80.webp"`),
       `${item.id} local art`,
     );
   }
@@ -132,21 +133,49 @@ test("keeps credential metadata readable and the smallest accent AA-safe", async
   assert.match(css, /\.credential-card__verify\s*\{[\s\S]*?font-size:\s*0\.78rem/);
 });
 
-test("renders preoptimized badges without misleading responsive image candidates", async () => {
-  for (const pathname of ["/", "/credentials"]) {
+test("renders responsive badges at the gallery's actual display sizes", async () => {
+  for (const [pathname, sizes, fallback] of [
+    ["/", "(max-width: 380px) 80px, (max-width: 760px) 112px, 128px", 128],
+    ["/credentials", "(max-width: 25rem) calc(4.125rem - 2px), calc(5.125rem - 2px)", 80],
+  ]) {
     const response = await render(pathname);
     assert.equal(response.status, 200);
     const html = await response.text();
     const badges = [...html.matchAll(/<img\b[^>]*src="\/credentials\/[^>]*>/g)];
     assert.equal(badges.length, 25, pathname);
     for (const [badge] of badges) {
-      assert.doesNotMatch(badge, /\bsrcset=/i, `${pathname}: one optimized file has no responsive variants`);
+      const id = badge.match(/src="\/credentials\/([a-f0-9-]{36})-/)?.[1];
+      assert.ok(id, `${pathname}: the fallback should be sized for the gallery`);
+      assert.ok(badge.includes(`src="/credentials/${id}-${fallback}.webp"`));
+      const candidates = [80, 128, 256].map(width => `/credentials/${id}-${width}.webp ${width}w`).join(", ");
+      assert.match(badge, /\bsrcset="/i);
+      assert.ok(badge.toLowerCase().includes(`srcset="${candidates}"`));
+      assert.ok(badge.includes(`sizes="${sizes}"`));
       assert.match(badge, /\bloading="lazy"/);
       assert.match(badge, /\bdecoding="async"/);
-      assert.match(badge, /\bwidth="(?:128|240)"/);
-      assert.match(badge, /\bheight="(?:128|240)"/);
+      assert.ok(badge.includes(`width="${fallback}"`));
+      assert.ok(badge.includes(`height="${fallback}"`));
       assert.match(badge, /\balt=""/);
     }
+  }
+});
+
+test("exports real transparent WebP candidates with a smaller payload at each size", async () => {
+  const source = await readFile(new URL("app/data/credentials.ts", root), "utf8");
+  const records = credentialRecords(source);
+  for (const [width, fraction] of [[80, 0.22], [128, 0.35], [256, 0.77]]) {
+    let optimized = 0;
+    let original = 0;
+    for (const { id } of records) {
+      const master = new URL(`public/credentials/${id}.webp`, root);
+      const file = new URL(`pages-dist/credentials/${id}-${width}.webp`, root);
+      const bytes = await readFile(file);
+      const { format, width: decodedWidth, height, hasAlpha } = await sharp(bytes).metadata();
+      assert.deepEqual([format, decodedWidth, height, hasAlpha], ["webp", width, width, true], file.pathname);
+      optimized += bytes.length;
+      original += (await stat(master)).size;
+    }
+    assert.ok(optimized <= original * fraction, `${width}px: ${optimized} bytes vs the ${original}-byte masters`);
   }
 });
 

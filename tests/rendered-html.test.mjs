@@ -244,7 +244,7 @@ test("landing page contains selected philosophy, complete organizational scope a
       const badge = badges[badgeIndex];
       assert.equal((badge.match(/<a\b/g) ?? []).length, 1, `${credential.id} has one complete badge link`);
       assert.ok(badge.includes(`href="${credential.href}"`), credential.href);
-      assert.ok(badge.includes(`src="${credential.image}"`), `${credential.id} includes its local badge art`);
+      assert.ok(badge.includes(`src="/credentials/${credential.id}-128.webp"`), `${credential.id} includes its local badge art`);
       assert.ok(badge.includes(`<strong>${escapeHtml(credential.name)}</strong>`), credential.name);
       assert.ok(badge.includes(`Earned ${credential.issued}`), credential.id);
       assert.match(badge, /<img\b[^>]*\balt=""/);

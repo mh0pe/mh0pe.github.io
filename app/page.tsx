@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
+import { CredentialBadge } from "./components/v2/CredentialBadge";
 import { SourceLink } from "./components/v2/Evidence";
 import { RouteFrame } from "./components/v2/RouteFrame";
 import { ProfilePageData } from "./components/v2/StructuredData";
@@ -188,9 +189,7 @@ export default function HomePage() {
                   {category.credentials.map((credential) => (
                     <li key={credential.id}>
                       <a href={credential.href} target="_blank" rel="noopener">
-                        {/* Badge files are preoptimized; avoid synthetic responsive variants of the same file. */}
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={credential.image} alt="" width={128} height={128} loading="lazy" decoding="async" />
+                        <CredentialBadge id={credential.id} slot="home" />
                         <span>
                           <strong>{credential.name}</strong>
                           <small>Earned {credential.issued}</small>

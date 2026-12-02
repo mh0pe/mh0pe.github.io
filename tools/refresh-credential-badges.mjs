@@ -6,6 +6,10 @@ import sharp from "sharp";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = resolve(projectRoot, "public/credentials");
+const args = process.argv.slice(2);
+const variantsOnly = args[0] === "--variants-only" && args.length === 1;
+if (args.length && !variantsOnly) throw new Error("Usage: refresh-credential-badges.mjs [--variants-only]");
+const widths = [80, 128, 256];
 
 const sources = [
   ["4b68c719-c0c0-4875-91c5-8a29f2d14a63", "https://images.credly.com/images/de7e10b8-25a9-420b-834c-1e9cffd3b2fa/image.png"],
@@ -42,21 +46,34 @@ for (const [id, url] of sources) {
     throw new Error(`Invalid Credly record ID: ${id}`);
   }
 
-  const response = await fetch(url, {
-    headers: { accept: "image/avif,image/webp,image/png,image/*" },
-  });
-  if (!response.ok) {
-    throw new Error(`Credly image ${id} returned ${response.status}.`);
+  const master = resolve(outputDirectory, `${id}.webp`);
+  if (!variantsOnly) {
+    const response = await fetch(url, {
+      headers: { accept: "image/avif,image/webp,image/png,image/*" },
+    });
+    if (!response.ok) {
+      throw new Error(`Credly image ${id} returned ${response.status}.`);
+    }
+
+    const source = Buffer.from(await response.arrayBuffer());
+    await sharp(source)
+      .resize(320, 320, {
+        fit: "contain",
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 90, smartSubsample: true })
+      .toFile(master);
   }
 
-  const source = Buffer.from(await response.arrayBuffer());
-  await sharp(source)
-    .resize(320, 320, {
-      fit: "contain",
-      withoutEnlargement: true,
-    })
-    .webp({ quality: 90, smartSubsample: true })
-    .toFile(resolve(outputDirectory, `${id}.webp`));
+  const badge = sharp(master);
+  const dimensions = await badge.metadata();
+  if (dimensions.width !== 320 || dimensions.height !== 320) {
+    throw new Error(`Expected a square 320px credential master: ${id}`);
+  }
+  await Promise.all(widths.map(width => badge.clone()
+    .resize(width, width)
+    .webp({ quality: 86, smartSubsample: true })
+    .toFile(resolve(outputDirectory, `${id}-${width}.webp`))));
 }
 
-console.log(`Refreshed ${sources.length} public credential badges.`);
+console.log(`${variantsOnly ? "Optimized" : "Refreshed"} ${sources.length} public credential badges in ${widths.length} display sizes.`);

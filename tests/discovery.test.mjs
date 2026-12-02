@@ -83,6 +83,9 @@ test("feed items carry each whole essay and its social card, and every footer li
     await readFile(new URL(`pages-dist/${image.slice(origin.length + 1)}`, root));
   }
   assert.match(await read("pages-dist/robots.txt"), /^Sitemap: https:\/\/mh0pe\.github\.io\/feed\.xml$/m);
+  assert.ok(feed.includes('<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>'), "the feed names its WebSub hub");
+  const workflow = await read(".github/workflows/pages.yml");
+  assert.match(workflow, /--data hub\.mode=publish[\s\S]*hub\.url=https:\/\/mh0pe\.github\.io\/feed\.xml[\s\S]*https:\/\/pubsubhubbub\.appspot\.com\//);
 
   const catalog = await discoverExportCatalog(new URL("pages-dist/", root).pathname);
   let footers = 0;

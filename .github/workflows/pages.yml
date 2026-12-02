@@ -118,3 +118,10 @@ jobs:
             arguments+=(--all)
           fi
           node tools/notify-indexnow.mjs "${arguments[@]}"
+
+      - name: Ping the WebSub hub for the feed
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            --data hub.mode=publish \
+            --data-urlencode hub.url=https://mh0pe.github.io/feed.xml \
+            https://pubsubhubbub.appspot.com/

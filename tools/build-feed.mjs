@@ -6,6 +6,9 @@ import { articlePath, blogArticles, blogTopics } from "../app/data/blog.ts";
 import { socialOrigin, socialPage } from "../app/data/social.ts";
 
 export const feedPath = "/feed.xml";
+// WebSub: readers that subscribe through this hub hear about new essays when
+// the Pages workflow pings it after a deployment, instead of on their next poll.
+export const websubHub = "https://pubsubhubbub.appspot.com/";
 export const feedTitle = "Notes from the work | Madison Hope Steiner";
 const author = "Madison Hope Steiner";
 const titleSuffix = ` | ${author}`;
@@ -119,6 +122,7 @@ export function renderFeed(articles = blogArticles) {
     "    <language>en-US</language>",
     ...(latest ? [`    <lastBuildDate>${feedDate(latest)}</lastBuildDate>`] : []),
     `    <atom:link href="${socialOrigin}${feedPath}" rel="self" type="application/rss+xml"/>`,
+    `    <atom:link href="${websubHub}" rel="hub"/>`,
     ...items,
     "  </channel>",
     "</rss>",

@@ -34,6 +34,13 @@ export function modifiedDate(dates: ArticleDates) {
   return dates.updated ?? dates.published;
 }
 
+// Catalog order is oldest addition first; reverse it to break same-day ties.
+export function newestByPublished<T extends { readonly slug: string }>(catalog: readonly T[]): T[] {
+  return [...catalog].reverse().sort((left, right) => (
+    articleDates(right.slug).published.localeCompare(articleDates(left.slug).published)
+  ));
+}
+
 function parts(day: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
   if (!match) throw new Error("Expected a YYYY-MM-DD date: " + day);

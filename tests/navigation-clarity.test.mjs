@@ -15,14 +15,14 @@ test("primary navigation surfaces writing and a direct LinkedIn conversation", a
   assert.ok(navigation, "primary navigation should have a static route list");
   assert.deepEqual(
     [...navigation.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
-    ["Work", "Writing", "Philosophy", "Experience", "LinkedIn"],
+    ["Projects", "Writing", "Philosophy", "Experience", "LinkedIn"],
   );
   assert.deepEqual(
     [...navigation.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]),
-    ["/#work", "/blog/", "/#philosophy", "/#experience"],
+    ["/work/", "/blog/", "/method/", "/about/"],
   );
   assert.doesNotMatch(navigation, /How I help|Evidence|Approach|Credentials|Models|Public work/);
-  assert.doesNotMatch(header, /aria-current=/, "landing anchors must not claim a deep route is current");
+  assert.match(header, /aria-current=\{currentKey === item\.key \? "page" : undefined\}/);
   assert.match(navigation, /href: publicSources\.linkedinMadison\.href/);
   assert.match(header, /target=\{item\.key === "connect" \? "_blank" : undefined\}/);
   assert.match(header, /opens in a new tab/);
@@ -35,10 +35,10 @@ test("child routes do not claim a primary destination as current", async () => {
 
   assert.match(
     frame,
-    /const primaryCurrent = routeMotif === "case-study" \? undefined : current;/,
+    /const primaryCurrent = sectionOnly \? undefined : current;/,
   );
   assert.match(frame, /<SiteHeader current=\{primaryCurrent\} activeSection=\{primarySection\} \/>/);
-  assert.match(frame, /const primarySection = routeMotif === "case-study" \? current : undefined;/);
+  assert.match(frame, /const primarySection = sectionOnly \? current : undefined;/);
 });
 
 test("the editorial masthead keeps reachable controls and attaches its reading-progress rule", async () => {
@@ -59,7 +59,7 @@ test("nested work has a visual section cue without claiming the parent page is c
   assert.match(header, /section === "method"\s*\? "philosophy"/);
   assert.match(header, /section === "about" \|\| section === "credentials"\s*\? "experience"/);
   assert.match(header, /data-active-section=\{activeKey === item\.key \? "true" : undefined\}/);
-  assert.match(header, /activeKey === item\.key \? <span className="visually-hidden">, current section<\/span> : null/);
+  assert.match(header, /activeKey === item\.key && currentKey !== item\.key \? <span className="visually-hidden">, current section<\/span> : null/);
   assert.equal((header.match(/<NavigationLinks current=\{current\} activeSection=\{activeSection\} \/>/g) ?? []).length, 2);
   assert.match(css, /\.primary-nav a\[data-active-section="true"\]/);
   assert.match(css, /\.mobile-nav nav a\[data-active-section="true"\]/);
@@ -86,18 +86,13 @@ test("supporting routes remain reachable outside primary navigation", async () =
     source("app/proof/page.tsx"),
   ]);
 
-  assert.match(footer, /href: "\/method\/"/);
-  assert.match(footer, /href: "\/credentials\/"/);
+  assert.match(footer, /\["\/method\/", "Philosophy"\]/);
+  assert.match(footer, /\["\/credentials\/", "Credentials"\]/);
   assert.match(footer, /href: "\/blog\/workspace-security\/"/);
   assert.match(footer, /href: "\/blog\/handoffs-that-carry-the-work\/"/);
   assert.doesNotMatch(footer, /code: "Next \//);
   assert.match(method, /href="\/decisions\/"/);
   assert.match(proof, /href="\/models\/#agent-collaboration"/);
-  assert.match(footer, /import \{ landingNavigation \} from "\.\/SiteHeader"/);
-  assert.match(footer, /<nav aria-label="Explore the portfolio">\s*\{landingNavigation\.map/);
-  assert.match(footer, /<details className="site-footer__details">[\s\S]*<summary>Go deeper<\/summary>/);
-  assert.match(footer, /<a href="\/#credentials">Credentials <Arrow \/><\/a>/);
-  assert.match(footer, /<a href="\/proof\/">Source links <Arrow \/><\/a>/);
   assert.match(footer, /portfolioIdentity\.independenceNote/);
   assert.match(footer, /href=\{publicSources\.linkedinMadison\.href\}/);
   assert.doesNotMatch(footer, />Public work <Arrow \/><\/a>/);
@@ -111,8 +106,8 @@ test("home projects expose story and code after the contribution, outside disclo
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const visible = project.slice(0, project.indexOf('<details className="landing-details"'));
   assert.match(visible, /Read the project story/);
-  assert.match(visible, /sourceId=\{project\.repositorySourceId\}>Open the code/);
-  assert.match(home, /one shared definition across fifteen coding tools/);
+  assert.match(visible, /<SourceLink sourceId=\{[^}]*"ashPr331"[^}]*\}>Read \{project\.id === "agent-systems" \? "the proposed change" : "a reviewed change"\}/);
+  assert.match(home, /configurations for 15 AI coding tools/);
   assert.match(home, /native Windows builds in Nix/);
 });
 

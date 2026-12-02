@@ -468,6 +468,11 @@ export const publicSources = {
     kind: "repository",
     href: "https://github.com/mh0pe/carl",
   },
+  carlDecisions: {
+    label: "How CARL records and recalls decisions",
+    kind: "repository",
+    href: "https://github.com/mh0pe/carl#decisions",
+  },
   paulRepository: {
     label: "PAUL public source code",
     kind: "repository",

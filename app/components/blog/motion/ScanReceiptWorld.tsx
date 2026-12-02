@@ -20,6 +20,7 @@ export function ScanReceiptWorld({ p, frame, id }: { p: Palette; frame: number; 
   const active = chapterAt(frame, "zero-findings");
   const beat = chapters[active];
   const settle = between(frame, beat.frame, beat.end);
+  const nextStepFocus = active === 3 ? between(frame, beat.start, beat.frame) : 0;
   return <g fontFamily={face} fontWeight="660" fill={p.ink}>
     <text x="96" y="116" fontSize="34" letterSpacing="3">{stageLabels[active]}</text>
     <text x="1184" y="116" fontSize="32" textAnchor="end">Illustrative scans</text>
@@ -27,7 +28,7 @@ export function ScanReceiptWorld({ p, frame, id }: { p: Palette; frame: number; 
       const enter = between(frame, i * 5, chapters[0].frame);
       const coverage = band(frame, 1, i);
       const freshness = band(frame, 2, i);
-      const decision = band(frame, 3, i);
+      const decision = freshness;
       const x = 96 + i * 560 + (i ? 1 : -1) * (22 * (1 - enter) + 8 * settle);
       const height = 194 + 130 * coverage + 105 * freshness + 95 * decision;
       const edge = i ? p.accent : p.material;
@@ -53,8 +54,8 @@ export function ScanReceiptWorld({ p, frame, id }: { p: Palette; frame: number; 
           <text x="28" y="415" fontSize="38" fontWeight="740">{item.freshness}</text>
           {active === 2 && i === 1 && <path d={`M29 427h${205 * settle}`} stroke={edge} strokeWidth="5" strokeLinecap="round" />}
         </g>}
-        {active >= 3 && <g data-scan-layer="decision" opacity={decision} transform={`translate(0 ${8 * (1 - decision)})`}>
-          <rect x="24" y="446" width="478" height="59" rx="9" fill={edge} />
+        {active >= 2 && <g data-scan-layer="decision" opacity={decision} transform={`translate(0 ${8 * (1 - decision)})`}>
+          <rect x="24" y="446" width="478" height="59" rx="9" fill={edge} stroke={p.ink} strokeWidth={nextStepFocus * 2} />
           <text x="44" y="486" fontSize="35" fontWeight="750">{item.decision}</text>
         </g>}
         </g>

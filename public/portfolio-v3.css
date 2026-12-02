@@ -3298,29 +3298,23 @@ html:has(body.hope-brand) {
 
 .work-state-list > li {
   display: grid;
-  min-height: 9rem;
-  padding-block: 1.5rem;
-  grid-template-columns: minmax(0, 1fr) auto minmax(11rem, auto);
-  gap: 1.5rem;
+  padding-block: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  gap: 1rem;
   align-items: center;
   border-top: 1px solid var(--hope-hairline);
 }
 
 .work-state-list h3 {
-  max-width: 46rem;
   margin: 0;
-  font-family: var(--hope-sans);
-  font-size: 1rem;
-  font-weight: 540;
-  letter-spacing: -0.02em;
-  line-height: 1.45;
+  font: 600 1rem/1.4 var(--hope-sans);
 }
+
+.work-state-list p { margin: .35rem 0 0; max-width: 65ch; color: var(--hope-ink-muted); }
 
 .work-state-list > li > a {
   color: var(--hope-green-dark);
-  font-family: var(--hope-mono);
-  font-size: var(--hope-micro-size);
-  text-transform: uppercase;
+  font: 550 .95rem/1.4 var(--hope-sans);
 }
 
 .case-breadcrumb a {
@@ -3568,13 +3562,7 @@ html:has(body.hope-brand) {
 
   .work-state-list > li {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .work-state-list > li > a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
+    gap: .5rem;
   }
 
   .case-neighbors {

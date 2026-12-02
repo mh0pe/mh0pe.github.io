@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native links preserve the static portfolio's navigation. */
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { SourceLink } from "./components/v2/Evidence";
 import { RouteFrame } from "./components/v2/RouteFrame";
@@ -14,7 +13,7 @@ import { developmentPhilosophy } from "./data/philosophy";
 import { credentialsByCategory } from "./data/credentials";
 import professionalHistory from "./data/professional-history.json";
 import { articleBySlug, articlePath, legacyEntryPoints, topicFor } from "./data/blog";
-import { articleDates, formatDay, formatWorkRange } from "./data/article-dates";
+import { articleDates, formatDay } from "./data/article-dates";
 import { articleLinkedInThreads, linkedinPieces } from "./data/linkedin-writing";
 import { ArtDrawing } from "./components/blog/EditorialArt";
 import { artFor, artStyle } from "./data/article-art";
@@ -38,11 +37,17 @@ const stories = [
   { project: agentSystemsCaseStudy, kind: "continuity", title: "Let the next session pick up the work.", description: "Carry decisions, working context, and recoverable state across the tools an agent team uses.", layer: "AI workflows" },
 ] as const;
 
-const writingEntries = legacyEntryPoints.filter((entry) => entry.kind === "article").map((entry) => ({
+const legacyWritingEntries = legacyEntryPoints.filter((entry) => entry.kind === "article").map((entry) => ({
   id: entry.id,
   article: articleBySlug(entry.href.split("/")[2])!,
 }));
-const recentEssays = ["where-the-proof-stops", "slowest-shard", "support-is-a-matrix"].map(id => ({ id, article: articleBySlug(id)! }));
+const legacyWriting = [...legacyWritingEntries, ...["where-the-proof-stops", "slowest-shard", "support-is-a-matrix"].map(id => ({ id, article: articleBySlug(id)! }))];
+const featuredWriting = [
+  { id: "zero-findings", article: articleBySlug("zero-findings")! },
+  { id: "handoffs-that-carry-the-work", article: articleBySlug("handoffs-that-carry-the-work")! },
+  { id: "lightpanda-svg", article: articleBySlug("typed-svg-dom")! },
+];
+const homePrinciples = developmentPhilosophy.filter(({ id }) => id === "constraints" || id === "meaning" || id === "judgment");
 
 export default function HomePage() {
   return (
@@ -62,11 +67,11 @@ export default function HomePage() {
             <p className="landing-role">Principal AI Architect</p>
             <h1 id="home-title">Bringing <em className="landing-hope">Hope</em> to distributed systems.</h1>
             <p className="landing-lead">I help teams make AI, security, and cloud platforms work together at enterprise scale.</p>
+            <p className="opening-proof"><strong><a href="/work/automated-security-helper/">Automated Security Helper</a>:</strong> I helped turn one shared definition into <a href="/blog/one-definition-many-agent-tools/">configurations for 15 AI coding tools</a>.</p>
             <div className="landing-actions">
-              <a className="hope-button hope-button--primary" href="#work">Explore my work</a>
-              <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Talk with me on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
+              <a className="hope-button hope-button--primary" href="#work">Explore selected work</a>
+              <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Connect on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
             </div>
-            <p className="landing-opening__examples">From <a href="/blog/one-definition-many-agent-tools/">one shared definition across fifteen coding tools</a> to <a href="/work/nix-windows/">native Windows builds in Nix</a>.</p>
           </div>
           <ArchitectureHero />
         </section>
@@ -77,11 +82,11 @@ export default function HomePage() {
         <section className="landing-work" id="work" data-home-section="selected-work" aria-labelledby="work-title">
           <header className="shell landing-work__heading">
             <h2 id="work-title">Selected work</h2>
+            <p className="landing-work__examples">Four systems, from <a href="/work/automated-security-helper/">shared security checks</a> to <a href="/work/nix-windows/">native Windows builds in Nix</a>.</p>
           </header>
           <div className="shell landing-projects">
             {stories.map(({ project, kind, title, description, layer }, index) => (
-              <Fragment key={project.id}>
-              <article className="landing-project" id={`project-${project.id}`} data-story-kind={kind} aria-labelledby={`story-${project.id}`}>
+              <article className="landing-project" key={project.id} id={`project-${project.id}`} data-story-kind={kind} aria-labelledby={`story-${project.id}`}>
                 <div className="landing-project__copy">
                   <span className="anchor-alias" id={`post-${project.id === "agent-systems" ? "portable-frameworks" : project.id}`} aria-hidden="true" />
                   <p className="landing-project__identity">{project.title}</p>
@@ -95,7 +100,7 @@ export default function HomePage() {
                   <span className="landing-project__layer"><AtlasMark mark={architectureAreas.find(area => area.kind === kind)!.mark} />{layer}</span>
                   <div className="landing-project__actions">
                     {index !== 0 ? <a className="landing-link" href={`/work/${project.id}/`}>Read the project story<span className="visually-hidden">: {project.title}</span></a> : null}
-                    <SourceLink sourceId={project.repositorySourceId}>Open the code<span className="visually-hidden">: {project.title}</span></SourceLink>
+                    <SourceLink sourceId={project.id === "automated-security-helper" ? "ashPr331" : project.id === "cloudformation-guard" ? "guardPr717" : project.id === "nix-windows" ? "nixPr16347" : "basePr2"}>Read {project.id === "agent-systems" ? "the proposed change" : "a reviewed change"}<span className="visually-hidden">: {project.title}</span></SourceLink>
                   </div>
                 </div>
                 <div className="landing-project__depth">
@@ -120,75 +125,10 @@ export default function HomePage() {
                   </details>
                 </div>
               </article>
-              {index === 0 ? <RecentWorkGraphics /> : null}
-              </Fragment>
             ))}
           </div>
-        </section>
-
-        <span className="anchor-alias" id="frontier" aria-hidden="true" />
-        <span className="anchor-alias" id="contribution-lineage" aria-hidden="true" />
-        <span className="anchor-alias" id="practice" aria-hidden="true" />
-        <span className="anchor-alias" id="agent-collaboration" aria-hidden="true" />
-        <section className="shell landing-philosophy" id="philosophy" data-home-section="philosophy" aria-labelledby="philosophy-title">
-          <div className="landing-philosophy__intro">
-            <p className="landing-label">Development &amp; AI philosophy</p>
-            <h2 id="philosophy-title">Extend what a team can do.</h2>
-            <p>I use AI to explore further and build more. Responsibility for the architecture and the result stays with me.</p>
-            <a className="landing-link" href="/models/#agent-collaboration">Explore how I work with models</a>
-            <br />
-            <a className="landing-link" href="/capabilities/">See how my work fits across the stack</a>
-          </div>
-          <div className="landing-principles">
-            {developmentPhilosophy.map((principle) => (
-              <details className="landing-principle" key={principle.id}>
-                <summary><h3>{principle.title}<span aria-hidden="true">+</span></h3></summary>
-                <div><p>{principle.body}</p><a className="landing-link" href={principle.href}>{principle.example}</a></div>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="shell landing-writing" id="writing" data-home-section="writing" aria-labelledby="writing-title">
-          <header>
-            <p className="landing-label">Writing</p>
-            <h2 id="writing-title">The decisions behind the work.</h2>
-            <p>Illustrated essays on how a platform comes together, where a boundary belongs, and what makes software useful to the next person.</p>
-            <a className="landing-link" href="/blog/">Explore all writing</a>
-          </header>
-          <div className="landing-writing__entries">
-            {[...recentEssays, ...writingEntries].map(({ id, article }) => {
-              const dates = articleDates(article.slug);
-              const linkedin = linkedinPieces(articleLinkedInThreads[article.slug]);
-              return <article id={`post-${id}`} key={id}>
-                <div className="landing-writing__art" aria-hidden="true" style={artStyle(artFor(article.slug))}>
-                  <ArtDrawing direction={artFor(article.slug)} id={`home-preview-${article.slug}`} compact />
-                </div>
-                <div className="landing-writing__copy">
-                  <p className="landing-writing__topic">{topicFor(article).label}</p>
-                  <h3><a href={articlePath(article)}>{article.title}</a></h3>
-                  <p className="landing-writing__deck">{article.deck}</p>
-                  <p className="landing-writing__meta">
-                    Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
-                    {dates.updated ? <>, updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
-                  </p>
-                  {linkedin.length ? (
-                    <p className="landing-writing__meta">
-                      On LinkedIn:{" "}
-                      {linkedin.map((piece, index) => (
-                        <Fragment key={piece.href}>
-                          {index ? ", " : null}
-                          <a href={piece.href} target="_blank" rel="noopener" data-linkedin-kind={piece.kind}>
-                            {piece.title}<span className="visually-hidden">, opens in a new tab</span>
-                          </a>
-                        </Fragment>
-                      ))}
-                    </p>
-                  ) : null}
-                </div>
-              </article>;
-            })}
-          </div>
+          <p className="shell landing-work__more"><a className="landing-link" href="/work/">Browse all projects and shorter write-ups</a></p>
+          <div className="shell"><RecentWorkGraphics /></div>
         </section>
 
         <span className="anchor-alias" id="record" aria-hidden="true" />
@@ -196,16 +136,18 @@ export default function HomePage() {
         <section className="landing-experience" id="experience" data-home-section="context" aria-labelledby="experience-title">
           <div className="shell">
             <div className="landing-experience__intro">
+              <div>
+                <h2 id="experience-title">What I’ve built across industries.</h2>
+                <p>I’ve designed a platform for tokenized assets, helped address security and regulatory requirements during a banking acquisition, worked on shared data platforms for automotive teams, and streamlined how investment teams get AWS accounts.</p>
+                <div className="landing-experience__links">
+                  <a className="landing-link" href="/about/#impact">See my work by organization</a>
+                  <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Talk with me about an architecture role on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
+                </div>
+              </div>
               <picture className="landing-portrait">
-                <source type="image/avif" srcSet="/portraits/madison-outdoor-480.avif 480w, /portraits/madison-outdoor-720.avif 720w" sizes="(max-width: 700px) 70vw, 320px" />
+                <source type="image/avif" srcSet="/portraits/madison-outdoor-480.avif 480w, /portraits/madison-outdoor-720.avif 720w" sizes="(max-width: 760px) min(70vw, 260px), 320px" />
                 <img src="/portraits/madison-outdoor-720.webp" width="720" height="960" alt="Madison Hope Steiner outdoors" loading="lazy" decoding="async" />
               </picture>
-              <div>
-                <p className="landing-label">Experience</p>
-                <h2 id="experience-title">Different environments.<br />A wider perspective.</h2>
-                <p>My work spans cloud platforms, financial systems, consumer products, mobility, and media. Each brings a different set of constraints, and a different reason to get the architecture right.</p>
-                <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Talk with me about an architecture role on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
-              </div>
             </div>
             <h3 className="landing-employers-title">Organizations where I have worked</h3>
             <div className="landing-employers">
@@ -236,6 +178,7 @@ export default function HomePage() {
             <p className="landing-label">Always learning</p>
             <h2 id="credentials-title">Breadth built through practice and study.</h2>
             <p>Certifications and training badges earned across security, architecture, AI, and platforms.</p>
+            <a className="landing-link" href="#writing">Skip to writing</a>
           </div>
           <div className="landing-credential-groups">
             {credentialsByCategory.map((category) => (
@@ -260,6 +203,75 @@ export default function HomePage() {
               </section>
             ))}
           </div>
+        </section>
+        <span className="anchor-alias" id="frontier" aria-hidden="true" />
+        <span className="anchor-alias" id="contribution-lineage" aria-hidden="true" />
+        <span className="anchor-alias" id="practice" aria-hidden="true" />
+        <span className="anchor-alias" id="agent-collaboration" aria-hidden="true" />
+        <section className="shell landing-philosophy" id="philosophy" data-home-section="philosophy" aria-labelledby="philosophy-title">
+          <div className="landing-philosophy__intro">
+            <p className="landing-label">Development &amp; AI philosophy</p>
+            <h2 id="philosophy-title">Extend what a team can do.</h2>
+            <p>I use AI to explore further and build more. Responsibility for the architecture and the result stays with me.</p>
+            <a className="landing-link" href="/models/#agent-collaboration">Explore how I work with models</a>
+            <br />
+            <a className="landing-link" href="/method/">Read my development and AI philosophy</a>
+            <br />
+            <a className="landing-link" href="/capabilities/">See how my work fits across the stack</a>
+          </div>
+          <div className="landing-principles">
+            {homePrinciples.map((principle) => (
+              <details className="landing-principle" key={principle.id}>
+                <summary><h3>{principle.title}<span aria-hidden="true">+</span></h3></summary>
+                <div><p>{principle.body}</p><a className="landing-link" href={principle.href}>{principle.example}</a></div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="shell landing-writing" id="writing" data-home-section="writing" aria-labelledby="writing-title">
+          <header>
+            <p className="landing-label">Writing</p>
+            <h2 id="writing-title">The decisions behind the work.</h2>
+            <p>Illustrated essays on how a platform comes together, where a boundary belongs, and what makes software useful to the next person.</p>
+            <a className="landing-link" href="/blog/">Explore all writing</a>
+          </header>
+          <div className="landing-writing__entries">
+            {featuredWriting.map(({ id, article }) => {
+              const dates = articleDates(article.slug);
+              const linkedin = linkedinPieces(articleLinkedInThreads[article.slug]);
+              return <article id={`post-${id}`} key={id}>
+              <div className="landing-writing__art" aria-hidden="true" style={artStyle(artFor(article.slug))}>
+                <ArtDrawing direction={artFor(article.slug)} id={`home-preview-${article.slug}`} compact />
+              </div>
+              <div className="landing-writing__copy">
+                <p className="landing-writing__topic">{topicFor(article).label}</p>
+                <h3><a href={articlePath(article)}>{article.title}</a></h3>
+                <p className="landing-writing__deck">{article.deck}</p>
+                <p className="landing-writing__meta">
+                  Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
+                  {dates.updated ? <>, updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
+                </p>
+                {linkedin.length ? (
+                  <p className="landing-writing__meta">
+                    On LinkedIn:{" "}
+                    {linkedin.map((piece, index) => (
+                      <Fragment key={piece.href}>
+                        {index ? ", " : null}
+                        <a href={piece.href} target="_blank" rel="noopener" data-linkedin-kind={piece.kind}>
+                          {piece.title}<span className="visually-hidden">, opens in a new tab</span>
+                        </a>
+                      </Fragment>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
+              </article>;
+            })}
+          </div>
+          {legacyWriting.filter(({ id }) => !featuredWriting.some((entry) => entry.id === id)).map(({ id, article }) => (
+            <p className="landing-writing__legacy" id={`post-${id}`} key={id}><a className="landing-link" href={articlePath(article)}>{article.title}</a></p>
+          ))}
         </section>
         <span className="anchor-alias" id="connect" aria-hidden="true" />
       </div>

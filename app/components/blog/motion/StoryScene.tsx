@@ -45,14 +45,14 @@ function Atlas({ p, frame, focus, resolve, opening }: WorldProps) {
         <path d="M85 160 145 125 205 155 145 191z" fill={p.paper} stroke={p.ink} />
         <path d="M85 160v45l60 31v-45m60-36v45l-60 36" fill={p.paper} stroke={p.ink} />
         <Text x={145} y={75} color={p.ink} anchor="middle" size={29} compact>{label}</Text>
-        <g opacity={1 - resolve}><Text x={145} y={338} color={p.ink} anchor="middle" size={22}>{i === 0 ? "src/api.py" : "project / path"}</Text></g>
+        <g opacity={1 - resolve}><Text x={145} y={338} color={p.ink} anchor="middle" size={22}>{i < 2 ? "src/api.py" : "Not scanned"}</Text></g>
       </g>)}
       <rect data-artifact="workspace-scope" x={50 - scopeSettle * 20} y="155" width={1050 + scopeSettle * 40} height="485" rx="30" fill="none" stroke={p.ink} strokeWidth="3" strokeDasharray="14 14" opacity={scopeVisibility * (1 - resolve * .65)} />
     </g>
     {projects.map((label, i) => <path key={label + "-address"} d={`M${278 + i * 315} ${490 + (i % 2) * 85}V660`} fill="none" stroke={p.ink} strokeWidth="2" strokeDasharray="5 6" opacity={reportResolve * .7} />)}
     {projects.map((label, i) => <g key={label} data-artifact={`report-address-${i}`} opacity={reportResolve} transform={`translate(${160 + i * 350} ${reportY})`}>
       <rect width="310" height="74" fill={p.paper} stroke={p.ink} /><rect width="8" height="74" fill={i === 1 ? p.accent : p.ink} />
-      {i > 0 ? <Text x={20} y={45} size={22} color={p.ink}>{label} / path</Text> : null}
+      {i > 0 ? <Text x={20} y={45} size={22} color={p.ink}>{label} · {i === 1 ? "src/api.py" : "not scanned"}</Text> : null}
     </g>)}
     <g data-artifact="application-finding" transform={`translate(${182 - dock * 10} ${420 + dock * (reportY + 10 - 420)})`}>
       <rect width="285" height="54" rx="3" fill={p.accent} stroke={p.ink} strokeWidth="2" />
@@ -91,7 +91,7 @@ function Prism({ p, frame, focus, resolve, arrival, opening }: WorldProps) {
       <Text x={0} y={169} anchor="middle" color={p.ink} size={32} compact>{name}</Text>
       <g opacity={endingVisibility(frame, resolve)}><path d="M0 181v17" stroke={p.ink} strokeWidth="2" />
         <rect x="-105" y="205" width="210" height="44" rx={i === 2 ? 20 : i === 1 ? 8 : 0} fill={p.paper} stroke={p.ink} strokeDasharray="5 5" />
-        <Text x={0} y={234} anchor="middle" color={p.ink} size={23}>Receiving tool</Text>
+        <Text x={0} y={234} anchor="middle" color={p.ink} size={21}>{i === 0 ? "Check receiving tool" : "Receiving tool"}</Text>
       </g>
     </g>)}
     <Text x={640} y={82} anchor="middle" size={30} color={p.ink} compact>One shared definition</Text>
@@ -119,8 +119,8 @@ function Instrument({ p, frame, resolve }: WorldProps) {
       <Text x={0} y={8} anchor="middle" size={45} color={p.ink} compact>Pinned tools</Text>
       <path d="M0 112v65m-15-12 15 12 15-12" fill="none" stroke={p.ink} strokeWidth="3" />
     </g>
-    <Text x={640} y={668} anchor="middle" color={p.ink} size={30}>Known environment</Text>
-    <Text x={640} y={720} anchor="middle" color={p.ink} size={25}>Independent inputs remain independent</Text>
+    <Text x={640} y={668} anchor="middle" color={p.ink} size={30}>Newer DB vs. older DB</Text>
+    <Text x={640} y={720} anchor="middle" color={p.ink} size={25}>Same tools. Verdict unknown.</Text>
   </>;
 }
 
@@ -141,9 +141,9 @@ function Margin({ p, frame, id, focus, resolve, opening }: WorldProps) {
         <path d="M35 170h520" stroke={p.ink} />
         <Text x={35} y={230} size={25} color={p.ink}>Inspect the artifact people install</Text>
       </Slab>
-      <rect x="855" y="280" width="285" height="170" rx="3" fill={p.material} stroke={p.ink} strokeDasharray="9 8" />
-      <Text x={998} y={345} anchor="middle" size={27} color={p.ink} compact>External</Text>
-      <Text x={998} y={384} anchor="middle" size={27} color={p.ink} compact>dependencies</Text>
+      <rect x="825" y="280" width="346" height="170" rx="3" fill={p.material} stroke={p.ink} strokeDasharray="9 8" />
+      <Text x={998} y={333} anchor="middle" size={25} color={p.ink} compact>External</Text>
+      <Text x={998} y={401} anchor="middle" size={25} color={p.ink} compact>dependencies</Text>
       <Text x={640} y={635} anchor="middle" size={28} color={p.ink}>Two inspection boundaries, not one</Text>
     </g>
     <g opacity={frame >= 650 ? 0 : 1} clipPath={`url(#${id}-editor-reveal)`} data-artifact="editor-finding">
@@ -157,6 +157,7 @@ function Margin({ p, frame, id, focus, resolve, opening }: WorldProps) {
         <Text x={22} y={85} size={24} color={p.ink}>src/api.py · line 42</Text>
         <Text x={22} y={118} size={22} color={p.ink}>Beside the relevant line</Text>
       </Slab>
+      <Text x={640} y={670} anchor="middle" size={27} color={p.ink}>Untrusted workspace: stop before scanning</Text>
     </g>
     {handoff > 0 && handoff < 1 ? <path d={`M${seam} 100V685`} stroke={p.ink} strokeWidth="2" strokeOpacity=".22" /> : null}
     <g opacity={endingVisibility(frame, resolve)} data-artifact="alternative-scan-outcomes"
@@ -193,9 +194,9 @@ function Continuity({ p, frame, focus, resolve, opening }: WorldProps) {
       <Text x={114} y={394 + i * 85} color={p.ink} size={40} compact>{label}</Text>
     </g>)}
     <g data-artifact="decision-and-reason" opacity={.7 + focus * .3}>
-      <Slab x={255} y={173} w={270} h={76} color={p.paper} ink={p.ink}><Text x={25} y={47} size={30} color={p.ink} compact>Decision</Text></Slab>
+      <Slab x={255} y={173} w={270} h={76} color={p.paper} ink={p.ink}><Text x={25} y={47} size={26} color={p.ink} compact>Keep the fallback</Text></Slab>
       <path d="M550 210C630 160 680 160 742 210" fill="none" stroke={p.ink} strokeWidth="2" />
-      <Slab x={745} y={173} w={270} h={76} color={p.paper} ink={p.ink}><Text x={25} y={47} size={30} color={p.ink} compact>Its reason</Text></Slab>
+      <Slab x={745} y={173} w={270} h={76} color={p.paper} ink={p.ink}><Text x={25} y={47} size={23} color={p.ink} compact>Older inputs still exist</Text></Slab>
     </g>
     <g opacity={endingVisibility(frame, resolve)}>
       <rect x="745" y="643" width="385" height="68" fill={p.paper} stroke={p.ink} strokeDasharray="7 7" />
@@ -220,7 +221,7 @@ function Interlock({ p, frame, focus, resolve, opening }: WorldProps) {
     {labels.map((name, i) => <Text key={name} x={200 + i * 220} y={685} anchor="middle" color={p.ink} size={26}>{i + 1} · {name}</Text>)}
     <g opacity={endingVisibility(frame, resolve)}>
       <Slab x={106} y={142} w={292} h={75} color={p.paper} ink={p.ink}><Text x={23} y={47} size={27} color={p.ink}>Matching input</Text></Slab>
-      <Slab x={885} y={476} w={265} h={80} color={p.paper} ink={p.ink}><Text x={22} y={48} size={26} color={p.ink}>Changed input</Text></Slab>
+      <Slab x={885} y={476} w={265} h={80} color={p.paper} ink={p.ink}><Text x={15} y={48} size={22} color={p.ink}>Same bytes, different mode</Text></Slab>
       <path d="M870 448v120" stroke={p.ink} strokeWidth="9" />
       <Text x={1018} y={610} anchor="middle" size={27} color={p.ink}>Refused</Text>
       <path d="M398 180C455 180 475 250 450 290" fill="none" stroke={p.ink} strokeWidth="3" />
@@ -253,7 +254,7 @@ function Letterform({ p, frame, focus, resolve, opening }: WorldProps) {
     <g opacity={between(frame, 300, 360) * (1 - endingVisibility(frame, resolve))} data-artifact="live-attribute-link">
       <path d="M630 350C730 350 740 225 875 225" fill="none" stroke={p.ink} strokeWidth="2" />
       <rect x="905" y="592" width="282" height="42" fill={p.paper} stroke={p.ink} />
-      <Text x={1046} y={620} anchor="middle" size={25} color={p.ink}>Attribute ↔ live value</Text>
+      <Text x={1046} y={620} anchor="middle" size={25} color={p.ink}>Live radius: 12 to 24</Text>
     </g>
     <g opacity={endingVisibility(frame, resolve)}><rect x="895" y="638" width="292" height="58" fill={p.paper} stroke={p.ink} /><Text x={1041} y={676} anchor="middle" color={p.ink} size={25}>Fallback text metrics</Text></g>
     <Text x={590} y={730} anchor="middle" color={p.ink} size={29}>{chapter === 0 ? "Identity → live values → collections" : chapter === 1 ? "Connected behavior, built on shared foundations" : "Geometry and fallback text measurements"}</Text>

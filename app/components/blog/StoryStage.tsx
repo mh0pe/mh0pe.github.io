@@ -1,5 +1,6 @@
 import { motionStories, chapterForMoment, validatedReverseFloor, type MotionStory, type StoryMoment } from "@/app/data/article-motion";
 import { articleMobileLabels } from "@/app/data/article-mobile-labels";
+import { articleReadingNotes } from "@/app/data/article-reading-notes";
 import { StoryScene } from "@/app/components/blog/motion/StoryScene";
 import type { ArticleSource } from "@/app/data/blog";
 
@@ -7,6 +8,7 @@ export function StoryStage({ story, moment, rail = false, sources = [] }: { stor
   const direction = motionStories[story];
   const chapter = chapterForMoment(story, moment);
   const index = direction.chapters.indexOf(chapter);
+  const [noteChapter, fixed, changed, note] = articleReadingNotes[story];
   const instance = story + "-" + (rail ? "rail" : moment);
   const readingCue = rail ? undefined : chapter.readingCue ?? articleMobileLabels[story][index].orientation;
   const guides = <div className="article-story__mobile-guides">
@@ -35,6 +37,10 @@ export function StoryStage({ story, moment, rail = false, sources = [] }: { stor
       <div>
         <strong data-story-title>{chapter.title}</strong>
         <p data-story-caption>{chapter.caption}</p>
+        {!rail && index === noteChapter ? <div className="article-story__reading-note">
+          <div><strong>{fixed}</strong><strong>{changed}</strong></div>
+          <p className="story-reading-cue">{note}</p>
+        </div> : null}
         <p className="visually-hidden" id={instance + "-description"} data-story-description>{chapter.description}</p>
         <div className="article-story__tools">
           <details className="article-story__guide-disclosure"><summary>Diagram key</summary>{guides}</details>

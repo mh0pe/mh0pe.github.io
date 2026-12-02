@@ -407,57 +407,37 @@ html[data-theme="dark"] .hope-brand {
   outline-offset: 5px;
 }
 .hope-brand .site-footer__catalog {
-  padding-block: var(--edition-space-section);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
   border-bottom: 1px solid var(--edition-line);
 }
 .hope-brand .site-footer__catalog h2 {
-  font-size: clamp(2.5rem,4vw,4rem);
+  font-size: clamp(1.75rem,3vw,2.5rem);
   line-height: 1.1;
   max-width: 22ch;
-  margin: .75rem 0 2.5rem;
+  margin: 0 0 1.25rem;
 }
 .site-footer__catalog-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 0 2rem;
 }
-.hope-brand .site-footer__catalog-grid > a {
+.hope-brand .site-footer .site-footer__catalog-grid > a {
   display: flex;
-  align-items: start;
+  align-items: center;
   min-width: 0;
-  gap: .9rem;
-  padding-block: 1.5rem;
+  gap: .4rem;
+  padding-block: .6rem;
   border-top: 1px solid var(--hope-hairline);
+  font: 550 1rem/1.4 var(--hope-sans);
   text-decoration: none;
-}
-.site-footer__catalog-number {
-  font-size: .8rem;
-  padding-top: .4rem;
-  color: var(--edition-footer-muted);
-}
-.site-footer__catalog-grid > a > span:nth-child(2) {
-  flex: 1;
-  min-width: 0;
-}
-.site-footer__catalog-grid strong {
-  display: block;
-  font: 500 1.65rem/1.2 var(--hope-display);
-}
-.site-footer__catalog-grid small {
-  display: block;
-  max-width: 28ch;
-  font-size: .9rem;
-  line-height: 1.6;
-  margin-top: .6rem;
-  color: var(--edition-footer-muted);
+  overflow-wrap: anywhere;
 }
 .site-footer__catalog-grid svg {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  margin-top: .4rem;
 }
-.hope-brand .site-footer__catalog-grid a:hover strong {
+.hope-brand .site-footer__catalog-grid a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
@@ -546,20 +526,7 @@ html[data-theme="dark"] .hope-brand {
   .site-footer__catalog-grid {
   gap: 0 1.25rem;
 }
-  .site-footer__catalog-number {
-  display: none;
 }
-  .site-footer__catalog-grid strong {
-  font-size: 1.4rem;
-}
-  .site-footer__catalog-grid small {
-  font-size: .85rem;
-}
-}
-@media (max-width: 380px) {
-  .site-footer__catalog-grid {
-  grid-template-columns: minmax(0,1fr);
-} }
 @media (prefers-reduced-motion: reduce) {
   .landing-hope::after {
   animation: none;

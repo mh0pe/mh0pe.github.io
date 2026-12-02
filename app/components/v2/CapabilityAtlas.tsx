@@ -45,13 +45,13 @@ export default function CapabilityAtlas() {
             key={row.id}
             id={`capability-${row.id}`}
           >
-            <details open={index === 0 ? true : undefined}>
+            <details>
               <summary>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="capability-atlas__system">{row.system}</h3>
                 <small>{row.family}</small>
               </summary>
-              <div>
+              <div className="capability-atlas__detail" id={`capability-detail-${row.id}`}>
                 <p>{row.capability}</p>
                 <dl>
                   <div><dt>My contribution</dt><dd>{row.contribution}</dd></div>

@@ -122,7 +122,7 @@ test("exports the visual landing story as a static, outcome-first document", asy
     assert.ok(html.includes(`data-source-kind="${kind}"`), kind);
   }
   assert.match(html, /Read the reviewed change/i);
-  assert.equal((html.match(/class="landing-principle"/g) ?? []).length, 5);
+  assert.equal((html.match(/class="landing-principle"/g) ?? []).length, 3);
   assert.equal((html.match(/class="landing-employer"/g) ?? []).length, 10);
   assert.match(html, /class="landing-credential-groups"/);
   const galleries = [...html.matchAll(/<ul class="landing-credential-gallery">([\s\S]*?)<\/ul>/g)].map(([, gallery]) => gallery);

@@ -21,10 +21,12 @@ const routeCollections = {
 export function RouteFrame({
   current,
   motif,
+  nested = false,
   children,
 }: {
   readonly current?: string;
   readonly motif?: RouteMotifKey;
+  readonly nested?: boolean;
   readonly children: React.ReactNode;
 }) {
   const routeMotif = motif ?? resolveRouteMotif(current);
@@ -32,8 +34,9 @@ export function RouteFrame({
   const collection = collectionKey
     ? routeCollections[collectionKey as keyof typeof routeCollections]
     : undefined;
-  const primaryCurrent = routeMotif === "case-study" ? undefined : current;
-  const primarySection = routeMotif === "case-study" ? current : undefined;
+  const sectionOnly = nested || routeMotif === "case-study";
+  const primaryCurrent = sectionOnly ? undefined : current;
+  const primarySection = sectionOnly ? current : undefined;
 
   return (
     <>

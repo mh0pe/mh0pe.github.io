@@ -104,7 +104,7 @@ test("ARIA stays on semantic elements and forced colors remove decorative motifs
 
   assert.doesNotMatch(caseStudy, /className="case-hero__signal"\s+aria-label=/);
   assert.doesNotMatch(explorer, /className="attribution-chart"[\s\S]{0,100}aria-labelledby=/);
-  assert.doesNotMatch(header, /aria-current=/, "landing anchors must not announce a supporting page as current");
+  assert.match(header, /aria-current=\{currentKey === item\.key \? "page" : undefined\}/);
   assert.match(header, /data-active-section=\{activeKey === item\.key \? "true" : undefined\}/);
   assert.match(header, /<nav className="primary-nav" aria-label="Primary navigation">/);
   assert.match(

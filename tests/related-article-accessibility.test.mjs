@@ -15,7 +15,7 @@ test("all related cards keep their illustration and one native, visibly named de
     const region = html.match(/<section[^>]+aria-labelledby="related-writing-title"[\s\S]+?<\/section>/)?.[0];
     assert.ok(region, article.slug);
     const cards = [...region.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
-    const expected = relatedArticles(article);
+    const expected = relatedArticles(article).slice(0, 1);
     assert.equal(cards.length, expected.length, article.slug);
     for (const [index, [, card]] of cards.entries()) {
       assert.match(card, /<div class="journal-related__cover"[^>]*>[\s\S]*?<svg\b[^>]*aria-hidden="true"/);

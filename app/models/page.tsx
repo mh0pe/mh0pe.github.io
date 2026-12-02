@@ -14,10 +14,11 @@ export default function ModelsPage() {
       <RouteIntro
         code="Models / Collaboration"
         title="The models I work with."
-        summary="Compare model use across projects, then open the code changes behind each result."
+        summary="See which AI models are associated with my public work, how those associations are established, and which code changes they point to."
       >
+        <p className="model-reading-cue">Try comparing code changes instead of lines added. A large change can add many lines, but neither measure tells you what one model personally wrote.</p>
         <nav className="route-jump" aria-label="Model collaboration page sections">
-          <a href="#agent-collaboration">Explore the model view</a>
+          <a href="#agent-collaboration">Open the chart and filters</a>
           <a href="/proof/">How to read the public work</a>
         </nav>
       </RouteIntro>

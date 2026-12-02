@@ -10,6 +10,21 @@ import { ashEngineeringNotes } from "../../data/recent-public-notes";
 import { PublicEngineeringNotes } from "./PublicEngineeringNotes";
 import { caseStudyLinkedInThreads } from "../../data/linkedin-writing";
 import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
+import { articleBySlug, articlePath } from "../../data/blog";
+
+const caseDecisions = {
+  "automated-security-helper": ["Keep the evidence attached to the result, so a combined report still tells you what ran and what it missed.", "ashPr640", "Review how the report records scan coverage"],
+  "cloudformation-guard": ["Keep the verdict tied to the rule that produced it, so a rendered result does not change the meaning of the check.", "guardPr717", "Review the verdict-reporting change"],
+  "nix-windows": ["Build and review Windows support in independently testable steps instead of treating platform parity as a single switch.", "nixPr16347", "Review the minimal Windows derivation builder"],
+  "agent-systems": ["Keep the reason for the decision next to the working state, so a handoff does not depend on replaying the conversation.", "carlDecisions", "See how CARL records and recalls decisions"],
+} as const;
+
+const diagramTakeaways = {
+  "automated-security-helper": "Follow a finding from the application project into the combined report. The infrastructure check in another project can still be incomplete.",
+  "cloudformation-guard": "Keep the rule fixed and change the input. A missing value or an evaluation error does not turn into a passing result.",
+  "nix-windows": "The shared builder is integrated. The link to the public Windows implementation and the separate validation harness show which later steps were exercised.",
+  "agent-systems": "The decision and the work state arrive in the next session together. Recovery can restore context; a person still reviews new guidance.",
+} as const;
 
 const stageActions = {
   Pressure: "See the starting point",
@@ -26,6 +41,14 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
   const previous = caseStudies[(caseIndex - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(caseIndex + 1) % caseStudies.length];
   const engineeringNotes = caseStudy.id === "automated-security-helper" ? ashEngineeringNotes : [];
+  const [choice, choiceSource, choiceLabel] = caseDecisions[caseStudy.id];
+  const essaySlugs = caseStudy.id === "automated-security-helper" ? ["zero-findings", "security-feedback-where-you-work"]
+    : caseStudy.id === "agent-systems" ? ["handoffs-that-carry-the-work"] : [];
+  const essays = essaySlugs.map((slug) => {
+    const article = articleBySlug(slug);
+    if (!article) throw new Error("Missing related case study essay: " + slug);
+    return article;
+  });
   const sourceUrls = [...new Set(
     [...caseStudy.claims, ...engineeringNotes].flatMap((claim) => claim.sourceIds.map((sourceId) => publicSources[sourceId].href)),
   )];
@@ -57,13 +80,18 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               <nav className="section-code case-breadcrumb" aria-label="Breadcrumb">
                 <ol>
                   <li><a href="/">Home</a></li>
-                  <li><a href="/work/">Work</a></li>
+                  <li><a href="/work/">Projects</a></li>
                   <li aria-current="page">{caseStudy.family}</li>
                 </ol>
               </nav>
               <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>
               <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>
               <p className="case-hero__result">{caseStudy.operatingResult}</p>
+              <div className="case-choice">
+                <p><strong>My decision.</strong> {choice}</p>
+                <SourceLink sourceId={choiceSource}>{choiceLabel}</SourceLink>
+                {essays[0] ? <a className="hope-text-link" href={articlePath(essays[0])}>{essays[0].title}</a> : null}
+              </div>
               <div className="case-hero__code"><SourceLink sourceId={caseStudy.repositorySourceId}>View the working code<span className="visually-hidden">: {caseStudy.repository}</span></SourceLink></div>
               <dl className="case-hero__facts">
                 <div>
@@ -111,7 +139,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                 <p>Six stages connect the original pressure to the system that now exists.</p>
               </div>
             </div>
-            {layer ? <div className="case-path__mechanism"><ContributionScene kind={layer.kind} /></div> : null}
+            {layer ? <div className="case-path__mechanism"><ContributionScene kind={layer.kind} caption={diagramTakeaways[caseStudy.id]} /></div> : null}
             <ol className="case-path__list">
               {caseStudy.stages.map((stage) => {
                 const [primary, ...secondary] = stage.sourceIds;
@@ -179,6 +207,12 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                 </article>
               ))}
             </div>
+            {essays.length ? <nav className="case-related-reading" aria-labelledby="case-related-reading-title">
+              <h3 id="case-related-reading-title">Related essays</h3>
+              <ul>{essays.map((essay) => (
+                <li key={essay.slug}><a className="hope-text-link" href={articlePath(essay)}>{essay.title}</a></li>
+              ))}</ul>
+            </nav> : null}
           </div>
         </section>
 
@@ -197,6 +231,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                 <a className="text-action" href="/method/">Read my philosophy <span aria-hidden="true">→</span></a>
                 <a className="text-action" href="/proof/">Follow the public work <span aria-hidden="true">→</span></a>
               </div>
+              {caseStudy.id === "automated-security-helper" ? <p>If your team is facing a similar reporting problem, <SourceLink sourceId="linkedinMadison">you can find me on LinkedIn</SourceLink>.</p> : null}
             </div>
           </div>
         </section>

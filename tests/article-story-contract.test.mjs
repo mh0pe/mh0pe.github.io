@@ -316,13 +316,13 @@ test("feedback handoff continuously reveals opaque nonoverlapping artwork, inclu
     // background: installed package, external boundary and editor canvas.
     const installedX = 147;
     const installedWidth = Math.max(0, installedX + 600 - Math.max(installedX, seam));
-    const externalWidth = Math.max(0, 1140 - Math.max(855, seam));
+    const externalWidth = Math.max(0, 1171 - Math.max(825, seam));
     const editorWidth = Math.max(0, Math.min(880, seam) - 100);
     assert.ok(Math.max(installedWidth, externalWidth, editorWidth) >= 285,
       "at least one substantial composed artifact remains visible at frame " + frame);
     if (checkpoints.includes(frame)) {
       assert.match(html, /<g transform="translate\(147 210\)">/);
-      assert.match(html, /<rect x="855" y="280" width="285" height="170"/);
+      assert.match(html, /<rect x="825" y="280" width="346" height="170"/);
       assert.match(html, /<g transform="translate\(100 145\)">/);
     }
   }
@@ -360,7 +360,7 @@ test("live-value callout is opaque at authored middle and stays in its own band 
     assert.ok(Number(bounds.x) > layerX + 550, "callout starts beyond every layer's widest extent");
     assert.ok(Number(bounds.y) > 568 + 15, "callout is below the layer legend");
     assert.ok(Number(bounds.y) + Number(bounds.height) < 638, "callout does not cross the fallback metrics band");
-    assert.match(contents, /Attribute ↔ live value/);
+    assert.match(contents, /Live radius: 12 to 24/);
   }
 });
 

@@ -2,10 +2,10 @@
 import { publicSources } from "../../data/portfolio-v2";
 
 export const landingNavigation = [
-  { key: "work", label: "Work", href: "/#work" },
+  { key: "work", label: "Projects", href: "/work/" },
   { key: "writing", label: "Writing", href: "/blog/" },
-  { key: "philosophy", label: "Philosophy", href: "/#philosophy" },
-  { key: "experience", label: "Experience", href: "/#experience" },
+  { key: "philosophy", label: "Philosophy", href: "/method/" },
+  { key: "experience", label: "Experience", href: "/about/" },
   { key: "connect", label: "LinkedIn", href: publicSources.linkedinMadison.href },
 ] as const;
 
@@ -16,6 +16,7 @@ function NavigationLinks({ current, activeSection }: { readonly current?: string
     : section === "about" || section === "credentials"
       ? "experience"
       : section === "blog" ? "writing" : section;
+  const currentKey = current === "credentials" ? undefined : activeSection ? undefined : activeKey;
 
   return (
     <>
@@ -25,11 +26,12 @@ function NavigationLinks({ current, activeSection }: { readonly current?: string
           key={item.href}
           className={item.key === "connect" ? "primary-nav__conversation" : undefined}
           data-active-section={activeKey === item.key ? "true" : undefined}
+          aria-current={currentKey === item.key ? "page" : undefined}
           target={item.key === "connect" ? "_blank" : undefined}
           rel={item.key === "connect" ? "noopener" : undefined}
         >
           {item.label}
-          {activeKey === item.key ? <span className="visually-hidden">, current section</span> : null}
+          {activeKey === item.key && currentKey !== item.key ? <span className="visually-hidden">, current section</span> : null}
           {item.key === "connect" ? <span className="visually-hidden">, opens in a new tab</span> : null}
         </a>
       ))}

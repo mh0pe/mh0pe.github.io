@@ -108,16 +108,16 @@ export function CloudRuntimeWorld({ p, frame }: CapabilityWorldProps) {
       <g transform={`translate(${(1 - learn) * -8 - learnEntry * 12} ${(1 - learn) * -6 - learnEntry * 12})`}>
         <Paper p={p} x={24} y={87} w={218} h={131}>
           <Label x={16} y={32} p={p}>Example path</Label>
-          <Label x={16} y={77} p={p} size={28}>package /</Label>
-          <Label x={16} y={111} p={p} size={28}>feature</Label>
+          <Label x={16} y={77} p={p} size={23}>testhelpers/</Label>
+          <Label x={16} y={111} p={p} size={23}>jest-autoclean</Label>
         </Paper>
       </g>
       <Label x={262 - learnEntry * 12} y={165 - learnEntry * 12} p={p} size={37} anchor="middle">=</Label>
       <g transform={`translate(${(1 - learn) * 8 - learnEntry * 12} ${(1 - learn) * 6 - learnEntry * 12})`}>
         <Paper p={p} x={282} y={87} w={224} h={131}>
           <Label x={16} y={32} p={p}>Actual export</Label>
-          <Label x={16} y={77} p={p} size={28}>package /</Label>
-          <Label x={16} y={111} p={p} size={28}>feature</Label>
+          <Label x={16} y={77} p={p} size={23}>testhelpers/</Label>
+          <Label x={16} y={111} p={p} size={23}>jest-autoclean</Label>
         </Paper>
       </g>
     </Window>
@@ -157,7 +157,7 @@ export function MCPWorld({ p, frame }: CapabilityWorldProps) {
     </Window>
     <Window p={p} x={660} y={132} title="Images" selected={chapter === 1} name="images"
       footer="Inspect first. Extract by choice.">
-      <Label x={36} y={110} p={p} size={25} weight={650}>Inspect assets</Label>
+      <Label x={36} y={110} p={p} size={21} weight={650}>Inspect without writing</Label>
       <rect x="36" y="125" width="193" height="89" rx="3" fill="none" stroke={p.ink} />
       <Picture p={p} x={49} y={139} w={76} h={59} />
       <Picture p={p} x={138} y={139} w={76} h={59} />

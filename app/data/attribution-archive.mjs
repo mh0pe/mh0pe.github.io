@@ -31,6 +31,10 @@ export async function joinAttributionArchive(seed, chunks) {
   validateArchiveManifest(seed);
   if (chunks.length !== seed.archive.length) fail('missing chunks');
   const decoded = await Promise.all(chunks.map((bytes, index) => decodeAttributionChunk(seed, seed.archive[index], bytes)));
+  return assembleDecodedArchive(seed, decoded);
+}
+
+async function assembleDecodedArchive(seed, decoded) {
   const data = { ...decoded[0].data, commits: decoded.flatMap(part => part.data.commits) };
   const basis = decoded.map(part => part.basis).join('');
   if (await archiveHash(new TextEncoder().encode(basis)) !== seed.basisCodesSha256) fail('basis binding mismatch');
@@ -72,7 +76,7 @@ export async function loadAttributionArchive(seed, { fetcher = globalThis.fetch,
   const abort = () => controller.abort();
   if (signal?.aborted) fail('request aborted');
   signal?.addEventListener('abort', abort, { once: true });
-  const bytes = new Array(seed.archive.length); let next = 0;
+  const decoded = new Array(seed.archive.length); let next = 0;
   async function worker() {
     while (next < seed.archive.length) {
       const index = next++, descriptor = seed.archive[index];
@@ -80,15 +84,17 @@ export async function loadAttributionArchive(seed, { fetcher = globalThis.fetch,
       try {
         if (controller.signal.aborted) fail('request aborted');
         const response = await fetcher(new URL(descriptor.href, origin).href, { signal: controller.signal, credentials: 'omit', mode: 'same-origin', redirect: 'error' });
-        bytes[index] = await boundedResponse(response, descriptor.bytes, controller.signal);
-        await decodeAttributionChunk(seed, descriptor, bytes[index]);
+        const bytes = await boundedResponse(response, descriptor.bytes, controller.signal);
+        decoded[index] = await decodeAttributionChunk(seed, descriptor, bytes);
       } finally { clearTimeout(timer); }
     }
   }
   try {
     await Promise.all(Array.from({ length: Math.min(3, seed.archive.length) }, worker));
     if (controller.signal.aborted) fail('request aborted');
-    return await joinAttributionArchive(seed, bytes);
+    const archive = await assembleDecodedArchive(seed, decoded);
+    if (controller.signal.aborted) fail('request aborted');
+    return archive;
   } catch (error) { controller.abort(); throw error; }
   finally { signal?.removeEventListener('abort', abort); }
 }

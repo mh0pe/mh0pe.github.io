@@ -71,9 +71,9 @@ test("renders one visual landing journey with four distinct contribution stories
   assert.deepEqual(sections, [
     "opening",
     "selected-work",
+    "context",
     "philosophy",
     "writing",
-    "context",
   ]);
 
   assert.match(html, /Madison Hope Steiner/i);
@@ -114,7 +114,8 @@ test("renders one visual landing journey with four distinct contribution stories
     assert.ok(contribution.indexOf("<h3") < contribution.indexOf("<figure"), "the outcome precedes its illustration");
     assert.match(contribution, /<strong>My contribution<\/strong>/);
     assert.match(contribution, /<summary>Explore the changes and source history<\/summary>/);
-    assert.match(contribution, /Open the code/);
+    const visibleProof = contribution.match(/Read (?:a reviewed change|the proposed change)/);
+    assert.ok(visibleProof && visibleProof.index < contribution.indexOf("<details"), "a precise proof link is visible before disclosure");
     assert.match(contribution, /Read the reviewed change/);
     assert.match(contribution, /class="source-records__details" open=""/);
     assert.match(contribution, /href="\/work\/[a-z-]+\/">Read the project story/);
@@ -201,11 +202,12 @@ test("renders contribution scope, model context, independence, and compatibility
   assert.doesNotMatch(html, /Live upstream|Model spectrum|trusted by/i);
 });
 
-test("landing page contains complete philosophy, organizational scope and earned credentials without another route", async () => {
+test("landing page contains selected philosophy, complete organizational scope and earned credentials", async () => {
   const html = (await readFile(new URL("pages-dist/index.html", root), "utf8")).replaceAll("<!-- -->", "");
   const principles = [...html.matchAll(/<details class="landing-principle"[\s\S]*?<\/details>/g)].map(([value]) => value);
-  assert.equal(principles.length, developmentPhilosophy.length);
-  for (const [index, principle] of developmentPhilosophy.entries()) {
+  const selected = developmentPhilosophy.filter(({ id }) => ["constraints", "meaning", "judgment"].includes(id));
+  assert.equal(principles.length, selected.length);
+  for (const [index, principle] of selected.entries()) {
     assert.ok(principles[index].includes(escapeHtml(principle.title)), principle.title);
     assert.ok(principles[index].includes(escapeHtml(principle.body)), principle.id);
     assert.ok(principles[index].includes(`href="${principle.href}"`), principle.href);
@@ -222,7 +224,7 @@ test("landing page contains complete philosophy, organizational scope and earned
   }
   assertAnonymousLandingMarkup(html);
 
-  const credentialSection = html.match(/<section\b[^>]*\bid="credentials"[^>]*>[\s\S]*?(?=<span\b[^>]*\bid="connect")/)?.[0];
+  const credentialSection = html.match(/<section\b[^>]*\bid="credentials"[^>]*>[\s\S]*?(?=<span\b[^>]*\bid="frontier")/)?.[0];
   assert.ok(credentialSection, "the full learning record is a homepage section");
   assert.match(credentialSection, /class="landing-credential-groups"/);
   assert.doesNotMatch(credentialSection, /<details\b|\shidden(?:\s|=|>)|aria-hidden="true"/);
@@ -281,7 +283,7 @@ test("renders every primary redesign route with its promised content", async () 
     assert.match(html, pattern, pathname);
     if (pathname === "/about") assertAnonymousAboutMarkup(html);
     if (pathname === "/capabilities") {
-      const systemCount = (html.match(/id="capability-[^"]+"/g) ?? []).length;
+      const systemCount = (html.match(/<li[^>]*id="capability-[^"]+"/g) ?? []).length;
       assert.ok(systemCount > 0);
       assert.ok(
         html.includes(`How I help / ${String(systemCount).padStart(2, "0")} systems`),
@@ -337,7 +339,7 @@ test("source keeps the requested outcome hierarchy and public-state fields", asy
   }
 
   assert.match(workPage, /<p>\{caseStudy\.plainResult\}<\/p>/);
-  assert.match(workPage, /<h3>\{caseStudy\.proofState\}<\/h3>/);
+  assert.match(workPage, /<h3>\{caseStudy\.title\}<\/h3><p>\{caseStudy\.proofState\}<\/p>/);
 
   assert.doesNotMatch(casePage + workPage, /—/);
 });
@@ -351,13 +353,13 @@ test("renders the work index with outcomes, audience, role, and linked implement
   assert.match(html, /Teams can coordinate security across many projects without losing control/i);
   assert.match(html, /available in the linked public fork and branches/i);
   assert.match(html, /available as working implementations across the linked public projects/i);
-  for (const headline of [
-    "Security at scale, with ownership intact.",
-    "Policy results that preserve intent.",
-    "Windows support in testable steps.",
-    "Agent teams that carry context forward.",
+  for (const [id, headline] of [
+    ["automated-security-helper", "Security at scale, with ownership intact."],
+    ["cloudformation-guard", "Policy results that preserve intent."],
+    ["nix-windows", "Windows support in testable steps."],
+    ["agent-systems", "Agent teams that carry context forward."],
   ]) {
-    assert.ok(html.includes(`<h3>${headline}</h3>`), headline);
+    assert.ok(html.includes(`<h3 id="project-${id}" tabindex="-1">${headline}</h3>`), headline);
   }
 });
 

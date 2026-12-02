@@ -1,11 +1,11 @@
 {
   "kind": "Rendered static sharing graphics, not webpage screenshots",
   "renderer": "Remotion 4.0.520",
-  "sourceHash": "69f5c838b9201b47ebdc90d83fb740f638377ced6081fa2df3767f42e1f0a330",
+  "sourceHash": "081ff65d2d1bd2f82628949dfadf820fb1f6bdd58c893ae4469f619124305a45",
   "inputs": [
     {
       "file": "app/data/social-pages.json",
-      "sha256": "7578639dffdc521ec3ee5321aae94a610f1e63ccc65bf02c0f2a998c5d5b84b1"
+      "sha256": "be5b95d1dd773bb09446fd0d98c310ef07dbfaa24ce92a799ededde1beb533d0"
     },
     {
       "file": "app/data/social.ts",
@@ -29,7 +29,7 @@
     },
     {
       "file": "app/data/credentials.ts",
-      "sha256": "d1a78ac19576673489943e34b2148ec5c6817792a52f3a7b307c78bdad666d75"
+      "sha256": "ff2b7b4f9390db2a77d82f259e7d61490a7bba5f67f9ad90eacffcfbc3bb5384"
     },
     {
       "file": "app/data/architecture-atlas.ts",
@@ -49,7 +49,7 @@
     },
     {
       "file": "app/components/blog/motion/StoryScene.tsx",
-      "sha256": "9abef0a2780eca2a2fda1df02a1dc0fa1d030d7511bdd66f187d630c40cdcda9"
+      "sha256": "d79d0f9dc61f1826bd49ac3a3dfccb6ff2ed6c615639732d384053e685235525"
     },
     {
       "file": "app/components/blog/motion/story-timing.ts",
@@ -65,7 +65,7 @@
     },
     {
       "file": "app/components/blog/motion/TurboLeanWorld.tsx",
-      "sha256": "a4dbf2e53c4f3c7c613d58433231d1477eba225e6b5960f52d2027e8a601f4aa"
+      "sha256": "c65a3d85c903177a21b9be716a2492b5f0f49a1041938202e76e03d3522d6e16"
     },
     {
       "file": "app/components/blog/motion/miura-geometry.ts",
@@ -73,19 +73,19 @@
     },
     {
       "file": "app/components/blog/motion/CapabilityScenes.tsx",
-      "sha256": "e1ee9e7e62c5696f3c18c71cc8c13ea136c843c6c63ee064b4de45be046fc652"
+      "sha256": "658f4299d5ce3dfe198e84e7e6548f2b395ddfa97744353a6963e59f1fa4438a"
     },
     {
       "file": "app/components/blog/motion/ScanReceiptWorld.tsx",
-      "sha256": "ac46ab6a081eec35bfb40cb2371b129967e180d6c43c3ecdaf10ff18c8d0ae7e"
+      "sha256": "73f6dc8efde6a696fec4e5447025307a8a0d38b220250059cb57e7b8dcfd67be"
     },
     {
       "file": "app/components/blog/motion/EngineeringWorlds.tsx",
-      "sha256": "599d2131b7720e1e36bbf0953bf4d47a05ef22bd73299100444a389779570478"
+      "sha256": "fc3cf599882a29b8e4d4578958e231e3460321133619edb03a7eb6926eff57f8"
     },
     {
       "file": "app/components/v3/LivingArchitecture.tsx",
-      "sha256": "572f5fb7b99dbd7848f1f0b80e88f8730640a2b35aafcb936488e10b32994cdf"
+      "sha256": "c5ebee3bdf62f6bbebfd3ca25ce11780defb7b89b2424f9b2388482af31c8d60"
     },
     {
       "file": "public/fonts/newsreader-variable.woff2",
@@ -101,7 +101,7 @@
     },
     {
       "file": "package-lock.json",
-      "sha256": "a7c80529caed5c870d71b4ba030edf3b310d44a6f57270d5820994a808823cda"
+      "sha256": "caf21e49395a65b0453b1aeae8dc4bfae281cdb95d4aefda0ac3dcd25dd4fbb7"
     },
     {
       "file": "public/portraits/madison-outdoor-720.webp",
@@ -141,19 +141,19 @@
       "alt": "Bringing Hope to systems at scale. Four assembled layers represent foundations, security, developer tools, and AI workflows.",
       "width": 1200,
       "height": 630,
-      "bytes": 57895,
-      "sha256": "602ce162c07eb00fa00d0375ee6f6f7cb6e19f6e379e77deb65a2e2843898b3c"
+      "bytes": 57820,
+      "sha256": "7542668cec1255fc4038cf32526696ac34838655ef3b3aa57597a8953756f727"
     },
     {
       "path": "/blog/",
       "file": "writing.jpg",
       "art": "journal",
-      "title": "Notes from the work | Madison Hope Steiner",
+      "title": "AI and software engineering essays | Madison Hope Steiner",
       "alt": "Notes from the work by Madison Hope Steiner. Three illustrated editorial sheets introduce essays on engineering and AI.",
       "width": 1200,
       "height": 630,
-      "bytes": 45763,
-      "sha256": "7bcc5a23125ca6acb3d64680eb0756b7d1f9dd8b1506e2bc314d402afa2d98e4"
+      "bytes": 45718,
+      "sha256": "046d1b33a6f5bd8cd92eea1e5bfae769c1e434a2935fd6098f582375543819fc"
     },
     {
       "path": "/blog/where-the-proof-stops/",
@@ -163,8 +163,8 @@
       "alt": "An illustrated path shows one compiler translation from Lean's LCNF input to TurboLean's LNIR output.",
       "width": 1200,
       "height": 630,
-      "bytes": 54659,
-      "sha256": "9e36354edf45ba958edd008a1d5a6756c035b6003839fd86e05d6db99e9a893e"
+      "bytes": 54220,
+      "sha256": "3b0031c0bcf157effe3c4d38e5a22e93546f2990834a5fec272edd97f7efb74a"
     },
     {
       "path": "/blog/zero-findings/",
@@ -174,8 +174,8 @@
       "alt": "Two scan receipts show the same zero findings. The essay compares which checks ran and the age of their data.",
       "width": 1200,
       "height": 630,
-      "bytes": 58175,
-      "sha256": "a08343cc3b9bfb508d68abaa548ccb3a8c6f5bd1418786471c7373b9ecc4312c"
+      "bytes": 58107,
+      "sha256": "0186b86b76b188bcaf2f3cf1b5b3330d51b445c0886199b45b4a5f03a52865f0"
     },
     {
       "path": "/blog/slowest-shard/",
@@ -185,8 +185,8 @@
       "alt": "Three test workers have equal counts of tiles, but one has the longest tests and takes the longest to finish.",
       "width": 1200,
       "height": 630,
-      "bytes": 52391,
-      "sha256": "4621d9c6de8c8cf688cf6bd9eaab1de167a000f7d8eaf7e57b08627decccff7b"
+      "bytes": 52352,
+      "sha256": "bf2aa36c2cf33abbe505627fb50a504b4b242bc0a7150b6eb80ac08148f530d8"
     },
     {
       "path": "/blog/support-is-a-matrix/",
@@ -196,8 +196,8 @@
       "alt": "A build matrix shows how SDK versions, component settings, and chip capabilities decide which interface is available.",
       "width": 1200,
       "height": 630,
-      "bytes": 52854,
-      "sha256": "487f2b2d1917cbf6ba1d717908dbaaa902b0fcc206d0577e6bebb6f9912a52e2"
+      "bytes": 53548,
+      "sha256": "7cc5cef56a87bb4a64005005863dc32cff43cbb2e1f616d5ec56c9a53202bdfe"
     },
     {
       "path": "/blog/workspace-security/",
@@ -207,8 +207,8 @@
       "alt": "A shared view. Local context. Three separate project territories illustrate workspace security in Automated Security Helper.",
       "width": 1200,
       "height": 630,
-      "bytes": 55127,
-      "sha256": "1497ca3fd181af89b885ca1893a16a5f4432d65556e99ecd7a848725d5ac2f4b"
+      "bytes": 54829,
+      "sha256": "f6092df78b461efa4b936db47d9f41cc38eb290c6950e63d003057411178e516"
     },
     {
       "path": "/blog/one-definition-many-agent-tools/",
@@ -218,8 +218,8 @@
       "alt": "One definition. Fifteen native forms. A shared diamond-shaped definition is surrounded by platform-specific packages.",
       "width": 1200,
       "height": 630,
-      "bytes": 60438,
-      "sha256": "9a2bc24de2fd61817b8cb3ea910cb5d51b61475d7eb5b84a6825b075cca61376"
+      "bytes": 60350,
+      "sha256": "b399d5eff7f72370244e2dfd6283109fa1fbafd17ecad3026e56b1405a0d001c"
     },
     {
       "path": "/blog/reproducible-security-checks/",
@@ -229,8 +229,8 @@
       "alt": "The tools are part of the result. A fixed tool collar sits beside separate code, rules, and external-data inputs.",
       "width": 1200,
       "height": 630,
-      "bytes": 58115,
-      "sha256": "9a86ffff300d037098cc952f281e97819fc4c0a433321f7f66204b8061db32ef"
+      "bytes": 57736,
+      "sha256": "5170d7e66e18934a724f56a24a6dc3e09f9a4fb47b49e63f120134b2d81cf2a5"
     },
     {
       "path": "/blog/security-feedback-where-you-work/",
@@ -240,8 +240,8 @@
       "alt": "Security feedback, where the work happens. The illustration shows the installed ASH package and external dependencies as separate inspection boundaries.",
       "width": 1200,
       "height": 630,
-      "bytes": 63384,
-      "sha256": "f8a089d199015584a913431bc59915caba16ef8d50e3544b781d5f44faabc060"
+      "bytes": 63236,
+      "sha256": "3be78aa9521b0ddb3ed0a392be546e3641a28d3dc55dee5f29dde8e0e055e76c"
     },
     {
       "path": "/blog/handoffs-that-carry-the-work/",
@@ -251,8 +251,8 @@
       "alt": "Carry the work, not just the conversation. A folded handoff sheet keeps Why, Now, and Next together.",
       "width": 1200,
       "height": 630,
-      "bytes": 63768,
-      "sha256": "91d2889902e243e11d37230976bb1548734bc92fe0d228a9eb13691f68c9d123"
+      "bytes": 64218,
+      "sha256": "c5ab5648681587f856428a03f438c562fb3f11588788e23f62f193920205f5e8"
     },
     {
       "path": "/blog/integrity-bound-yarn-pnp-for-bazel/",
@@ -262,8 +262,8 @@
       "alt": "Make the build prove what it loaded. Interlocking inspection rings illustrate file identity before a resolver can load.",
       "width": 1200,
       "height": 630,
-      "bytes": 52667,
-      "sha256": "23379f2621490ede587bd201248044c0929808d5c30ec741013b1cf165ffc86b"
+      "bytes": 52636,
+      "sha256": "bf2c6186a725e9140b1a89b2de45453798b55d844fdc1757a85b75bccbb03e47"
     },
     {
       "path": "/blog/typed-svg-dom/",
@@ -273,8 +273,8 @@
       "alt": "A browser capability, built in layers. Transparent strata reveal the SVG document-model anatomy beneath a letterform.",
       "width": 1200,
       "height": 630,
-      "bytes": 59909,
-      "sha256": "51105f6c519747f04a56c969f51271602c6ad9ef160fb33819ca7cb75a686130"
+      "bytes": 59851,
+      "sha256": "bc3461b74d650b07617e01acedaebc2fa320471033a43da2fc783ab60f1989f3"
     },
     {
       "path": "/blog/aws-labs-mcp/",
@@ -284,8 +284,8 @@
       "alt": "Useful tools. Clear boundaries. Separate rooms represent documents, images, connection, and session capabilities.",
       "width": 1200,
       "height": 630,
-      "bytes": 75836,
-      "sha256": "e387934179a61fe4de15a7ba94ebabee6dbb351cfa7950fa917c2e3b5c0cb6d2"
+      "bytes": 75964,
+      "sha256": "924fe889f729dc390174d96c199b1798be5f82c6a376de3e91bc005cc8272fcd"
     },
     {
       "path": "/blog/cloud-runtime/",
@@ -295,8 +295,8 @@
       "alt": "Developer feedback is part of the platform. An illustrated preview distinguishes intended change from unresolved values.",
       "width": 1200,
       "height": 630,
-      "bytes": 81124,
-      "sha256": "e97bb3c7f0c694b71548259291e46cb1ddddc731237b92ab0b628cffdd162bcc"
+      "bytes": 81347,
+      "sha256": "fdb8ecd9dd6184135209a7587d4eefd544e069716ec1d5e2094c2cd005e55d61"
     },
     {
       "path": "/work/",
@@ -306,8 +306,8 @@
       "alt": "Systems built for the next team. Four labeled layers introduce foundations, security, developer tools, and AI workflows.",
       "width": 1200,
       "height": 630,
-      "bytes": 56521,
-      "sha256": "59f246bf22b347febe50dbc54e59727fdfd506eafd68262d9dc377b10ad3c401"
+      "bytes": 56459,
+      "sha256": "c29615e75c9dc1035737906c368dd405370ac3b7d8c77a7b3e8ed38262876626"
     },
     {
       "path": "/work/automated-security-helper/",
@@ -317,8 +317,8 @@
       "alt": "Shared security. Clear ownership. Separate project territories represent independently scoped security work.",
       "width": 1200,
       "height": 630,
-      "bytes": 59056,
-      "sha256": "6cd469b004a84205bf1302b7dee197bdc0a6fac7014ea57cb896a01794839527"
+      "bytes": 58786,
+      "sha256": "6bb6e91101c301b9993b913778cf8e9afd573a269ad5100cf0d8fc391dab5ce9"
     },
     {
       "path": "/work/cloudformation-guard/",
@@ -328,8 +328,8 @@
       "alt": "Keep policy intent intact. Separate pass, reject, missing, and error outcomes show distinct policy evaluation meanings.",
       "width": 1200,
       "height": 630,
-      "bytes": 47968,
-      "sha256": "a10eba13b34fdf3d2ac64e84196cc15c518ed849f5f2fabb6a723ad9309a5121"
+      "bytes": 47898,
+      "sha256": "2b9d27a9ae1fb7dc60145b6ecee7db151bad55853591aa618c4670bdf4efaff5"
     },
     {
       "path": "/work/nix-windows/",
@@ -339,8 +339,8 @@
       "alt": "A path across platforms. Interlocking tiles labeled Nix and Windows illustrate a staged platform boundary.",
       "width": 1200,
       "height": 630,
-      "bytes": 45091,
-      "sha256": "ac30864e1ca2963d43f84975ee46e4deef4dff2a7cb7009075eb5aadfe736abd"
+      "bytes": 45054,
+      "sha256": "7c03551afd1fbc6ee67e242400477123c4b26da667fc6130e81f5d95171fa13e"
     },
     {
       "path": "/work/agent-systems/",
@@ -350,8 +350,8 @@
       "alt": "Agent teams. Decisions that travel. A folded handoff sheet carries reasons, current state, and the next step.",
       "width": 1200,
       "height": 630,
-      "bytes": 61963,
-      "sha256": "6edd3b748614b704efa6c3d279c4839371fb45f7782752e8cb4792f4c1732d41"
+      "bytes": 62335,
+      "sha256": "a77169a8d75d1ba26c7cda5dda8968515fa6fdad90db7ba6a5ca4a65949b1cb2"
     },
     {
       "path": "/proof/",
@@ -361,8 +361,8 @@
       "alt": "Follow the result back to the work. Three illustrated source sheets are labeled code, review, and release.",
       "width": 1200,
       "height": 630,
-      "bytes": 52284,
-      "sha256": "a5d3715e285d2412d06d70b7ca2e58818c4d6d4fc0534db3f4c61f51a72e1963"
+      "bytes": 52256,
+      "sha256": "9c1b77e5316303f105d2d84ebfc8111079ef3963d9eefa2467d276fcfa9c2796"
     },
     {
       "path": "/about/",
@@ -372,8 +372,8 @@
       "alt": "Experience across industries. A portrait of Madison Hope Steiner accompanies the experience page.",
       "width": 1200,
       "height": 630,
-      "bytes": 62969,
-      "sha256": "cda8c8a5e73891884052f503a2c5d3111ddf150d0980182c7ee5bb0cff77330a"
+      "bytes": 62925,
+      "sha256": "b254ec32a3cc7dc9bc6bb4a1e1eb93fc4b43cc32f55f778ec7aa20fcabb4b2ac"
     },
     {
       "path": "/credentials/",
@@ -383,8 +383,8 @@
       "alt": "Curiosity, put into practice. Earned certification badges accompany Madison Hope Steiner's learning history.",
       "width": 1200,
       "height": 630,
-      "bytes": 67300,
-      "sha256": "0100ebc25eb3f9d93c10940717cb3009b1f4e85e78e76010e6cc663e84804593"
+      "bytes": 67274,
+      "sha256": "2d1b66bb05fe4100c2e0ae35eb39e0232e1550478ae91dd6015a90a0870811bd"
     },
     {
       "path": "/decisions/",
@@ -394,8 +394,8 @@
       "alt": "The trade-off is part of the architecture. Three editorial cards identify pressure, choice, and cost.",
       "width": 1200,
       "height": 630,
-      "bytes": 53481,
-      "sha256": "0a76f6dd33771d7a7ea5f636c7c6f9f473195879be740cbf0f593dc66e58ac8e"
+      "bytes": 53445,
+      "sha256": "907ba578d6b724e3d0d40a2e76f523a5efae128efd3321fe5a47976f0b0a430e"
     },
     {
       "path": "/method/",
@@ -405,8 +405,8 @@
       "alt": "Build capability. Keep responsibility. Three connected editorial sheets represent understand, build, and verify.",
       "width": 1200,
       "height": 630,
-      "bytes": 54508,
-      "sha256": "f956360cab0c3c871a8eb354e23adbfdbcbbd6a196280b7b920af02adcee2302"
+      "bytes": 54436,
+      "sha256": "5b34a123e2ae32a40ec62f10963e1c037ae90f09cd66d7e5bd234f81dd3784e2"
     },
     {
       "path": "/capabilities/",
@@ -416,8 +416,8 @@
       "alt": "Tools other teams can use. Assembled layers show work spanning foundations, security, developer tools, and AI workflows.",
       "width": 1200,
       "height": 630,
-      "bytes": 54666,
-      "sha256": "cc11446c71121234c091298e754b56dbd2c6ab215cdb3415eba0d5dcb57284eb"
+      "bytes": 54653,
+      "sha256": "684881aeb7a8c9bf1ee00be43d41b5f0b40c1bb964f116fcf749ba4861388162"
     },
     {
       "path": "/models/",
@@ -427,8 +427,8 @@
       "alt": "The models I work with. Three editorial sheets labeled Direction, Models, and Review illustrate a collaborative workflow.",
       "width": 1200,
       "height": 630,
-      "bytes": 47154,
-      "sha256": "8c9dfa637ed1fecf48a641d4fd4d8b8b7a6865003e0cb5baeb17212f52973845"
+      "bytes": 47108,
+      "sha256": "24bf11e65222fd8880be813db579d98b64d19b7584be653dc49dfe2a9e3977a5"
     },
     {
       "path": "/404.html",
@@ -438,8 +438,8 @@
       "alt": "Another way into the work. An open editorial doorway introduces links back to the portfolio.",
       "width": 1200,
       "height": 630,
-      "bytes": 41097,
-      "sha256": "661cf4e6bdc4b068efa8aead834c9d1e10cf95e27cf3812e2f9e4392659cc908"
+      "bytes": 41196,
+      "sha256": "fbd59b1c388518305c14c29a250a4b24f5a5f874dd1616522c34c78bd940f725"
     }
   ],
   "aliases": [

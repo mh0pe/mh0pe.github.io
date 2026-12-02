@@ -89,6 +89,22 @@ test('loader limits concurrency, requires same-origin requests and exposes only 
   assert.ok(max<=3);assert.equal(calls,seed.archive.length);assert.deepEqual(loaded.data,expected);
 });
 
+test('the network loader verifies each chunk exactly once and retains complete archive checks', async (t) => {
+  const counts = new Map(seed.archive.map(({sha256}) => [sha256, 0]));
+  const digest = crypto.subtle.digest.bind(crypto.subtle);
+  t.mock.method(crypto.subtle, 'digest', async (...args) => {
+    const result = await digest(...args);
+    const hex = Buffer.from(result).toString('hex');
+    if (counts.has(hex)) counts.set(hex, counts.get(hex) + 1);
+    return result;
+  });
+  const transport = {origin:'https://portfolio.invalid',fetcher:async url=>new Response(files.get(new URL(url).pathname))};
+  const loaded = await loadAttributionArchive(seed, transport);
+  assert.deepEqual(loaded, result);
+  assert.ok([...counts.values()].every(count => count === 1), 'each fetched chunk is verified once');
+  await assert.rejects(loadAttributionArchive({...seed, expandedSha256:'f'.repeat(64)}, transport), /complete archive integrity/);
+});
+
 test('HTTP errors, oversized bodies, interrupted streams and timeouts do not return partial data; retry succeeds', async () => {
   for(const fetcher of [async()=>new Response('',{status:503}),async()=>new Response(new Uint8Array(32769)),async()=>new Response(new Uint8Array(2)),async(_url,{signal})=>new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}))]){
     await assert.rejects(loadAttributionArchive(seed,{origin:'https://portfolio.invalid',timeoutMs:10,fetcher}));

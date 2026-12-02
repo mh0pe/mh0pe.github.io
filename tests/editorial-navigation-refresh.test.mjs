@@ -15,10 +15,10 @@ test("the homepage leads with a flagship case and keeps recent work and capabili
   assert.match(html, /href="\/capabilities\/"/);
 });
 
-test("writing exposes topic controls before the featured essay and gives each catalog card one link", async () => {
+test("writing leads with a featured essay before topic controls and gives each catalog card one link", async () => {
   const html = await read("blog/index.html");
   const topics = html.indexOf('class="journal-topics"');
-  assert.ok(topics >= 0 && topics < html.indexOf('class="journal-feature"'));
+  assert.ok(topics > html.indexOf('class="journal-feature"'));
   const entries = [...html.matchAll(/<article class="journal-entry"[\s\S]*?<\/article>/g)].map(([entry]) => entry);
   assert.ok(entries.length > 0);
   for (const entry of entries) {

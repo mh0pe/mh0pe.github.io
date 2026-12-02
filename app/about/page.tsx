@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { Arrow, SourceLink } from "../components/v2/Evidence";
 import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import AboutPortrait from "../components/v3/AboutPortrait";
-import { organizationContexts, portfolioIdentity } from "../data/portfolio-v2";
+import { organizationContexts } from "../data/portfolio-v2";
 import professionalHistory from "../data/professional-history.json";
 import { routeMetadata } from "../data/route-metadata";
 
@@ -35,12 +35,12 @@ export default function AboutPage() {
       <RouteIntro
         code="Experience / Organizational range"
         title="Experience across industries."
-        summary="Madison Hope Steiner designs AI, cloud, security, data, and developer systems that teams can operate with confidence."
+        summary="My work spans security, financial systems, automotive data and cloud platforms."
         visual={<AboutPortrait />}
       >
-        <p className="route-intro__note">
-          {portfolioIdentity.roleBasis} <SourceLink sourceId="linkedinMadison">View professional background</SourceLink>
-        </p>
+        <p className="experience-first-scope"><strong>Amazon Web Services.</strong> Organizational scope includes cloud infrastructure, application security, and developer tools.</p>
+        <p>In my public work, I <a className="hope-text-link" href="/work/automated-security-helper/">helped keep project ownership visible in combined security reports</a>.</p>
+        <SourceLink sourceId="linkedinMadison">View on LinkedIn</SourceLink>
       </RouteIntro>
 
       <section className="route-section" id="impact" aria-labelledby="impact-title">
@@ -50,6 +50,7 @@ export default function AboutPage() {
             <div>
               <h2 id="impact-title">Where I have contributed.</h2>
               <p>The organizations I have worked with, the environments they operate in, and selected areas where I contributed.</p>
+              <a className="hope-text-link" href="/work/">Explore my open-source projects <Arrow /></a>
             </div>
           </div>
           <ol className="career-ledger career-ledger--unified">
@@ -97,7 +98,6 @@ export default function AboutPage() {
             <h2 id="about-close-title">Range matters when it changes the architecture.</h2>
             <p>Security, regulation, scale, customer experience, and platform ownership create different constraints. The work is to turn those constraints into systems teams can keep using.</p>
             <div className="button-row">
-              <a className="text-action" href="/work/">Explore the systems <Arrow /></a>
               <a className="text-action" href="/method/">Read my philosophy <Arrow /></a>
             </div>
           </div>

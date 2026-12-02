@@ -94,6 +94,7 @@ export function TurboLeanWorld({ p, frame, id }: { p: Ink; frame: number; id: st
       })}
       {[["Proved", p.material, 98], ["No proof", p.accent, 466], ["Rejected", `url(#${id}-excluded)`, 850]].map(([text, fill, at]) =>
         <g key={text}><rect x={at} y="678" width="46" height="40" fill={String(fill)} stroke={p.ink} strokeWidth="2" /><Label x={Number(at) + 62} y={711} text={text} p={p} /></g>)}
+      <Label x={98} y={761} text="Batteries count corrected: 59 to 53" p={p} size={30} />
     </g> : null}
   </g>;
 }

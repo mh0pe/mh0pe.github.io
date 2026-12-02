@@ -1798,11 +1798,9 @@ summary {
 }
 
 .case-hero__facts dt {
-  margin-bottom: 0.65rem;
+  margin-bottom: .4rem;
   color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  text-transform: uppercase;
+  font: 600 .875rem/1.35 var(--hope-sans);
 }
 
 .case-hero__facts dd {

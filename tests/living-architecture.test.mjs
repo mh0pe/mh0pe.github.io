@@ -37,7 +37,7 @@ test("art keeps meaningful labels in HTML and no essential labels in SVG", () =>
   const svgTags = [...component.matchAll(/<svg\b[^>]*>/g)].map(([tag]) => tag);
   assert.ok(svgTags.length >= 4);
   assert.ok(svgTags.every((tag) => tag.includes('aria-hidden="true"') && tag.includes('focusable="false"')));
-  assert.match(component, /<figcaption>\{scene\.caption\}<\/figcaption>/);
+  assert.match(component, /<figcaption>\{caption \?\? scene\.caption\}<\/figcaption>/);
   assert.match(css, /\.architecture-choice:has\(input:focus-visible\)/);
   assert.match(css, /\.architecture-choice \{[^}]*min-block-size: 44px/);
 });

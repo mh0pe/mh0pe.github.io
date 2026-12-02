@@ -4,18 +4,18 @@ import { artFor, artStyle } from "../data/article-art";
 import { RouteFrame } from "../components/v2/RouteFrame";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../components/v2/StructuredData";
 import { articleBySlug, articlePath, blogArticles, blogTopics, legacyEntryPoints } from "../data/blog";
-import { articleDates, formatDay, modifiedDate } from "../data/article-dates";
+import { articleDates, formatDay, modifiedDate, newestByPublished } from "../data/article-dates";
 import { routeMetadata } from "../data/route-metadata";
 import { socialImageData } from "../data/social";
 import { ashEngineeringNotes } from "../data/recent-public-notes";
 
-export const metadata = routeMetadata("/blog/", "Writing", "Illustrated essays by Madison Hope Steiner on security, AI workflows, developer tools, infrastructure, and browser engineering.");
+export const metadata = routeMetadata("/blog/", "AI and software engineering essays", "Illustrated essays by Madison Hope Steiner on security, AI workflows, developer tools, infrastructure, and browser engineering.");
 
 export default function BlogPage() {
   const featured = articleBySlug("zero-findings") ?? blogArticles[0];
   const featuredArt = artFor(featured.slug);
   const sharedArt = artFor(blogArticles[1].slug);
-  const recent = ["where-the-proof-stops", "slowest-shard", "support-is-a-matrix"].map(slug => articleBySlug(slug)!);
+  const recent = newestByPublished(blogArticles).filter(article => article.slug !== featured.slug).slice(0, 3);
   const tags = [...new Set(blogArticles.flatMap((article) => article.tags))].sort();
   return (
     <RouteFrame current="blog">
@@ -45,23 +45,12 @@ export default function BlogPage() {
             <p className="journal-eyebrow">Writing</p>
             <h1>Notes from the work.</h1>
             <p className="journal-opening__lead">Illustrated essays on the decisions behind the systems I build.</p>
-            <nav className="journal-topics" aria-label="Writing topics">
-              <a href="#articles" data-journal-topic="all">All writing</a>
-              {blogTopics.map((topic) => <a key={topic.id} href={"#topic-" + topic.id} data-journal-topic={topic.id}>{topic.label}</a>)}
-            </nav>
-            <div className="journal-filter" data-journal-tag-control hidden>
-              <label htmlFor="journal-focus">A closer focus</label>
-              <select id="journal-focus" data-journal-tag disabled>
-                <option value="">All focus areas</option>
-                {tags.map((tag) => <option value={tag} key={tag}>{tag}</option>)}
-              </select>
-              <a href="#articles" data-journal-reset>Clear filters</a>
-            </div>
-            <p className="journal-status" data-journal-status role="status" aria-live="polite" aria-atomic="true" />
+            <a className="hope-text-link" href="#essay-filters">Browse by topic</a>
+            <p className="journal-question">Trying to decide what to trust? Start with the featured essay. Looking for how teams hand off work? <a href="/blog/?topic=ai-workflows#topic-ai-workflows">Browse AI workflows</a>.</p>
           </div>
           <div className="journal-feature" data-topic={featured.topic} style={artStyle(featuredArt)}>
             <p className="journal-eyebrow">Start here <span aria-hidden="true">/</span> Security</p>
-            <h2><a className="journal-feature__link" href={articlePath(featured)}>{featured.title} <span aria-hidden="true">↗</span></a></h2>
+            <h2><a className="journal-feature__link" href={articlePath(featured)}>{featured.title} <span aria-hidden="true">→</span></a></h2>
             <figure className="journal-feature__diagram">
               <ArtDrawing direction={featuredArt} id="journal-feature" />
               <figcaption>
@@ -73,6 +62,21 @@ export default function BlogPage() {
             <p>{featured.overview}</p>
           </div>
         </header>
+        <div className="shell journal-browse" id="essay-filters" tabIndex={-1}>
+          <nav className="journal-topics" aria-label="Writing topics">
+            <a href="#articles" data-journal-topic="all">All writing</a>
+            {blogTopics.map((topic) => <a key={topic.id} href={"#topic-" + topic.id} data-journal-topic={topic.id}>{topic.label}</a>)}
+          </nav>
+          <div className="journal-filter" data-journal-tag-control hidden>
+            <label htmlFor="journal-focus">A closer focus</label>
+            <select id="journal-focus" data-journal-tag disabled>
+              <option value="">All focus areas</option>
+              {tags.map((tag) => <option value={tag} key={tag}>{tag}</option>)}
+            </select>
+            <a href="#articles" data-journal-reset>Clear filters</a>
+          </div>
+          <p className="journal-status" data-journal-status role="status" aria-live="polite" aria-atomic="true" />
+        </div>
         <section className="shell journal-library" id="articles" aria-labelledby="articles-title">
           <div className="journal-library__heading">
             <h2 id="articles-title" tabIndex={-1} data-journal-result-heading>Find a thread to follow.</h2>
@@ -90,7 +94,7 @@ export default function BlogPage() {
                     </div>
                     <div className="journal-entry__copy">
                       <p className="journal-eyebrow">{article.project}</p>
-                      <h3><a className="journal-entry__link" href={articlePath(article)}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+                      <h3><a className="journal-entry__link" href={articlePath(article)}>{article.title} <span aria-hidden="true">→</span></a></h3>
                       <p>{article.deck}</p>
                       <p className="journal-entry__date">Posted <time dateTime={articleDates(article.slug).published}>{formatDay(articleDates(article.slug).published)}</time></p>
                       <ul className="journal-tags" aria-label={"Topics in " + article.title}>{article.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>

@@ -1,8 +1,9 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { articleDates, modifiedDate } from "../app/data/article-dates.ts";
+import { articleDates, modifiedDate, newestByPublished } from "../app/data/article-dates.ts";
 import { articlePath, blogArticles, blogTopics } from "../app/data/blog.ts";
+import { articleLinkedInThreads, linkedinWriting } from "../app/data/linkedin-writing.ts";
 import { socialOrigin, socialPage } from "../app/data/social.ts";
 
 export const feedPath = "/feed.xml";
@@ -35,9 +36,16 @@ function escapeHtml(value) {
 export function feedContent(article) {
   const url = socialOrigin + articlePath(article);
   const paragraphs = (texts) => texts.map((text) => `<p>${escapeHtml(text)}</p>`);
+  const link = (href, text) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+  const linkedWriting = (at) => (articleLinkedInThreads[article.slug] ?? [])
+    .filter((thread) => thread.at === at)
+    .map((thread) => `<p>${thread.parts.map((part) => {
+      if (typeof part === "string") return escapeHtml(part);
+      const piece = linkedinWriting[part.ref];
+      return link(piece.href, part.text ?? piece.title);
+    }).join("")}</p>`);
   const sources = article.sources.map((source) => (
-    `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a>` +
-    `${source.note ? ` — ${escapeHtml(source.note)}` : ""}</li>`
+    `<li>${link(source.href, source.label)}${source.note ? `<p>${escapeHtml(source.note)}</p>` : ""}</li>`
   ));
   return [
     `<p><em>${escapeHtml(article.overview)}</em></p>`,
@@ -52,10 +60,17 @@ export function feedContent(article) {
             `<p>${escapeHtml(section.detail.caption)}</p>`,
           ]
         : []),
+      ...linkedWriting(section.id),
     ]),
+    ...(article.implementationNotes.length
+      ? ["<h2>For a closer technical look</h2>", `<ul>${article.implementationNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>`]
+      : []),
     "<h2>What I take from it</h2>",
     `<p>${escapeHtml(article.takeaway)}</p>`,
+    ...linkedWriting("takeaway"),
     ...(sources.length ? ["<h2>Code and further reading</h2>", `<ul>${sources.join("")}</ul>`] : []),
+    ...(article.linkedinPost ? [`<p>${link(article.linkedinPost.href, article.linkedinPost.label)}</p>`] : []),
+    ...(article.relatedCase ? [`<p>${link(new URL(article.relatedCase.href, socialOrigin).href, article.relatedCase.label)}</p>`] : []),
     `<p><a href="${escapeHtml(url)}">Read the illustrated essay on mh0pe.github.io</a></p>`,
   ].join("\n");
 }
@@ -81,9 +96,7 @@ export function feedDate(day) {
 // Newest posting date first. Articles posted on the same day keep the reverse
 // of their catalog order, which lists the oldest addition first.
 export function feedOrder(articles = blogArticles) {
-  return [...articles].reverse().sort((left, right) => (
-    articleDates(right.slug).published.localeCompare(articleDates(left.slug).published)
-  ));
+  return newestByPublished(articles);
 }
 
 export function renderFeed(articles = blogArticles) {

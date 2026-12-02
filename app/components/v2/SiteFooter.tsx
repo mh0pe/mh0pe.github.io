@@ -1,8 +1,12 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- Native anchors preserve static Pages navigation without RSC requests. */
 import { portfolioIdentity, profileLinks, publicSources } from "../../data/portfolio-v2";
 import type { RouteMotifKey } from "../v3/RouteMotif";
 import { Arrow } from "./Evidence";
-import { landingNavigation } from "./SiteHeader";
+
+const catalogGroups = [
+  { title: "See the work", links: [["/work/", "Projects"], ["/blog/", "Writing"], ["/proof/", "Source links"]] },
+  { title: "Explore the reasoning", links: [["/method/", "Philosophy"], ["/decisions/", "Architecture decisions"], ["/models/", "AI collaboration"]] },
+  { title: "Get to know me", links: [["/about/", "Experience"], ["/credentials/", "Credentials"]] },
+] as const;
 
 const journeySteps = {
   work: {
@@ -100,23 +104,21 @@ export default function SiteFooter({
                 <small>{journey.description}</small>
                 <em>{journey.action}</em>
               </span>
-              <span className="site-footer__journey-arrow" aria-hidden="true">↗</span>
+              <span className="site-footer__journey-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </section>
       ) : null}
       <nav className="shell site-footer__catalog" aria-labelledby="site-catalog-title">
-        <div><p className="site-footer__eyebrow">Explore the portfolio</p><h2 id="site-catalog-title">Choose your next chapter.</h2></div>
+        <h2 id="site-catalog-title">Explore the portfolio</h2>
         <div className="site-footer__catalog-grid">
-          {[
-            ["/work/", "The systems", "What I built and what it makes possible."],
-            ["/blog/", "The ideas", "Illustrated essays from the work."],
-            ["/method/", "The approach", "How I think about engineering and AI."],
-            ["/about/", "The experience", "The organizations and contexts behind it."],
-            ["/credentials/", "The learning", "Credentials earned across disciplines."],
-            ["/proof/", "The source", "Follow the changes, reviews, and code."],
-          ].map(([href, title, description], index) => (
-            <a href={href} key={href}><span className="site-footer__catalog-number" aria-hidden="true">0{index + 1}</span><span><strong>{title}</strong><small>{description}</small></span><Arrow /></a>
+          {catalogGroups.map(({ title, links }) => (
+            <div className="site-footer__catalog-group" key={title}>
+              <h3>{title}</h3>
+              {links.filter(([href]) => href !== journey?.href).map(([href, label]) => (
+                <a href={href} key={href}><span>{label}</span><span aria-hidden="true">→</span></a>
+              ))}
+            </div>
           ))}
         </div>
       </nav>
@@ -134,12 +136,7 @@ export default function SiteFooter({
           <p className="site-footer__disclosure">{portfolioIdentity.independenceNote}</p>
           <p className="site-footer__record">Open-source systems · Personal portfolio</p>
         </div>
-        <nav aria-label="Explore the portfolio">
-          {landingNavigation.map((item) => (
-            <a href={item.href} key={item.key} target={item.key === "connect" ? "_blank" : undefined} rel={item.key === "connect" ? "noopener" : undefined}>{item.label}{item.key === "connect" ? <span className="visually-hidden">, opens in a new tab</span> : null} <Arrow /></a>
-          ))}
-        </nav>
-        <nav aria-label="Profiles and source">
+        <nav aria-label="GitHub profiles and RSS">
           {profileLinks.filter((profile) => profile.id !== "linkedin").map((profile) => (
             <a
               href={profile.href}
@@ -155,15 +152,6 @@ export default function SiteFooter({
           <a href="/feed.xml" type="application/rss+xml">
             RSS feed<span className="visually-hidden">: new essays as they are published</span> <Arrow />
           </a>
-          <details className="site-footer__details">
-            <summary>Go deeper</summary>
-            <a href="/blog/">Writing <Arrow /></a>
-            <a href="/#credentials">Credentials <Arrow /></a>
-            <a href="/work/">All project stories <Arrow /></a>
-            <a href="/decisions/">Architecture decisions <Arrow /></a>
-            <a href="/models/">AI collaboration <Arrow /></a>
-            <a href="/proof/">Source links <Arrow /></a>
-          </details>
         </nav>
       </div>
     </footer>

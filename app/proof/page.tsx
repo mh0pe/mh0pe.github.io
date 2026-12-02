@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Native links work in the static portfolio without hydration. */
 import { SourceLink } from "../components/v2/Evidence";
 import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import {
@@ -23,7 +24,7 @@ export default function ProofPage() {
         summary="Start with a result, then open the supporting releases, reviews, code changes, tests, and documentation."
       >
         <nav className="route-jump" aria-label="Source page sections">
-          <a href="#public-record">Contribution summary</a>
+          <a href="#public-record">Project outcomes</a>
           <a href="#proof-language">How to read it</a>
           <a href="#model-lineage">Model collaboration</a>
         </nav>
@@ -31,58 +32,57 @@ export default function ProofPage() {
 
       <span className="anchor-alias" id="contribution-lineage" aria-hidden="true" />
       <section className="route-section" id="public-record" aria-labelledby="public-record-title">
-        <div className="shell proof-record">
-          <div>
-            <p className="section-code">01 / Contribution summary</p>
-            <h2 id="public-record-title">A connected view of the public work.</h2>
-            <p>Follow mh0pe and awsmadi contributions across established projects, independent public versions, and the systems they helped advance.</p>
-            <details className="vocabulary-disclosure">
-              <summary>View the detailed contribution record</summary>
-              <SourceLink sourceId="publicHistorySnapshot">Open the structured record (JSON)</SourceLink>
-            </details>
-          </div>
-          <dl>
-            <div><dt>Merged changes I authored</dt><dd>{publicRecordSnapshot.authoredMergedPullRequests}</dd></div>
-            <div><dt>Accepted changes linked to my accounts</dt><dd>{publicRecordSnapshot.attributedMergedPullRequests}</dd></div>
-            <div><dt>Projects that accepted contributions</dt><dd>{publicRecordSnapshot.mergedPullRequestTargetRepositories}</dd></div>
-            <div><dt>Projects where changes were proposed</dt><dd>{publicRecordSnapshot.allSubmittedPullRequestTargetRepositories}</dd></div>
-            <div className="proof-record__note">
-              <dt>Why the counts differ</dt>
-              <dd>{accountLinkedContributionNote}</dd>
-            </div>
-          </dl>
-        </div>
         <div className="shell">
           <div className="section-heading">
             <p className="section-code">Start with the work</p>
-            <div><h2>Four ways to explore the impact.</h2><p>Read the outcome here, then follow the original release or review for the details.</p></div>
+            <div><h2 id="public-record-title">Four ways to explore the impact.</h2><p>Read the outcome here, then follow the original release or review for the details.</p></div>
           </div>
           <div className="source-principles source-principles--work">
             <article>
               <span>01</span><h3>Security in the tools teams already use.</h3>
               <p>One security workflow connects with fifteen AI coding tools through shared integrations.</p>
+              <a className="hope-text-link" href="/blog/one-definition-many-agent-tools/">Read how the integrations fit together</a>
               <SourceLink sourceId="ashPr331">Read the integration review</SourceLink>
               <SourceLink sourceId="ashRelease370">Explore the ASH release</SourceLink>
             </article>
             <article>
               <span>02</span><h3>Richer graphics for browser automation.</h3>
               <p>Lightpanda contributions add browser-compatible SVG behavior, from object relationships to shape geometry.</p>
+              <a className="hope-text-link" href="/blog/typed-svg-dom/">Read the Lightpanda SVG story</a>
               <SourceLink sourceId="lightpandaPr3012">Read the SVG foundation review</SourceLink>
               <SourceLink sourceId="lightpandaPr3033">Explore the geometry work</SourceLink>
             </article>
             <article>
               <span>03</span><h3>Clearer results from policy checks.</h3>
               <p>CloudFormation Guard contributions align reported results with evaluated rules so teams can act on the outcome.</p>
+              <a className="hope-text-link" href="/work/cloudformation-guard/">Read the Guard case study</a>
               <SourceLink sourceId="guardPr717">Read the policy-result review</SourceLink>
               <SourceLink sourceId="guardRelease321">Explore the Guard release</SourceLink>
             </article>
             <article>
               <span>04</span><h3>A practical path to Nix on Windows.</h3>
               <p>A Windows validation harness makes platform work easier to exercise and review alongside the implementation.</p>
+              <a className="hope-text-link" href="/work/nix-windows/">Read the Nix on Windows case study</a>
               <SourceLink sourceId="nixValidationPr1">Explore the Windows validation work</SourceLink>
               <SourceLink sourceId="nixFork">Open the implementation</SourceLink>
             </article>
           </div>
+          <details className="vocabulary-disclosure" id="contribution-record">
+            <summary>Contribution record</summary>
+            <div className="proof-record">
+              <div>
+                <p>Counts cover public work linked to mh0pe and awsmadi across the original projects and public forks.</p>
+                <SourceLink sourceId="publicHistorySnapshot">Open the structured record (JSON)</SourceLink>
+              </div>
+              <dl>
+                <div><dt>Merged changes I authored</dt><dd>{publicRecordSnapshot.authoredMergedPullRequests}</dd></div>
+                <div><dt>Accepted changes linked to my accounts</dt><dd>{publicRecordSnapshot.attributedMergedPullRequests}</dd></div>
+                <div><dt>Projects that accepted contributions</dt><dd>{publicRecordSnapshot.mergedPullRequestTargetRepositories}</dd></div>
+                <div><dt>Projects where changes were proposed</dt><dd>{publicRecordSnapshot.allSubmittedPullRequestTargetRepositories}</dd></div>
+                <div className="proof-record__note"><dt>Why the counts differ</dt><dd>{accountLinkedContributionNote}</dd></div>
+              </dl>
+            </div>
+          </details>
         </div>
       </section>
 

@@ -27,7 +27,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
   const linkedinThreads = articleLinkedInThreads[article.slug] ?? [];
   const mentions = linkedinMentions(linkedinThreads);
   return (
-    <RouteFrame current="blog">
+    <RouteFrame current="blog" nested>
       {/* React places these in the document head. Vinext's current metadata
           shim does not emit the Open Graph article section/tag fields. */}
       <meta property="article:section" content={topic.label} />
@@ -152,14 +152,14 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             </section>
         </div>
         <section className="shell journal-related" aria-labelledby="related-writing-title">
-          <h2 id="related-writing-title">Another angle on the work.</h2>
+          <h2 id="related-writing-title">Read next.</h2>
           <div>
-            {relatedArticles(article).map((related) => <article className="journal-related__card" key={related.slug} data-topic={related.topic}>
+            {relatedArticles(article).slice(0, 1).map((related) => <article className="journal-related__card" key={related.slug} data-topic={related.topic}>
               <div className="journal-related__cover" style={artStyle(artFor(related.slug))}>
                 <ArtDrawing direction={artFor(related.slug)} id={"related-" + related.slug} compact />
               </div>
               <p className="journal-eyebrow">{topicFor(related).label}</p>
-              <h3><a className="journal-related__link" href={articlePath(related)}>{related.title} <span aria-hidden="true">↗</span></a></h3>
+              <h3><a className="journal-related__link" href={articlePath(related)}>{related.title} <span aria-hidden="true">→</span></a></h3>
               <p>{related.deck}</p>
             </article>)}
           </div>

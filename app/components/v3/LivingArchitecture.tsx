@@ -71,7 +71,7 @@ export function ArchitectureHero() {
         {areas.toReversed().map((area) => (
           <div className="architecture-outcome" data-area={area.id} key={area.id}>
             <p><strong>{area.project}.</strong> {area.outcome}</p>
-            <a href={`/work/${area.caseId}/`}>Read the case study<span className="visually-hidden">: {area.project}</span> <span aria-hidden="true">↗</span></a>
+            <a href={`/work/${area.caseId}/`}>Read the case study<span className="visually-hidden">: {area.project}</span> <span aria-hidden="true">→</span></a>
           </div>
         ))}
       </figcaption>
@@ -173,8 +173,8 @@ const scenes: Record<SceneKind, { title: string; caption: string; content: () =>
   policy: { title: "Keep the meaning in the result.", caption: "Distinguish a passing check from a rejection, missing information, or an evaluation error.", content: Policy },
 };
 
-export function ContributionScene({ kind }: { kind: SceneKind }) {
+export function ContributionScene({ kind, caption }: { kind: SceneKind; caption?: string }) {
   const scene = scenes[kind];
   const Content = scene.content;
-  return <figure className={`contribution-scene contribution-scene--${kind}`} data-motion-once><p className="contribution-scene__title">{scene.title}</p><Content /><figcaption>{scene.caption}</figcaption></figure>;
+  return <figure className={`contribution-scene contribution-scene--${kind}`} data-motion-once><p className="contribution-scene__title">{scene.title}</p><Content /><figcaption>{caption ?? scene.caption}</figcaption></figure>;
 }

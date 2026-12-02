@@ -3,6 +3,7 @@ import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import { CredentialListData } from "../components/v2/StructuredData";
 import {
   credentialCategories,
+  credentialKind,
   credentialsByCategory,
   publicCredentials,
 } from "../data/credentials";
@@ -41,14 +42,8 @@ export default function CredentialsPage() {
       <RouteIntro
         code={`Credentials / ${publicCredentials.length} earned`}
         title="Learning is part of the architecture."
-        summary="I keep learning visible across the disciplines required to design, secure, and evolve systems at scale."
-      >
-        <nav className="route-jump" aria-label="Credential areas">
-          {credentialCategories.map((category) => (
-            <a href={`#${category.id}`} key={category.id}>{category.label}</a>
-          ))}
-        </nav>
-      </RouteIntro>
+        summary="Browse the credentials I’ve earned and open each issuer’s record to see what it covered."
+      />
 
       <section className="route-section credential-overview" aria-labelledby="credential-overview-title">
         <div className="shell">
@@ -106,6 +101,7 @@ export default function CredentialsPage() {
                         <div className="credential-card__body">
                           <time className="credential-card__date" dateTime={item.issuedDate}>Earned {item.issued}</time>
                           <h4 className="credential-card__title">{item.name}</h4>
+                          <span className="credential-card__type">{credentialKind(item.name)}</span>
                           <span className="credential-card__issuer">{item.issuer}</span>
                           <span className="credential-card__record">
                             <span>Credly record ID</span>

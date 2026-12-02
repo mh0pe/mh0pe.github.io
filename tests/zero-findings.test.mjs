@@ -25,7 +25,7 @@ test("the findings count stays the same while coverage, data age, and the decisi
   assert.match(coverage, /3 of 3 ran.*2 of 3 ran.*Infrastructure: not run/);
   assert.doesNotMatch(coverage, /Past age limit|Follow up/);
   assert.match(freshness, /Within age limit.*Past age limit/);
-  assert.doesNotMatch(freshness, /Follow up/);
+  assert.match(freshness, /Review within scope.*Follow up/);
   assert.match(decision, /Review within scope.*Follow up/);
 
   const gap = html => html.match(/stroke-width="([\d.]+)" stroke-dasharray="7 5"/)?.[1];

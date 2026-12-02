@@ -343,7 +343,6 @@ export default function AttributionExplorer({
   );
   const filters = archive ? requestedFilters : DEFAULT_ATTRIBUTION_FILTERS;
   const needsArchive = !filtersEqual(requestedFilters, DEFAULT_ATTRIBUTION_FILTERS);
-  const urlReady = useRef(false);
   const [interactive, setInteractive] = useState(false);
   const recordRef = useRef<HTMLDetailsElement | null>(null);
   // This single explorer has the same identity across the framework-rendered
@@ -436,7 +435,6 @@ export default function AttributionExplorer({
       if (!active) {
         return;
       }
-      urlReady.current = true;
       readLocation();
       setInteractive(true);
     });
@@ -447,26 +445,19 @@ export default function AttributionExplorer({
     };
   }, []);
 
-  useEffect(() => {
-    if (!urlReady.current) {
-      return;
-    }
-
-    const search = serializeAttributionSearch(requestedFilters);
-    const nextUrl = `${window.location.pathname}${search}${window.location.hash}`;
-    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-
-    if (nextUrl !== currentUrl) {
-      window.history.replaceState(window.history.state, "", nextUrl);
-    }
-  }, [requestedFilters]);
+  function selectView(next: AttributionFilters) {
+    if (filtersEqual(requestedFilters, next)) return;
+    const { pathname, hash } = window.location;
+    window.history.pushState(window.history.state, "", `${pathname}${serializeAttributionSearch(next)}${hash}`);
+    setFilters(next);
+  }
 
   function updateFilter<Key extends keyof AttributionFilters>(
     key: Key,
     value: AttributionFilters[Key],
   ) {
     if (loadState === "error") { setLoadState("idle"); setRetry(current => current + 1); }
-    setFilters((current) => ({ ...current, [key]: value }));
+    selectView({ ...requestedFilters, [key]: value });
   }
 
   function handleRepositoryChange(event: ChangeEvent<HTMLSelectElement>) {
@@ -511,10 +502,7 @@ export default function AttributionExplorer({
             <h2 id="agent-collaboration-title">
               Where model collaboration appears in the work.
             </h2>
-            <p>
-              Explore selected public changes by project and model, then follow
-              the links to the work.
-            </p>
+            <p>Explore selected public changes by project and model.</p>
             <p>
               Model associations use recorded commit markers or are inferred
               from my stated model-use history. Line counts show change volume,
@@ -624,7 +612,7 @@ export default function AttributionExplorer({
                 <button
                   className="attribution-clear"
                   type="button"
-                  onClick={() => { setLoadState("idle"); setFilters(DEFAULT_ATTRIBUTION_FILTERS); }}
+                  onClick={() => { setLoadState("idle"); selectView(DEFAULT_ATTRIBUTION_FILTERS); }}
                   disabled={!interactive || !hasActiveFilters}
                 >
                   Clear filters

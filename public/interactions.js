@@ -203,7 +203,7 @@
 
     function activateHash({ focus = false } = {}) {
       const id = decodeURIComponent(location.hash.slice(1));
-      const item = id ? document.getElementById(id) : null;
+      const item = id ? document.getElementById(id)?.closest("[data-capability-id]") : null;
       if (!item || !atlas.contains(item) || !item.matches("[data-capability-id]")) return;
 
       const details = item.querySelector("details");

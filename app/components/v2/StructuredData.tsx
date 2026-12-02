@@ -18,10 +18,10 @@ export function StructuredData({ value }: { readonly value: unknown }) {
 /**
  * One breadcrumb vocabulary for every page, matching the primary navigation, so
  * Search Console and the results page show the same trail everywhere:
- * Home › Work › …, Home › Writing › …, Home › Evidence, and so on.
+ * Home › Projects › …, Home › Writing › …, Home › Evidence, and so on.
  */
 export const breadcrumbLabels = {
-  work: "Work",
+  work: "Projects",
   blog: "Writing",
   proof: "Evidence",
   decisions: "Decisions",

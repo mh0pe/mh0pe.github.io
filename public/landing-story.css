@@ -3,12 +3,13 @@
 .landing-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 3rem; padding-block: clamp(3rem, 6vw, 6rem) 5rem; }
 .hope-brand .landing-opening h1 { max-width: 13ch; margin: 1.25rem 0 1.5rem; font-size: clamp(3.3rem, 5.8vw, 6.6rem); line-height: 1.03; letter-spacing: -.045em; text-wrap: balance; }
 .landing-opening h1 { color: var(--hope-blue); }
-.landing-story .landing-role { color: var(--hope-blue); }
+.landing-story .landing-role { display: none; color: var(--hope-blue); }
+@media (max-width: 23rem) { .landing-story .landing-role { display: block; } }
 .landing-opening .hope-button--primary { background: var(--hope-blue); border-color: var(--hope-blue); color: var(--hope-porcelain); }
 .landing-opening .hope-button--primary:hover { background: var(--hope-green); border-color: var(--hope-green-dark); color: var(--hope-on-accent); }
 .landing-lead { max-width: 37ch; font-size: clamp(1.12rem, 1.5vw, 1.4rem); line-height: 1.55; }
-.landing-opening__examples { max-width: 46ch; margin-block: 1.05rem 0; font-size: 1rem; line-height: 1.55; color: var(--hope-ink-muted); }
-.landing-opening__examples a { color: var(--hope-carbon); text-underline-offset: .2em; }
+.landing-work__examples { max-width: 52ch; margin-block: 0 1.5rem; color: var(--hope-ink-muted); }
+.landing-work__examples a { color: var(--hope-carbon); text-underline-offset: .2em; }
 .landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
 .hope-brand .landing-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; font-size: .95rem; font-weight: 550; }
 .landing-section-heading { padding-block: 4rem 2.5rem; }
@@ -17,19 +18,16 @@
 .landing-work { background: var(--hope-porcelain-deep); border-radius: 3rem 3rem 0 0; }
 .landing-recent-work { padding-bottom: 2.5rem; }
 .hope-brand .landing-recent-work > h3 { margin: 0 0 .9rem; font: 650 1.05rem/1.3 var(--hope-sans); }
-.landing-recent-work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.landing-recent-work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
 .landing-recent-card {
   --recent-accent: var(--landing-teal);
-  background: var(--hope-porcelain);
-  border: 1px solid var(--hope-hairline);
-  border-block-start: 2px solid var(--recent-accent);
-  border-radius: .75rem;
-  padding: clamp(1rem, 2.5vw, 1.85rem);
+  border-block-start: 1px solid var(--hope-hairline);
+  padding-block-start: clamp(1rem, 2.5vw, 1.5rem);
   min-width: 0;
 }
 .landing-recent-card[data-recent-graphic="compiler-proof"] { --recent-accent: var(--landing-gold); }
 .landing-recent-card > .landing-label { margin: 0; font-size: .83rem; }
-.hope-brand .landing-recent-card h4 { margin: .5rem 0 1rem; font-size: clamp(1.55rem, 2.35vw, 2.35rem); line-height: 1.13; }
+.hope-brand .landing-recent-card h4 { margin: .5rem 0 1rem; font-size: clamp(1.55rem, 2.35vw, 2.35rem); line-height: 1.13; text-wrap: balance; }
 .landing-recent-card h4 a { text-decoration: underline; text-underline-offset: .15em; }
 .landing-recent-diagram { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .6rem; }
 .landing-recent-diagram__subject {
@@ -55,7 +53,7 @@
   font-size: .81rem;
   font-weight: 650;
 }
-.landing-recent-diagram figcaption { grid-column: 1 / -1; color: var(--hope-ink-muted); font-size: .92rem; line-height: 1.5; margin-top: .35rem; }
+.landing-recent-diagram figcaption { grid-column: 1 / -1; color: var(--hope-ink-muted); font-size: .92rem; line-height: 1.5; margin-top: .35rem; text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-art-static]) .landing-recent-card[data-motion-entered] .landing-recent-diagram__subject {
     animation: recent-diagram-place 550ms cubic-bezier(.2,.75,.2,1) backwards;
@@ -69,9 +67,8 @@
 .landing-project__visual { grid-area: art; min-width: 0; }
 .landing-project__layer .atlas-mark { vertical-align: -.18em; margin-inline-end: .55em; --atlas-layer: var(--project-accent); }
 .landing-project__follow-through { grid-area: contribution; align-self: start; }
-.landing-project[data-story-kind="policy"] { grid-template-areas: "art intro" "art contribution" "depth depth"; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
-.landing-project[data-story-kind="continuity"] { grid-template-areas: "intro intro" "art contribution" "depth depth"; }
-.hope-brand .landing-project[data-story-kind="continuity"] h3 { max-width: 25ch; }
+.landing-project:not([data-story-kind="security"]) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding-block: 1.75rem; }
+.hope-brand .landing-project:not([data-story-kind="security"]) h3 { max-width: 25ch; font-size: clamp(1.65rem,2.8vw,2.4rem); }
 .landing-project__actions { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; align-items: center; margin-top: 1rem; }
 .landing-project__actions .source-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
 .landing-project[data-story-kind="security"] { --project-accent: var(--landing-teal); }
@@ -86,7 +83,6 @@
 .landing-project__layer { display: inline-block; margin-top: .75rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb, var(--project-accent) 45%, transparent); border-radius: 5px; font-size: .8rem; color: var(--project-accent); background: color-mix(in srgb, var(--project-accent) 6%, var(--hope-porcelain)); }
 .landing-project__depth { grid-area: depth; display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; }
 .landing-project__depth > .landing-details { flex: 1 1 28rem; }
-.hope-brand .landing-project__depth > .source-link { min-height: 44px; display: inline-flex; align-items: center; font-size: .9rem; }
 .landing-details > summary { min-height: 48px; padding: .65rem 0; cursor: pointer; font-size: 1rem; font-weight: 550; }
 .landing-details[open] > summary { margin-bottom: 1rem; }
 .landing-details__body { max-width: 100%; padding: 1.75rem; border: 1px solid var(--hope-hairline); border-radius: 1.25rem; background: var(--hope-porcelain); }
@@ -115,16 +111,15 @@
 .landing-writing > header > p:not(.landing-label) { max-width: 40ch; }
 .landing-writing__entries article { display: grid; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; border-top: 1px solid var(--hope-hairline); padding-block: 1.5rem; scroll-margin-top: 7rem; }
 .landing-writing__art { min-width: 0; }
+.landing-writing__legacy:not(:target) { display: none; }
 .landing-writing__art .article-art__drawing { border-radius: .3rem; }
 .landing-writing__topic { font-size: .9rem; color: var(--hope-ink-muted); margin: 0 0 .5rem; }
 .landing-writing__copy > p:last-child { max-width: 56ch; font-size: 1rem; margin-bottom: 0; }
-.landing-writing__entries article > p:first-child { font-size: .9rem; color: var(--hope-ink-muted); margin: 0 0 .5rem; }
 .hope-brand .landing-writing h3 { font-size: clamp(1.75rem,2.4vw,2.5rem); line-height: 1.12; letter-spacing: -.025em; margin: .5rem 0 1rem; }
 .landing-writing h3 a { display: block; min-height: 44px; text-decoration: none; }
 .landing-writing h3 a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .12em; }
-.landing-writing__entries article > p:last-child { max-width: 56ch; font-size: 1rem; margin-bottom: 0; }
 .landing-experience { padding-block: 5rem; background: color-mix(in srgb, var(--hope-green) 9%, var(--hope-porcelain)); }
-.landing-experience__intro { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: 5rem; align-items: center; margin-bottom: 3rem; }
+.landing-experience__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); gap: 5rem; align-items: center; margin-bottom: 3rem; }
 .landing-experience__intro > div { max-width: 62ch; }
 .landing-portrait { display: block; width: min(100%, 320px); justify-self: center; }
 .landing-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 45% 45% 1rem 1rem; }
@@ -176,9 +171,7 @@
   .landing-opening__copy { max-width: 38rem; }
   .landing-work { border-radius: 1.5rem 1.5rem 0 0; }
   .landing-section-heading { padding-block: 2.5rem 1rem; }
-  .landing-project, .landing-project[data-story-kind="policy"], .landing-project[data-story-kind="continuity"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "art" "contribution" "depth"; padding-block: 2rem; gap: 1rem; }
-  .landing-work > .landing-section-heading { padding-bottom: 1rem; }
-  .hope-brand .landing-work > .landing-section-heading h2 { font-size: clamp(2rem, 7.4vw, 3rem); margin-block: .65rem 1rem; }
+  .landing-project, .landing-project:not([data-story-kind="security"]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "art" "contribution" "depth"; padding-block: 2rem; gap: 1rem; }
   .hope-brand .landing-project__copy h3 { margin-block: .6rem 1rem; }
   .landing-project__description { margin-bottom: 0; font-size: 1.05rem; }
   .hope-brand .landing-project h3 { max-width: 23ch; }

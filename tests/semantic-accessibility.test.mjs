@@ -152,7 +152,8 @@ test("landing disclosures and secondary navigation preserve native semantics", a
     /id="philosophy" data-home-section="philosophy" aria-labelledby="philosophy-title"/,
   );
   assert.match(home, /<div className="landing-principles">/);
-  assert.match(home, /developmentPhilosophy\.map\(\(principle\)/);
+  assert.match(home, /developmentPhilosophy\.filter\(/);
+  assert.match(home, /homePrinciples\.map\(\(principle\)/);
   assert.match(home, /<details className="landing-principle"[^>]*>\s*<summary><h3>\{principle\.title\}<span aria-hidden="true">\+<\/span><\/h3><\/summary>/);
   assert.match(home, /<details className="landing-employer"[^>]*>\s*<summary>/);
   assert.doesNotMatch(home, /role="button"|tabIndex=\{?[1-9]|onClick=|onKeyDown=/);
@@ -165,7 +166,7 @@ test("landing disclosures and secondary navigation preserve native semantics", a
 
 test("all landing credentials use visible named category galleries without disclosure controls", async () => {
   const home = await source("app/page.tsx");
-  const section = home.slice(home.indexOf('<section className="shell landing-credentials"'), home.indexOf('<span className="anchor-alias" id="connect"'));
+  const section = home.slice(home.indexOf('<section className="shell landing-credentials"'), home.indexOf('<span className="anchor-alias" id="frontier"'));
   assert.ok(section.length > 0, "the homepage contains a complete credential section");
   assert.match(section, /<div className="landing-credential-groups">/);
   assert.match(section, /credentialsByCategory\.map\(\(category\)/);

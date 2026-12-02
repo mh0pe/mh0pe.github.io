@@ -41,6 +41,25 @@ test("visual focus and resolution begin with their matching semantic chapter", (
   }
 });
 
+test("receipt decisions stay visible when moving from freshness into the ending", () => {
+  const beats = motionStories["zero-findings"].chapters;
+  for (const frame of [beats[2].end, beats[3].start, beats[3].start + 5]) {
+    const svg = renderToStaticMarkup(React.createElement(StoryScene, { story: "zero-findings", frame, id: "receipt-continuity" }));
+    assert.deepEqual([...svg.matchAll(/data-scan-layer="decision" opacity="([^"]+)"/g)].map(([, opacity]) => Number(opacity)), [1, 1], "frame " + frame);
+  }
+});
+
+test("the shard finish marker follows the furthest tile throughout the redistribution", () => {
+  for (const frame of [299, 300, 352, 428, 820]) {
+    const svg = renderToStaticMarkup(React.createElement(StoryScene, { story: "slowest-shard", frame, id: "shard-marker" }));
+    const tiles = [...svg.matchAll(/data-test-tile="\d+" transform="translate\(([-0-9.]+) [-0-9.]+\)"><rect width="(\d+)"/g)];
+    assert.equal(tiles.length, 9, "the same nine tests are present");
+    const edge = Math.max(...tiles.map(([, x, width]) => Number(x) + Number(width)));
+    const marker = Number(svg.match(/<path d="M([-0-9.]+) 217v[^"]+"[^>]*stroke-dasharray="8 9"/)?.[1]);
+    assert.equal(marker, edge, "frame " + frame);
+  }
+});
+
 test("article motion remains a local progressive enhancement with bounded cost", async () => {
   const bundle = await read("public/article-motion.js");
   assert.ok(Buffer.byteLength(bundle) < 562_000);

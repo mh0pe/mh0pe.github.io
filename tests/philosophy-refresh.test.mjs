@@ -19,12 +19,15 @@ test("philosophy is concise, shared, and connected to concrete work", async () =
   assert.doesNotMatch(home, /data-home-section="(?:practice|practice-detail|composition)"/);
   assert.match(method, /data-motion-film/);
   assert.equal((method.match(/class="method-stage__action"/g) ?? []).length, 7);
-  assert.equal((home.match(/class="landing-principle"/g) ?? []).length, 5);
+  const selected = new Set(["constraints", "meaning", "judgment"]);
+  assert.equal((home.match(/class="landing-principle"/g) ?? []).length, selected.size);
   for (const principle of developmentPhilosophy) {
     assert.ok(method.includes(`id="${principle.id}"`));
     assert.ok(method.includes(`href="${principle.href}"`));
-    assert.ok(home.includes(`<summary><h3>${principle.title}`), `${principle.id} has a visible summary on the landing page`);
-    assert.ok(home.includes(`href="${principle.href}"`), `${principle.id} connects to real work without another philosophy route`);
+    assert.equal(home.includes(`<summary><h3>${principle.title}`), selected.has(principle.id), principle.id);
+    if (selected.has(principle.id)) {
+      assert.ok(home.includes(`href="${principle.href}"`), `${principle.id} connects to real work`);
+    }
   }
 });
 

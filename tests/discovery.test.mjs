@@ -18,6 +18,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 const origin = "https://mh0pe.github.io";
 const { blogArticles, articlePath } = await tsImport(new URL("app/data/blog.ts", root).href, import.meta.url);
+const { articleLinkedInThreads, linkedinWriting } = await tsImport(new URL("app/data/linkedin-writing.ts", root).href, import.meta.url);
 const { feedDate, feedItemTitle, feedOrder, renderFeed } = await tsImport(new URL("tools/build-feed.mjs", root).href, import.meta.url);
 const articleDates = JSON.parse(await read("app/data/article-dates.json")).articles;
 const profiles = [
@@ -60,6 +61,11 @@ test("the exported feed lists every article once, newest posting first, under it
   assert.equal(element(feed, "lastBuildDate"), feedDate(latest));
   assert.equal(feedDate("2026-10-08"), "Thu, 08 Oct 2026 00:00:00 GMT");
   assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;|quot;|apos;)/, "every ampersand is escaped");
+  const journal = await read("pages-dist/blog/index.html");
+  const recent = journal.match(/<section[^>]*aria-labelledby="journal-recent-title"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(recent, "Writing has a recent essays section");
+  assert.deepEqual([...recent.matchAll(/href="(\/blog\/[^"]+)"/g)].map(([, href]) => href),
+    expected.filter((article) => article.slug !== "zero-findings").slice(0, 3).map(articlePath));
 });
 
 test("feed items carry each whole essay and its social card, and every footer links the feed", async () => {
@@ -74,9 +80,18 @@ test("feed items carry each whole essay and its social card, and every footer li
     assert.ok(item, article.slug);
     const content = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)?.[1];
     assert.ok(content, article.slug);
-    for (const text of [article.overview, article.intro[0], article.takeaway, ...article.sections.map((section) => section.title)]) {
+    for (const text of [article.overview, article.intro[0], article.takeaway, ...article.implementationNotes, ...article.sections.map((section) => section.title)]) {
       assert.ok(content.includes(escape(text)), `${article.slug}: ${text.slice(0, 40)}`);
     }
+    for (const thread of articleLinkedInThreads[article.slug] ?? []) {
+      for (const part of thread.parts) {
+        if (typeof part === "string") continue;
+        const writing = linkedinWriting[part.ref];
+        assert.ok(content.includes(`<a href="${escape(writing.href)}">${escape(part.text ?? writing.title)}</a>`), article.slug);
+      }
+    }
+    if (article.linkedinPost) assert.ok(content.includes(`href="${escape(article.linkedinPost.href)}"`), article.slug);
+    if (article.relatedCase) assert.ok(content.includes(`href="${escape(new URL(article.relatedCase.href, origin).href)}"`), article.slug);
     assert.ok(content.includes(`<a href="${url}">`), article.slug);
     const image = item.match(/<media:content url="([^"]+)" medium="image" type="image\/jpeg" width="1200" height="630"\/>/)?.[1];
     assert.ok(image?.startsWith(`${origin}/social/`), article.slug);

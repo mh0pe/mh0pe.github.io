@@ -1,4 +1,4 @@
-import { SourceLink, StatusStamp } from "../components/v2/Evidence";
+import { SourceLink } from "../components/v2/Evidence";
 import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import ProjectLineageField from "../components/v3/ProjectLineageField";
 import { ContributionScene } from "../components/v3/LivingArchitecture";
@@ -21,21 +21,20 @@ export default function WorkPage() {
       <RouteIntro
         code="Work / 04 systems"
         title="Four systems, built for the next team."
-        summary="Security teams retain control. Platform teams gain a path across operating systems. Agent teams carry decisions forward. Explore the choices that make each possible."
+        summary="Four open-source projects that make systems easier to secure, extend, or hand off."
       >
-        <nav className="route-jump" aria-label="Work page sections">
-          <a href="#systems">Explore the systems</a>
-          <a href="#public-workbench">Read the workbench notes</a>
-          <a href="#states">See what is available</a>
-        </nav>
+        <div className="work-index-lead">
+          <p><strong>Automated Security Helper.</strong> Run security checks across projects and keep ownership visible in one report.</p>
+          <a className="hope-text-link" href="/work/automated-security-helper/">Read the Automated Security Helper case</a>
+        </div>
       </RouteIntro>
 
       <section className="route-section" id="systems" aria-labelledby="systems-title">
         <div className="shell">
-          <div className="section-heading">
-            <p className="section-code">01 / Outcomes</p>
-            <div><h2 id="systems-title">Start with what became possible.</h2><p>Each story leads with the result, then opens into the judgment, architecture, and public work behind it.</p></div>
-          </div>
+          <h2 id="systems-title">Choose a project.</h2>
+          <nav className="route-jump work-project-picker" aria-label="Jump to a project">
+            {caseStudies.map((project) => <a key={project.id} href={`#project-${project.id}`}>{project.title}</a>)}
+          </nav>
           <ol className="work-index">
             {caseStudies.map((caseStudy, index) => (
               <li key={caseStudy.id}>
@@ -47,7 +46,7 @@ export default function WorkPage() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3>{caseStudy.cardHeadline}</h3>
+                    <h3 id={`project-${caseStudy.id}`} tabIndex={-1}>{caseStudy.cardHeadline}</h3>
                     <p className="work-index__project">{caseStudy.title}</p>
                     <p>{caseStudy.plainResult}</p>
                     <dl className="work-index__facts">
@@ -55,8 +54,8 @@ export default function WorkPage() {
                       <div><dt>My role</dt><dd>{caseStudy.responsibility}</dd></div>
                     </dl>
                     <div className="work-index__actions">
-                      <a className="button button--primary" href={`/work/${caseStudy.id}/`}>Explore the system</a>
-                      <SourceLink sourceId={caseStudy.repositorySourceId}>See the working code</SourceLink>
+                      <a className="button button--primary" href={`/work/${caseStudy.id}/`}>Read about {caseStudy.title}</a>
+                      <SourceLink sourceId={caseStudy.repositorySourceId}>View code for {caseStudy.title}</SourceLink>
                     </div>
                   </div>
                   <div className="work-index__cover">
@@ -70,6 +69,10 @@ export default function WorkPage() {
               </li>
             ))}
           </ol>
+          <nav className="route-jump" aria-label="More from the Work page">
+            <a href="#public-workbench">Read the workbench notes</a>
+            <a href="#states">See what is available</a>
+          </nav>
         </div>
       </section>
 
@@ -84,15 +87,14 @@ export default function WorkPage() {
       <section className="route-section route-section--paper" id="states" aria-labelledby="states-title">
         <div className="shell">
           <div className="section-heading">
-            <p className="section-code">02 / Source</p>
-            <div><h2 id="states-title">Take the work further.</h2><p>Explore the releases and working implementations, with links to the code and the decisions behind it.</p></div>
+            <p className="section-code">02 / Availability</p>
+            <div><h2 id="states-title">Where the work is available.</h2><p>Find the released capabilities and working public implementations, then follow the sources for each project.</p></div>
           </div>
           <ol className="work-state-list">
             {caseStudies.map((caseStudy) => (
               <li key={caseStudy.id}>
-                <div><p className="micro-label">{caseStudy.title}</p><h3>{caseStudy.proofState}</h3></div>
-                <StatusStamp state={caseStudy.claims[0].state} />
-                <a href={`/work/${caseStudy.id}/#source`}>Open the linked work</a>
+                <div><h3>{caseStudy.title}</h3><p>{caseStudy.proofState}</p></div>
+                <a href={`/work/${caseStudy.id}/#source`}>Sources for {caseStudy.title}</a>
               </li>
             ))}
           </ol>

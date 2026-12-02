@@ -21,7 +21,7 @@ const crumbs = (html) => {
 const exported = (path) => read("pages-dist" + (path === "/" ? "/index.html" : path + "index.html"));
 
 const sections = [
-  ["/work/", "Work"], ["/blog/", "Writing"], ["/proof/", "Evidence"], ["/decisions/", "Decisions"],
+  ["/work/", "Projects"], ["/blog/", "Writing"], ["/proof/", "Evidence"], ["/decisions/", "Decisions"],
   ["/method/", "Philosophy"], ["/capabilities/", "Capabilities"], ["/models/", "Models"],
   ["/about/", "Experience"], ["/credentials/", "Credentials"],
 ];
@@ -43,7 +43,7 @@ test("every section index carries a two-step BreadcrumbList with the navigation'
   }
 });
 
-test("articles and case studies extend the same trail: Home › Writing or Home › Work", async () => {
+test("articles and case studies extend the same trail: Home › Writing or Home › Projects", async () => {
   for (const article of blogArticles) {
     const path = articlePath(article);
     assert.deepEqual(crumbs(await exported(path)), [
@@ -53,9 +53,9 @@ test("articles and case studies extend the same trail: Home › Writing or Home 
   for (const id of ["automated-security-helper", "cloudformation-guard", "nix-windows", "agent-systems"]) {
     const html = await exported(`/work/${id}/`);
     const trail = crumbs(html);
-    assert.deepEqual(trail.slice(0, 2), [[1, "Home", origin + "/"], [2, "Work", origin + "/work/"]], id);
+    assert.deepEqual(trail.slice(0, 2), [[1, "Home", origin + "/"], [2, "Projects", origin + "/work/"]], id);
     assert.equal(trail[2][2], `${origin}/work/${id}/`);
-    assert.match(html, /<nav class="section-code case-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="\/">Home<\/a><\/li><li><a href="\/work\/">Work<\/a><\/li><li aria-current="page">/, id);
+    assert.match(html, /<nav class="section-code case-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="\/">Home<\/a><\/li><li><a href="\/work\/">Projects<\/a><\/li><li aria-current="page">/, id);
     assert.doesNotMatch(html, />Selected work<\/a>/, id);
   }
 });
@@ -100,7 +100,9 @@ test("homepage writing tiles show their posting dates and link the LinkedIn writ
   const home = await exported("/");
   const section = home.match(/<section class="shell landing-writing"[\s\S]*?<\/section>/)?.[0] ?? "";
   const tiles = [...section.matchAll(/<article id="post-[^"]+">([\s\S]*?)<\/article>/g)].map(([, tile]) => tile);
-  assert.equal(tiles.length, 7);
+  assert.deepEqual(tiles.map(tile => tile.match(/<h3><a href="\/blog\/([^/]+)\/">/)?.[1]), [
+    "zero-findings", "handoffs-that-carry-the-work", "typed-svg-dom",
+  ]);
   for (const tile of tiles) {
     const slug = tile.match(/<h3><a href="\/blog\/([^/]+)\/">/)?.[1];
     assert.ok(blogArticles.some((article) => article.slug === slug), slug);

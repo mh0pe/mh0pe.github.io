@@ -23,7 +23,7 @@ test("the native stack offers four uniquely marked layers, outcomes and valid ca
     assert.ok(page.includes('class="case-hero__code"'));
     assert.ok(page.includes('class="case-path__mechanism"'));
   }
-  assert.ok(home.indexOf("Explore my work") < home.indexOf("landing-opening__examples"));
+  assert.ok(home.indexOf("Explore selected work") < home.indexOf("landing-work__examples"));
 });
 
 test("the sharding illustration moves the same uniquely identified tiles", () => {

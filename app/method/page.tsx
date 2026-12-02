@@ -16,7 +16,7 @@ export default function MethodPage() {
       <RouteIntro
         code="Development & AI"
         title="Build capability. Keep responsibility."
-        summary="Good architecture should make a team more capable. I pair hands-on engineering with AI collaboration to solve the immediate problem and leave a system people can understand and extend."
+        summary="I use AI to explore more options. I keep responsibility for choosing what to build, checking what it does, and leaving enough context for the next person to change it."
       />
       <section className="route-section philosophy-page" aria-labelledby="philosophy-principles-title">
         <div className="shell">

@@ -15,6 +15,13 @@ export interface PublicCredential {
   readonly href: `https://www.credly.com/badges/${string}/public_url`;
 }
 
+export function credentialKind(name: string) {
+  if (name.includes("Early Adopter")) return "Recognition badge";
+  if (/^(AWS Certified|Certified Information Systems|HashiCorp Certified|CKAD:)/.test(name)) return "Professional certification";
+  if (name.includes("Accreditation")) return "Accreditation";
+  return "Training badge";
+}
+
 export const credentialCategories = [
   {
     id: "security-trust",

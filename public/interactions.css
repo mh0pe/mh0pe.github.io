@@ -1,16 +1,5 @@
 /* Progressive interaction layer. Content and navigation remain complete without it. */
 
-.hope-brand .site-footer__details > summary {
-  min-height: 44px;
-  padding-block: .7rem;
-  color: #f7f5f0;
-  cursor: pointer;
-  font: 500 .9rem/1.5 var(--hope-sans);
-}
-.hope-brand .site-footer__details > summary:focus-visible {
-  outline: 2px solid #f7f5f0;
-  outline-offset: 4px;
-}
 .hope-brand .site-footer__grid .site-footer__record { text-align: left; }
 
 @media (max-width: 25rem) {

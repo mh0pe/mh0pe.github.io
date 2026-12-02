@@ -1,0 +1,51 @@
+# Madison Hope Steiner | Principal AI Architect
+
+Madison Hope Steiner, also known on GitHub as mh0pe and awsmadi, makes difficult AI, security, cloud, and developer systems easier for teams to govern, operate, and evolve.
+
+## Start here
+
+- Portfolio: https://mh0pe.github.io/
+- Selected systems: https://mh0pe.github.io/work/
+- Illustrated essays: https://mh0pe.github.io/blog/
+- Essay feed (RSS): https://mh0pe.github.io/feed.xml
+- How Madison helps: https://mh0pe.github.io/capabilities/
+- Development & AI philosophy: https://mh0pe.github.io/method/
+- Architecture decisions: https://mh0pe.github.io/decisions/
+- Experience: https://mh0pe.github.io/about/
+- Credentials earned: https://mh0pe.github.io/credentials/
+- Public work: https://mh0pe.github.io/proof/
+- Model collaboration: https://mh0pe.github.io/models/
+
+## Selected results
+
+- Coordinate security across many projects, give agents workspace-aware tools, and distribute scanners across AWS execution targets: https://mh0pe.github.io/work/automated-security-helper/
+- Keep infrastructure policy verdicts faithful to their intended meaning: https://mh0pe.github.io/work/cloudformation-guard/
+- Advance reproducible Windows builds with testable layers, lossless filenames, and explicit process boundaries: https://mh0pe.github.io/work/nix-windows/
+- Help agent teams retain reviewed decisions, recover work, and hand delivery across tools: https://mh0pe.github.io/work/agent-systems/
+- Connect agent applications to AWS-authenticated model endpoints through Rig's dedicated integration: https://mh0pe.github.io/capabilities/#capability-rig-bedrock
+
+## Writing from the work
+
+- Explain what the TurboLean lowering proof covers and why the pinned coverage counts differ by input: https://mh0pe.github.io/blog/where-the-proof-stops/
+
+- Read a zero-findings result in light of scan coverage and freshness: https://mh0pe.github.io/blog/zero-findings/
+- Balance parallel tests by duration without losing test coverage: https://mh0pe.github.io/blog/slowest-shard/
+- Make build compatibility claims precise across SDK versions and chip capabilities: https://mh0pe.github.io/blog/support-is-a-matrix/
+
+- Preserve project ownership in a shared security workflow: https://mh0pe.github.io/blog/workspace-security/
+- Adapt one capability definition for fifteen AI coding tools: https://mh0pe.github.io/blog/one-definition-many-agent-tools/
+- Make scanner environments explicit: https://mh0pe.github.io/blog/reproducible-security-checks/
+- Bring security findings into the editor: https://mh0pe.github.io/blog/security-feedback-where-you-work/
+- Carry decisions and working state across agent sessions: https://mh0pe.github.io/blog/handoffs-that-carry-the-work/
+- Verify a dependency graph and its files before execution: https://mh0pe.github.io/blog/integrity-bound-yarn-pnp-for-bazel/
+- Build a browser's SVG document model in seven reviewable layers: https://mh0pe.github.io/blog/typed-svg-dom/
+- Give agent tools clear input and session boundaries: https://mh0pe.github.io/blog/aws-labs-mcp/
+- Make cloud development feedback more useful: https://mh0pe.github.io/blog/cloud-runtime/
+
+## Public profiles
+
+- GitHub, mh0pe: https://github.com/mh0pe
+- GitHub, awsmadi: https://github.com/awsmadi
+- LinkedIn: https://www.linkedin.com/in/madisonhsteiner
+
+This is Madison Hope Steiner's personal portfolio. It does not speak for any employer.

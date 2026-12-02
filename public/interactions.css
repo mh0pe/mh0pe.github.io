@@ -1,0 +1,586 @@
+/* Progressive interaction layer. Content and navigation remain complete without it. */
+
+.hope-brand .site-footer__details > summary {
+  min-height: 44px;
+  padding-block: .7rem;
+  color: #f7f5f0;
+  cursor: pointer;
+  font: 500 .9rem/1.5 var(--hope-sans);
+}
+.hope-brand .site-footer__details > summary:focus-visible {
+  outline: 2px solid #f7f5f0;
+  outline-offset: 4px;
+}
+.hope-brand .site-footer__grid .site-footer__record { text-align: left; }
+
+@media (max-width: 25rem) {
+  .hope-brand .site-identity { flex: 1 1 0; padding-right: .25rem; column-gap: .45rem; }
+  .hope-brand .site-identity__name { font-size: .9rem; line-height: 1.15; white-space: normal; }
+  .hope-brand .site-identity__mark { width: 1.8rem; height: 1.8rem; }
+}
+
+.hope-brand .site-header::after {
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--edition-action, var(--hope-blue));
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+  transition: opacity 180ms var(--hope-ease), transform 360ms var(--hope-ease);
+}
+
+.hope-brand .site-header[data-page-progress]::after {
+  opacity: 1;
+}
+
+.journey-rail {
+  display: none;
+}
+
+/* Route-to-route continuation turns each supporting page into a chapter. */
+.site-footer__journey {
+  position: relative;
+  border-bottom: 1px solid var(--hope-hairline-dark);
+  background:
+    radial-gradient(circle at 88% 42%, rgb(244 190 135 / 13%), transparent 24rem),
+    linear-gradient(135deg, rgb(255 255 255 / 2%), transparent 58%);
+  overflow: hidden;
+}
+
+.site-footer__journey::after {
+  position: absolute;
+  top: 50%;
+  right: clamp(-11rem, -8vw, -5rem);
+  width: min(42vw, 34rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(247 245 240 / 9%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5rem rgb(247 245 240 / 2.5%);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.site-footer__journey-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  grid-template-columns: minmax(7rem, 2fr) minmax(0, 10fr);
+  gap: 2rem;
+}
+
+.site-footer__journey-code {
+  margin: 0;
+  color: var(--hope-green);
+  font-family: var(--hope-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hope-brand .site-footer__journey-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  color: var(--hope-porcelain);
+  text-decoration: none;
+}
+
+.site-footer__journey-link > span:first-child {
+  display: grid;
+  max-width: 58rem;
+  gap: 1rem;
+}
+
+.site-footer__journey-link strong {
+  max-width: 16ch;
+  font-family: var(--hope-display);
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.site-footer__journey-link small {
+  max-width: 42rem;
+  color: rgb(247 245 240 / 64%);
+  font-size: clamp(0.86rem, 1.2vw, 1rem);
+  line-height: 1.55;
+}
+
+.site-footer__journey-link em {
+  color: var(--hope-green);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer__journey-arrow {
+  display: grid;
+  width: clamp(4rem, 7vw, 6.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(247 245 240 / 28%);
+  border-radius: 50%;
+  color: var(--hope-green);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  transition:
+    border-color 260ms var(--hope-ease),
+    background-color 260ms var(--hope-ease),
+    color 260ms var(--hope-ease),
+    transform 260ms var(--hope-ease);
+}
+
+.hope-brand .site-footer__journey-link:is(:hover, :focus-visible) {
+  color: var(--hope-porcelain);
+}
+
+.hope-brand .site-footer__journey-link:is(:hover, :focus-visible) .site-footer__journey-arrow {
+  border-color: var(--hope-green);
+  background: var(--hope-green);
+  color: var(--hope-on-accent);
+  transform: translate(0.2rem, -0.2rem);
+}
+
+.hope-brand :is(.route-jump, .case-jump) a[aria-current] {
+  border-color: var(--hope-green-dark);
+  background: var(--hope-green);
+  color: var(--hope-on-accent);
+}
+
+.capability-atlas__node {
+  opacity: 0.46;
+  transition: opacity 220ms var(--hope-ease);
+}
+
+.capability-atlas__node[data-active] {
+  opacity: 1;
+}
+
+.capability-atlas__node[data-active] rect {
+  fill: var(--hope-green);
+  stroke: var(--hope-green);
+  transform: scale(1.35) rotate(45deg);
+}
+
+.hope-brand .capability-atlas__ledger > li {
+  border-left: 3px solid transparent;
+  transition: background-color 220ms var(--hope-ease), border-color 220ms var(--hope-ease);
+}
+
+.hope-brand .capability-atlas__ledger > li:is([data-active], :target, :focus-within) {
+  border-left-color: var(--hope-green-dark);
+  background: color-mix(in srgb, var(--hope-green) 10%, transparent);
+}
+
+.hope-brand .case-path__list > li {
+  transition: opacity 220ms var(--hope-ease);
+}
+
+.hope-brand .case-path__marker,
+.case-signal__terminal {
+  transition: opacity 220ms var(--hope-ease), transform 280ms var(--hope-ease), background-color 220ms var(--hope-ease);
+}
+
+.hope-brand .case-path__list > li[data-active] .case-path__marker,
+.hope-brand .case-path__list > li:target .case-path__marker {
+  background: var(--hope-green);
+  color: var(--hope-on-accent);
+  transform: scale(1.08);
+}
+
+.case-signal:has(.case-signal__terminal[data-active]) .case-signal__terminal {
+  opacity: 0.36;
+}
+
+.case-signal .case-signal__terminal[data-active] {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.case-signal .case-signal__terminal[data-active] .case-signal__halo {
+  opacity: 0.9;
+}
+
+.motion-film {
+  position: relative;
+  display: grid;
+  margin-block: clamp(2.5rem, 5vw, 5rem);
+  margin-inline: 0;
+  grid-template-columns: minmax(0, 9fr) minmax(15rem, 3fr);
+  border: 1px solid var(--hope-hairline);
+  border-radius: clamp(1.4rem, 3vw, 2.6rem);
+  background: #101828;
+  box-shadow: var(--hope-shadow);
+  color: #f7f5f0;
+  color-scheme: dark;
+  overflow: hidden;
+}
+
+.motion-film__media {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #101828;
+  overflow: hidden;
+}
+
+.motion-film__media :is(video, img) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motion-film__media video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 220ms var(--hope-ease);
+}
+
+.motion-film__media:has(video[data-motion-ready]) img {
+  opacity: 0;
+}
+
+.motion-film__media video[data-motion-ready] {
+  opacity: 1;
+}
+
+.motion-film__caption {
+  display: flex;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid rgb(247 245 240 / 16%);
+  background: #101828;
+  color: #f7f5f0;
+}
+
+.motion-film__caption .micro-label {
+  color: #f4be87;
+}
+
+.motion-film__caption strong {
+  display: block;
+  max-width: 12ch;
+  font-family: var(--hope-display);
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.motion-film__caption p:last-child {
+  margin-bottom: 0;
+  color: rgb(247 245 240 / 78%);
+  font-size: 0.78rem;
+}
+
+.motion-film__caption > p {
+  color: rgb(247 245 240 / 78%);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.motion-film__play {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #f4be87;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4be87;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.motion-film__play:hover {
+  background: #f4be87;
+  color: #101828;
+}
+
+.motion-film__play:focus-visible {
+  outline: 2px solid #f7f5f0;
+  outline-offset: 4px;
+}
+
+.motion-film__play[hidden] {
+  display: none;
+}
+
+.not-found__utility {
+  display: flex;
+  min-height: 54px;
+  margin-bottom: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hope-hairline);
+}
+
+.not-found__utility > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--hope-carbon);
+  font-family: var(--hope-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (min-width: 96rem) {
+  .journey-rail {
+    position: fixed;
+    top: 50%;
+    left: max(0.35rem, calc((100vw - 86rem) / 2 - 4rem));
+    z-index: 35;
+    display: grid;
+    transform: translateY(-50%);
+  }
+
+  .journey-rail::before {
+    position: absolute;
+    top: 1.35rem;
+    bottom: 1.35rem;
+    left: 1.33rem;
+    width: 1px;
+    background: var(--hope-hairline);
+    content: "";
+  }
+
+  .journey-rail a {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: var(--hope-ink-muted);
+    text-decoration: none;
+  }
+
+  .journey-rail a::before {
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--hope-porcelain);
+    content: "";
+    transition: background-color 180ms var(--hope-ease), transform 180ms var(--hope-ease);
+  }
+
+  .journey-rail a span {
+    position: absolute;
+    left: 2.4rem;
+    padding: 0.28rem 0.5rem;
+    border: 1px solid var(--hope-hairline);
+    border-radius: 999px;
+    background: var(--hope-porcelain);
+    color: var(--hope-carbon);
+    font-family: var(--hope-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    pointer-events: none;
+    text-transform: uppercase;
+    transform: translateX(-0.3rem);
+    transition: opacity 180ms var(--hope-ease), transform 180ms var(--hope-ease);
+    white-space: nowrap;
+  }
+
+  .journey-rail a:is(:hover, :focus-visible, [aria-current])::before {
+    background: var(--hope-green);
+    color: var(--hope-on-accent);
+    transform: scale(1.5);
+  }
+
+  .journey-rail a:is(:hover, :focus-visible) span {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hope-brand .work-index article:is(:hover, :focus-within),
+  .hope-brand .claim-ledger:is(:hover, :focus-within),
+  .hope-brand .source-principles article:is(:hover, :focus-within) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hope-green) 48%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 58rem) {
+  .site-footer__journey-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .motion-film {
+    grid-template-columns: 1fr;
+  }
+
+  .motion-film__caption {
+    min-height: 12rem;
+    border-top: 1px solid rgb(247 245 240 / 16%);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 25rem) {
+  .hope-brand .site-footer__journey-link {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__journey-arrow {
+    width: 3.5rem;
+  }
+
+  .not-found__utility {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hope-brand .site-header::after,
+  .capability-atlas__node,
+  .hope-brand .capability-atlas__ledger > li,
+  .hope-brand .case-path__list > li,
+  .hope-brand .case-path__marker,
+  .case-signal__terminal,
+  .journey-rail a::before,
+  .journey-rail a span {
+    transition: none !important;
+  }
+
+  .motion-film__media video {
+    display: none;
+  }
+
+  .motion-film__media img {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-bklit-model-bar] rect {
+    transition: transform 360ms cubic-bezier(0.85, 0, 0.15, 1), opacity 360ms;
+    transform-origin: 0 0;
+  }
+
+  .route-thread[data-motion-entered] > path:first-child {
+    stroke-dasharray: 1;
+    animation: hope-current-pass 900ms var(--hope-ease) both;
+  }
+}
+
+@media (forced-colors: active) {
+  .journey-rail a::before,
+  .hope-brand :is(.route-jump, .case-jump) a[aria-current],
+  .hope-brand .case-path__list > li[data-active] .case-path__marker {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media print {
+  .journey-rail,
+  .hope-brand .site-header::after,
+  .motion-film {
+    display: none !important;
+  }
+}
+/* OriginKit treatments adapted for a static, source-linked portfolio. */
+.hope-brand .hope-hero__signature-block { gap: 1.1rem; }
+.hope-brand .hope-hero__signature {
+  max-width: 19ch;
+  font-size: clamp(2rem, 3vw, 3.6rem);
+  line-height: 1.04;
+}
+.contribution-sculpture { margin: 0; color: var(--hope-green-dark); }
+.contribution-sculpture svg { display: block; width: 100%; height: auto; overflow: visible; }
+.contribution-sculpture__orbits { fill: none; stroke: currentColor; stroke-width: 0.6; opacity: 0.2; }
+.contribution-sculpture__cluster { transform-box: fill-box; transform-origin: center; transition: opacity 240ms cubic-bezier(.16,1,.3,1); }
+.contribution-sculpture__cluster[data-family="security"] { color: #8d473b; }
+.contribution-sculpture__cluster[data-family="agents"] { color: #625784; }
+.contribution-sculpture__cluster[data-family="browser"] { color: #356b70; }
+.contribution-sculpture__cluster[data-family="durability"] { color: #806222; }
+.contribution-sculpture__edges { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.8; }
+.contribution-sculpture__nodes { fill: currentColor; }
+.contribution-sculpture__cluster text { fill: currentColor; font: 500 13px var(--font-sans); letter-spacing: .02em; }
+.contribution-sculpture__center circle { fill: var(--hope-porcelain); stroke: currentColor; stroke-width: .7; }
+.contribution-sculpture__center text { fill: currentColor; font: italic 18px var(--hope-display); }
+.contribution-sculpture figcaption { margin-top: .15rem; text-align: center; font-size: .72rem; letter-spacing: .05em; color: var(--hope-ink-muted); }
+[data-theme="dark"] .contribution-sculpture { color: #becd85; }
+[data-theme="dark"] .contribution-sculpture__cluster[data-family="security"] { color: #e99c8e; }
+[data-theme="dark"] .contribution-sculpture__cluster[data-family="agents"] { color: #b5a5df; }
+[data-theme="dark"] .contribution-sculpture__cluster[data-family="browser"] { color: #91c9cb; }
+[data-theme="dark"] .contribution-sculpture__cluster[data-family="durability"] { color: #d9bc78; }
+[data-contribution-focus] .contribution-sculpture__cluster:not([data-active-project]),
+[data-contribution-focus] .hope-line__project:not([data-active-project]),
+[data-contribution-focus] .hope-line__mobile-project:not([data-active-project]) { opacity: .22; }
+.hope-line__project, .hope-line__mobile-project { transition: opacity 240ms cubic-bezier(.16,1,.3,1); }
+.lineage-field__source-static { transition: opacity 200ms cubic-bezier(.16,1,.3,1); }
+.lineage-field__source:is(:hover, :focus-visible) + .lineage-field__source-static { opacity: .72; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contribution-sculpture[data-motion-entered] .contribution-sculpture__cluster {
+    animation: contribution-arrive 1200ms cubic-bezier(.16,1,.3,1) backwards;
+    animation-delay: calc(var(--cluster-order) * 55ms);
+  }
+  .hope-hero[data-motion-entered] .hope-signature-accent { animation: hope-colour-pass 1400ms cubic-bezier(.16,1,.3,1) both; }
+  .hope-button > span:first-child { transition: transform 350ms cubic-bezier(.16,1,.3,1); }
+  .hope-button:is(:hover, :focus-visible) > span:first-child { transform: translateY(-2px); }
+  .hope-button > span:last-child { transition: transform 350ms cubic-bezier(.16,1,.3,1); }
+  .hope-button:is(:hover, :focus-visible) > span:last-child { transform: translate(2px, -2px); }
+  .hope-story__actions > a:first-child,
+  .work-index__actions > a:first-child,
+  .site-footer__signature > .text-action { transition: transform 350ms cubic-bezier(.16,1,.3,1); }
+  :is(.hope-story__actions, .work-index__actions) > a:first-child:is(:hover, :focus-visible),
+  .site-footer__signature > .text-action:is(:hover, :focus-visible) { transform: translateX(3px); }
+  .lineage-field__source:is(:hover, :focus-visible) + .lineage-field__source-static .lineage-field__halo { animation: contribution-signal 650ms cubic-bezier(.16,1,.3,1); }
+}
+
+@keyframes contribution-arrive {
+  from { opacity: .6; transform: translateY(7px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes contribution-signal { 50% { opacity: .8; } }
+@keyframes hope-colour-pass {
+  0%, 100% { color: var(--hope-green-dark); }
+  42% { color: var(--hope-blue); }
+}
+[data-theme="dark"] .hope-signature-accent { --hope-green-dark: #becd85; }
+[data-art-suspended] *, [data-page-hidden] .contribution-sculpture *,
+[data-page-hidden] .lineage-field *, [data-page-hidden] .hope-line * { animation-play-state: paused !important; }
+[data-art-static] .contribution-sculpture *, [data-art-static] .hope-signature-accent { animation: none !important; }
+
+@media (max-width: 48rem) {
+  .hope-brand .hope-hero__signature-block { min-height: 0; gap: .75rem; }
+  .hope-brand .hope-hero__signature { max-width: 23ch; font-size: clamp(1.9rem, 7vw, 2.7rem); }
+  .contribution-sculpture { width: min(100%, 28rem); margin-inline: auto; }
+  .contribution-sculpture__cluster text { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contribution-sculpture *, .hope-signature-accent { animation: none !important; transition: none !important; }
+  .hope-line__project, .hope-line__mobile-project, .lineage-field__source-static { transition: none; }
+}
+/* Keep contribution scope readable before a visitor opens a case study. */
+.hope-story__contribution { max-width: 52ch; font-size: 1rem; line-height: 1.6; color: var(--hope-porcelain); }
+.hope-story__contribution strong { display: block; color: inherit; font-weight: 600; }
+.attribution-readiness { grid-column: 1 / -1; font-size: .9rem; line-height: 1.5; }
+.theme-toggle:disabled, .attribution-filters :disabled, .attribution-trace:disabled { cursor: default; }

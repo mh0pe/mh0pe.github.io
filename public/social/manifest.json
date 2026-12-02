@@ -1,0 +1,455 @@
+{
+  "kind": "Rendered static sharing graphics, not webpage screenshots",
+  "renderer": "Remotion 4.0.520",
+  "sourceHash": "69f5c838b9201b47ebdc90d83fb740f638377ced6081fa2df3767f42e1f0a330",
+  "inputs": [
+    {
+      "file": "app/data/social-pages.json",
+      "sha256": "7578639dffdc521ec3ee5321aae94a610f1e63ccc65bf02c0f2a998c5d5b84b1"
+    },
+    {
+      "file": "app/data/social.ts",
+      "sha256": "cde9d2368e69617cfbd9d8bb67d75c5ef19c2a9dffac75a622c13e41ef7f0ace"
+    },
+    {
+      "file": "app/data/blog.ts",
+      "sha256": "42d20ecd487cc6f32881235ef6121976eecf2e86228a59c6146b551fb82a10f0"
+    },
+    {
+      "file": "app/data/zero-findings.ts",
+      "sha256": "22b7443856407f4fe12fab5dd818031c7dcbcdc7633c7f04f7cf8952be696123"
+    },
+    {
+      "file": "app/data/new-engineering-essays.ts",
+      "sha256": "a66fecb8f3febd76de28f92ead4a2460602f6415e613f4b1076920e511059c34"
+    },
+    {
+      "file": "app/data/article-motion.ts",
+      "sha256": "aee542fd619d0be79ba3109fac8d66ccfd760906bd304f220abc7102a993b2f1"
+    },
+    {
+      "file": "app/data/credentials.ts",
+      "sha256": "d1a78ac19576673489943e34b2148ec5c6817792a52f3a7b307c78bdad666d75"
+    },
+    {
+      "file": "app/data/architecture-atlas.ts",
+      "sha256": "cc268980146ef338672431328b11bcbd4d91381d17c4bf0e45347b8aa6d555f2"
+    },
+    {
+      "file": "remotion/index.ts",
+      "sha256": "957e481dd33a29b4a55ae0e95dbf763b7e48c37c427ca4bd1275faf34bc07a74"
+    },
+    {
+      "file": "remotion/Root.tsx",
+      "sha256": "2e15fdcf0a5b2adbe7d442b4fef49fdb9e1f66f9c158c27981696be100156e90"
+    },
+    {
+      "file": "remotion/compositions/SocialCard.tsx",
+      "sha256": "477a00fb652cb112ccc6ef3711ddb1c4364b219fd6f7ae93a74e554df7cdcf2a"
+    },
+    {
+      "file": "app/components/blog/motion/StoryScene.tsx",
+      "sha256": "9abef0a2780eca2a2fda1df02a1dc0fa1d030d7511bdd66f187d630c40cdcda9"
+    },
+    {
+      "file": "app/components/blog/motion/story-timing.ts",
+      "sha256": "2f2e473271486c4e75a54c7f76f567d178142191f21457b962f9194af00847ec"
+    },
+    {
+      "file": "app/data/turbolean-essay.ts",
+      "sha256": "559ed9b1b5cdec6a9a9a94b783e0230ca3e987f5536c31a78216d5ad06d324d5"
+    },
+    {
+      "file": "app/data/turbolean-evidence.ts",
+      "sha256": "b05e7e1568d0f9938892b33e3101a2f2b8e881852decddd1041bc61541adf2bd"
+    },
+    {
+      "file": "app/components/blog/motion/TurboLeanWorld.tsx",
+      "sha256": "a4dbf2e53c4f3c7c613d58433231d1477eba225e6b5960f52d2027e8a601f4aa"
+    },
+    {
+      "file": "app/components/blog/motion/miura-geometry.ts",
+      "sha256": "2bfeca337f3545e342136fa16b7ca7a7cd03d55b77511f09df12c10ab24a82d1"
+    },
+    {
+      "file": "app/components/blog/motion/CapabilityScenes.tsx",
+      "sha256": "e1ee9e7e62c5696f3c18c71cc8c13ea136c843c6c63ee064b4de45be046fc652"
+    },
+    {
+      "file": "app/components/blog/motion/ScanReceiptWorld.tsx",
+      "sha256": "ac46ab6a081eec35bfb40cb2371b129967e180d6c43c3ecdaf10ff18c8d0ae7e"
+    },
+    {
+      "file": "app/components/blog/motion/EngineeringWorlds.tsx",
+      "sha256": "599d2131b7720e1e36bbf0953bf4d47a05ef22bd73299100444a389779570478"
+    },
+    {
+      "file": "app/components/v3/LivingArchitecture.tsx",
+      "sha256": "572f5fb7b99dbd7848f1f0b80e88f8730640a2b35aafcb936488e10b32994cdf"
+    },
+    {
+      "file": "public/fonts/newsreader-variable.woff2",
+      "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+    },
+    {
+      "file": "public/fonts/instrument-sans-variable.woff2",
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+    },
+    {
+      "file": "tools/render-social-cards.mjs",
+      "sha256": "9cf4c6d2ed15cf689150ae13b18445685d9feaa66b057e141f10ec69cab724bd"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "a7c80529caed5c870d71b4ba030edf3b310d44a6f57270d5820994a808823cda"
+    },
+    {
+      "file": "public/portraits/madison-outdoor-720.webp",
+      "sha256": "98f0018350a9d7d4be27a44ccf01e235b9af6c6f54519884c5f400e50ca5c853"
+    },
+    {
+      "file": "public/credentials/4b68c719-c0c0-4875-91c5-8a29f2d14a63.webp",
+      "sha256": "1e5270d36003cf3d1da996bc3a8e27a21876e6c7e3b528103dfe473a9c744364"
+    },
+    {
+      "file": "public/credentials/c054bfdf-abdb-4b0b-bbbd-dc8c99ca0be7.webp",
+      "sha256": "fed723a1ea29a4b135607093433045ec7252177aa19c0a1259f056e1269c814c"
+    },
+    {
+      "file": "public/credentials/ae819b31-11bd-4ba8-9c62-4d011a71c797.webp",
+      "sha256": "34766bc5dcc1c40530c7a6dd4ac1a9f2d32824414c15c77353b8a647e8c76602"
+    },
+    {
+      "file": "public/credentials/8c186c65-bfa7-438f-983c-0aca58e76c31.webp",
+      "sha256": "2e5cfd0ff3ab3e02aa5e91d0ef9ed003dffbb66b2c5e7ebdca220478e55be94e"
+    },
+    {
+      "file": "public/credentials/b3b85296-0e88-4075-a52c-8966a93c4ba5.webp",
+      "sha256": "0766089e9950ca49371884bae3031e7ecc64d850c88f30c02fe3735ef3c4d896"
+    },
+    {
+      "file": "public/credentials/652eaaae-55d6-436b-8b73-763610552b1d.webp",
+      "sha256": "374baa73f09328eebd56b62086b8ad21d430dbba49785a9a8511109550406c6d"
+    }
+  ],
+  "cards": [
+    {
+      "path": "/",
+      "file": "portfolio.jpg",
+      "art": "stack",
+      "title": "Madison Hope Steiner | Principal AI Architect",
+      "alt": "Bringing Hope to systems at scale. Four assembled layers represent foundations, security, developer tools, and AI workflows.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 57895,
+      "sha256": "602ce162c07eb00fa00d0375ee6f6f7cb6e19f6e379e77deb65a2e2843898b3c"
+    },
+    {
+      "path": "/blog/",
+      "file": "writing.jpg",
+      "art": "journal",
+      "title": "Notes from the work | Madison Hope Steiner",
+      "alt": "Notes from the work by Madison Hope Steiner. Three illustrated editorial sheets introduce essays on engineering and AI.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 45763,
+      "sha256": "7bcc5a23125ca6acb3d64680eb0756b7d1f9dd8b1506e2bc314d402afa2d98e4"
+    },
+    {
+      "path": "/blog/where-the-proof-stops/",
+      "file": "where-the-proof-stops.jpg",
+      "art": "where-the-proof-stops",
+      "title": "TurboLean compiler proof coverage | Madison Hope Steiner",
+      "alt": "An illustrated path shows one compiler translation from Lean's LCNF input to TurboLean's LNIR output.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 54659,
+      "sha256": "9e36354edf45ba958edd008a1d5a6756c035b6003839fd86e05d6db99e9a893e"
+    },
+    {
+      "path": "/blog/zero-findings/",
+      "file": "zero-findings.jpg",
+      "art": "zero-findings",
+      "title": "What does zero findings mean? | Madison Hope Steiner",
+      "alt": "Two scan receipts show the same zero findings. The essay compares which checks ran and the age of their data.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 58175,
+      "sha256": "a08343cc3b9bfb508d68abaa548ccb3a8c6f5bd1418786471c7373b9ecc4312c"
+    },
+    {
+      "path": "/blog/slowest-shard/",
+      "file": "slowest-shard.jpg",
+      "art": "slowest-shard",
+      "title": "Test sharding in CI | Madison Hope Steiner",
+      "alt": "Three test workers have equal counts of tiles, but one has the longest tests and takes the longest to finish.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52391,
+      "sha256": "4621d9c6de8c8cf688cf6bd9eaab1de167a000f7d8eaf7e57b08627decccff7b"
+    },
+    {
+      "path": "/blog/support-is-a-matrix/",
+      "file": "support-is-a-matrix.jpg",
+      "art": "support-is-a-matrix",
+      "title": "ESP-IDF Rust binding compatibility | Madison Hope Steiner",
+      "alt": "A build matrix shows how SDK versions, component settings, and chip capabilities decide which interface is available.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52854,
+      "sha256": "487f2b2d1917cbf6ba1d717908dbaaa902b0fcc206d0577e6bebb6f9912a52e2"
+    },
+    {
+      "path": "/blog/workspace-security/",
+      "file": "workspace-security.jpg",
+      "art": "workspace-security",
+      "title": "Workspace security in ASH | Madison Hope Steiner",
+      "alt": "A shared view. Local context. Three separate project territories illustrate workspace security in Automated Security Helper.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 55127,
+      "sha256": "1497ca3fd181af89b885ca1893a16a5f4432d65556e99ecd7a848725d5ac2f4b"
+    },
+    {
+      "path": "/blog/one-definition-many-agent-tools/",
+      "file": "one-definition-many-agent-tools.jpg",
+      "art": "one-definition-many-agent-tools",
+      "title": "One definition, 15 agent tools | Madison Hope Steiner",
+      "alt": "One definition. Fifteen native forms. A shared diamond-shaped definition is surrounded by platform-specific packages.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 60438,
+      "sha256": "9a2bc24de2fd61817b8cb3ea910cb5d51b61475d7eb5b84a6825b075cca61376"
+    },
+    {
+      "path": "/blog/reproducible-security-checks/",
+      "file": "reproducible-security-checks.jpg",
+      "art": "reproducible-security-checks",
+      "title": "Reproducible ASH checks | Madison Hope Steiner",
+      "alt": "The tools are part of the result. A fixed tool collar sits beside separate code, rules, and external-data inputs.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 58115,
+      "sha256": "9a86ffff300d037098cc952f281e97819fc4c0a433321f7f66204b8061db32ef"
+    },
+    {
+      "path": "/blog/security-feedback-where-you-work/",
+      "file": "security-feedback-where-you-work.jpg",
+      "art": "security-feedback-where-you-work",
+      "title": "Security feedback at work | Madison Hope Steiner",
+      "alt": "Security feedback, where the work happens. The illustration shows the installed ASH package and external dependencies as separate inspection boundaries.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 63384,
+      "sha256": "f8a089d199015584a913431bc59915caba16ef8d50e3544b781d5f44faabc060"
+    },
+    {
+      "path": "/blog/handoffs-that-carry-the-work/",
+      "file": "handoffs-that-carry-the-work.jpg",
+      "art": "handoffs-that-carry-the-work",
+      "title": "Handoffs for people and agents | Madison Hope Steiner",
+      "alt": "Carry the work, not just the conversation. A folded handoff sheet keeps Why, Now, and Next together.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 63768,
+      "sha256": "91d2889902e243e11d37230976bb1548734bc92fe0d228a9eb13691f68c9d123"
+    },
+    {
+      "path": "/blog/integrity-bound-yarn-pnp-for-bazel/",
+      "file": "integrity-bound-yarn-pnp-for-bazel.jpg",
+      "art": "integrity-bound-yarn-pnp-for-bazel",
+      "title": "Yarn PnP integrity in Bazel | Madison Hope Steiner",
+      "alt": "Make the build prove what it loaded. Interlocking inspection rings illustrate file identity before a resolver can load.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52667,
+      "sha256": "23379f2621490ede587bd201248044c0929808d5c30ec741013b1cf165ffc86b"
+    },
+    {
+      "path": "/blog/typed-svg-dom/",
+      "file": "typed-svg-dom.jpg",
+      "art": "typed-svg-dom",
+      "title": "Building SVG in Lightpanda | Madison Hope Steiner",
+      "alt": "A browser capability, built in layers. Transparent strata reveal the SVG document-model anatomy beneath a letterform.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 59909,
+      "sha256": "51105f6c519747f04a56c969f51271602c6ad9ef160fb33819ca7cb75a686130"
+    },
+    {
+      "path": "/blog/aws-labs-mcp/",
+      "file": "aws-labs-mcp.jpg",
+      "art": "aws-labs-mcp",
+      "title": "AWS Labs MCP contributions | Madison Hope Steiner",
+      "alt": "Useful tools. Clear boundaries. Separate rooms represent documents, images, connection, and session capabilities.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 75836,
+      "sha256": "e387934179a61fe4de15a7ba94ebabee6dbb351cfa7950fa917c2e3b5c0cb6d2"
+    },
+    {
+      "path": "/blog/cloud-runtime/",
+      "file": "cloud-runtime.jpg",
+      "art": "cloud-runtime",
+      "title": "AWS CDK and jsii feedback | Madison Hope Steiner",
+      "alt": "Developer feedback is part of the platform. An illustrated preview distinguishes intended change from unresolved values.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 81124,
+      "sha256": "e97bb3c7f0c694b71548259291e46cb1ddddc731237b92ab0b628cffdd162bcc"
+    },
+    {
+      "path": "/work/",
+      "file": "selected-work.jpg",
+      "art": "work",
+      "title": "Selected open-source systems | Madison Hope Steiner",
+      "alt": "Systems built for the next team. Four labeled layers introduce foundations, security, developer tools, and AI workflows.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 56521,
+      "sha256": "59f246bf22b347febe50dbc54e59727fdfd506eafd68262d9dc377b10ad3c401"
+    },
+    {
+      "path": "/work/automated-security-helper/",
+      "file": "automated-security-helper.jpg",
+      "art": "workspace-security",
+      "title": "Automated Security Helper | Madison Hope Steiner",
+      "alt": "Shared security. Clear ownership. Separate project territories represent independently scoped security work.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 59056,
+      "sha256": "6cd469b004a84205bf1302b7dee197bdc0a6fac7014ea57cb896a01794839527"
+    },
+    {
+      "path": "/work/cloudformation-guard/",
+      "file": "cloudformation-guard.jpg",
+      "art": "policy",
+      "title": "CloudFormation Guard integrity | Madison Hope Steiner",
+      "alt": "Keep policy intent intact. Separate pass, reject, missing, and error outcomes show distinct policy evaluation meanings.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 47968,
+      "sha256": "a10eba13b34fdf3d2ac64e84196cc15c518ed849f5f2fabb6a723ad9309a5121"
+    },
+    {
+      "path": "/work/nix-windows/",
+      "file": "nix-windows.jpg",
+      "art": "windows",
+      "title": "Nix on Windows | Madison Hope Steiner",
+      "alt": "A path across platforms. Interlocking tiles labeled Nix and Windows illustrate a staged platform boundary.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 45091,
+      "sha256": "ac30864e1ca2963d43f84975ee46e4deef4dff2a7cb7009075eb5aadfe736abd"
+    },
+    {
+      "path": "/work/agent-systems/",
+      "file": "agent-systems.jpg",
+      "art": "handoffs-that-carry-the-work",
+      "title": "Organizational agent systems | Madison Hope Steiner",
+      "alt": "Agent teams. Decisions that travel. A folded handoff sheet carries reasons, current state, and the next step.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 61963,
+      "sha256": "6edd3b748614b704efa6c3d279c4839371fb45f7782752e8cb4792f4c1732d41"
+    },
+    {
+      "path": "/proof/",
+      "file": "public-work.jpg",
+      "art": "proof",
+      "title": "Public work and direct links | Madison Hope Steiner",
+      "alt": "Follow the result back to the work. Three illustrated source sheets are labeled code, review, and release.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52284,
+      "sha256": "a5d3715e285d2412d06d70b7ca2e58818c4d6d4fc0534db3f4c61f51a72e1963"
+    },
+    {
+      "path": "/about/",
+      "file": "experience.jpg",
+      "art": "portrait",
+      "title": "Experience and organizational scale | Madison Hope Steiner",
+      "alt": "Experience across industries. A portrait of Madison Hope Steiner accompanies the experience page.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 62969,
+      "sha256": "cda8c8a5e73891884052f503a2c5d3111ddf150d0980182c7ee5bb0cff77330a"
+    },
+    {
+      "path": "/credentials/",
+      "file": "credentials.jpg",
+      "art": "credentials",
+      "title": "Credentials earned | Madison Hope Steiner",
+      "alt": "Curiosity, put into practice. Earned certification badges accompany Madison Hope Steiner's learning history.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 67300,
+      "sha256": "0100ebc25eb3f9d93c10940717cb3009b1f4e85e78e76010e6cc663e84804593"
+    },
+    {
+      "path": "/decisions/",
+      "file": "architecture-decisions.jpg",
+      "art": "decisions",
+      "title": "Architecture decisions | Madison Hope Steiner",
+      "alt": "The trade-off is part of the architecture. Three editorial cards identify pressure, choice, and cost.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53481,
+      "sha256": "0a76f6dd33771d7a7ea5f636c7c6f9f473195879be740cbf0f593dc66e58ac8e"
+    },
+    {
+      "path": "/method/",
+      "file": "development-ai-philosophy.jpg",
+      "art": "method",
+      "title": "Development & AI philosophy | Madison Hope Steiner",
+      "alt": "Build capability. Keep responsibility. Three connected editorial sheets represent understand, build, and verify.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 54508,
+      "sha256": "f956360cab0c3c871a8eb354e23adbfdbcbbd6a196280b7b920af02adcee2302"
+    },
+    {
+      "path": "/capabilities/",
+      "file": "capabilities.jpg",
+      "art": "capabilities",
+      "title": "How I help teams | Madison Hope Steiner",
+      "alt": "Tools other teams can use. Assembled layers show work spanning foundations, security, developer tools, and AI workflows.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 54666,
+      "sha256": "cc11446c71121234c091298e754b56dbd2c6ab215cdb3415eba0d5dcb57284eb"
+    },
+    {
+      "path": "/models/",
+      "file": "model-collaboration.jpg",
+      "art": "models",
+      "title": "Model collaboration | Madison Hope Steiner",
+      "alt": "The models I work with. Three editorial sheets labeled Direction, Models, and Review illustrate a collaborative workflow.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 47154,
+      "sha256": "8c9dfa637ed1fecf48a641d4fd4d8b8b7a6865003e0cb5baeb17212f52973845"
+    },
+    {
+      "path": "/404.html",
+      "file": "page-not-found.jpg",
+      "art": "recovery",
+      "title": "Page not found | Madison Hope Steiner",
+      "alt": "Another way into the work. An open editorial doorway introduces links back to the portfolio.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 41097,
+      "sha256": "661cf4e6bdc4b068efa8aead834c9d1e10cf95e27cf3812e2f9e4392659cc908"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "/evidence/",
+      "canonical": "/proof/"
+    },
+    {
+      "path": "/career/",
+      "canonical": "/about/"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-07-23",
+  "source": "LinkedIn experience profile",
+  "profile_url": "https://www.linkedin.com/in/madisonhsteiner",
+  "employers": [
+    {
+      "name": "Amazon Web Services",
+      "relationship": "Current employer",
+      "logo": "/logos/svg/aws.svg",
+      "logo_key": "aws",
+      "logo_treatment": "source_vector",
+      "optical_scale": 0.92,
+      "width": 304,
+      "height": 182,
+      "scope": "Cloud infrastructure, application security, developer tooling, agent systems, and infrastructure as code reliability.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Chainalysis",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/chainalysis.svg",
+      "logo_key": "chainalysis",
+      "logo_treatment": "source_vector",
+      "optical_scale": 1.06,
+      "width": 617,
+      "height": 100,
+      "scope": "Blockchain data and compliance infrastructure for high-trust financial systems.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Cameo",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/cameo.svg",
+      "logo_key": "cameo",
+      "logo_treatment": "source_vector",
+      "optical_scale": 0.92,
+      "width": 825,
+      "height": 207,
+      "scope": "Consumer marketplace systems connecting creators and audiences at scale.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Trōv",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/trov.svg",
+      "logo_key": "trov",
+      "logo_treatment": "mirrored_source_vector",
+      "optical_scale": 1.3,
+      "width": 800,
+      "height": 420,
+      "scope": "Digital insurance platforms shaped around configurable, data-driven coverage.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Rakuten AirMap, Inc.",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/rakuten-airmap.svg",
+      "logo_key": "rakuten-airmap",
+      "logo_treatment": "derived_vector",
+      "optical_scale": 0.94,
+      "width": 620,
+      "height": 363,
+      "scope": "Airspace and mobility platforms for unmanned aircraft ecosystems.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "F.T. Industries",
+      "relationship": "Former employer",
+      "logo": null,
+      "logo_key": "ft-industries",
+      "logo_treatment": "wordmark",
+      "optical_scale": 1,
+      "width": null,
+      "height": null,
+      "scope": "Business systems engineering across operational workflows.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "cielo24",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/cielo24.svg",
+      "logo_key": "cielo24",
+      "logo_treatment": "derived_vector",
+      "optical_scale": 0.9,
+      "width": 350,
+      "height": 113,
+      "scope": "Media accessibility systems.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Quiver Media",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/quiver-media.svg",
+      "logo_key": "quiver-media",
+      "logo_treatment": "derived_vector",
+      "optical_scale": 0.9,
+      "width": 150,
+      "height": 47,
+      "scope": "Digital media distribution and platform operations.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Tinder",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/tinder.svg",
+      "logo_key": "tinder",
+      "logo_treatment": "source_vector",
+      "optical_scale": 1.06,
+      "width": 500,
+      "height": 94,
+      "scope": "High-scale consumer product systems and web experiences.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    },
+    {
+      "name": "Joint Business Solutions",
+      "relationship": "Former employer",
+      "logo": "/logos/svg/joint-business-solutions.svg",
+      "logo_key": "joint-business-solutions",
+      "logo_treatment": "derived_vector",
+      "optical_scale": 0.84,
+      "width": 120,
+      "height": 120,
+      "scope": "Business software and systems integration.",
+      "context_label": "Organizational context",
+      "scope_basis": "organization-context",
+      "personal_responsibility_evidence": "pending"
+    }
+  ],
+  "organization_contexts": [
+    {
+      "label": "Global payments network",
+      "text": "I built tokenized-asset platform architecture for an enterprise payments network.",
+      "scope_basis": "self-reported-personal-responsibility"
+    },
+    {
+      "label": "Major U.S. financial institution",
+      "text": "I supported acquisition-related platform delivery, regulatory remediation, and security engineering.",
+      "scope_basis": "self-reported-personal-responsibility"
+    },
+    {
+      "label": "Global automotive and mobility manufacturer",
+      "text": "I worked on data-lake foundations for a global automotive and mobility manufacturer.",
+      "scope_basis": "self-reported-personal-responsibility"
+    },
+    {
+      "label": "International vehicle manufacturer",
+      "text": "I worked on data-lake foundations for an international vehicle manufacturer.",
+      "scope_basis": "self-reported-personal-responsibility"
+    },
+    {
+      "label": "Global investment manager",
+      "text": "I built out and streamlined the AWS account provisioning process for a global investment manager.",
+      "scope_basis": "self-reported-personal-responsibility"
+    }
+  ]
+}

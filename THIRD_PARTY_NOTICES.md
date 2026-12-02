@@ -95,6 +95,15 @@ Sweep influences were site-specific visual adaptations without imported stock
 modules. This Satin Flow translation is separately identified because it adapts
 actual source mathematics. No OriginKit demo images, fonts or icons are used.
 
+## Simple Icons brand marks
+
+`app/components/SocialIcon.tsx` draws the GitHub, DEV, Hashnode, HackerNoon,
+daily.dev and RSS marks from the [Simple Icons](https://simpleicons.org/)
+package (`simple-icons` 16.39.0), whose icon data is released under CC0 1.0.
+The marks remain the trademarks of their owners. Each one appears only beside
+a link to Madison's own profile, or to her copy of an essay, on that service,
+and no endorsement is implied.
+
 ## Bklit UI
 
 `app/components/v3/BklitModelBar.tsx` adapts the horizontal `AnimatedBar`

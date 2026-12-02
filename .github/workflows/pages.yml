@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Rebuild after the 17:00 UTC syndication releases, so an essay's copy on
+    # DEV or daily.dev turns from a dimmed icon into a link on the day it goes live.
+    - cron: "20 17 * * *"
   workflow_dispatch:
     inputs:
       indexnow_all:

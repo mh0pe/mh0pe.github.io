@@ -1,6 +1,17 @@
 import { portfolioIdentity, profileLinks, publicSources, syndicationProfiles } from "../../data/portfolio-v2";
 import type { RouteMotifKey } from "../v3/RouteMotif";
 import { Arrow } from "./Evidence";
+import SocialIcon, { type SocialIconId } from "../SocialIcon";
+
+// Inline so the shared route stylesheets stay inside their byte budgets.
+// Away from the essays the marks stay dimmed beside their names.
+const footerIconStyle = { verticalAlign: "middle", marginRight: "0.6em", opacity: 0.45 } as const;
+
+function footerIcon(id: string): SocialIconId | null {
+  if (id === "mh0pe" || id === "awsmadi") return "github";
+  if (id === "devto" || id === "hashnode" || id === "hackernoon" || id === "dailydev") return id;
+  return null;
+}
 
 const catalogGroups = [
   { title: "See the work", links: [["/work/", "Projects"], ["/blog/", "Writing"], ["/proof/", "Source links"]] },
@@ -137,20 +148,23 @@ export default function SiteFooter({
           <p className="site-footer__record">Open-source systems · Personal portfolio</p>
         </div>
         <nav aria-label="Profiles, essay copies and RSS">
-          {[...profileLinks.filter((profile) => profile.id !== "linkedin"), ...syndicationProfiles].map((profile) => (
-            <a
-              href={profile.href}
-              target="_blank"
-              rel="noopener"
-              key={profile.id}
-            >
-              {profile.display}
-              <span className="visually-hidden">, {profile.ariaLabel}, opens in a new tab</span>
-              <Arrow />
-            </a>
-          ))}
+          {[...profileLinks.filter((profile) => profile.id !== "linkedin"), ...syndicationProfiles].map((profile) => {
+            const icon = footerIcon(profile.id);
+            return (
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noopener"
+                key={profile.id}
+              >
+                <span className="site-footer__profile">{icon ? <SocialIcon id={icon} size={14} style={footerIconStyle} /> : null}{profile.display}</span>
+                <span className="visually-hidden">, {profile.ariaLabel}, opens in a new tab</span>
+                <Arrow />
+              </a>
+            );
+          })}
           <a href="/feed.xml" type="application/rss+xml">
-            RSS feed<span className="visually-hidden">: new essays as they are published</span> <Arrow />
+            <span className="site-footer__profile"><SocialIcon id="rss" size={14} style={footerIconStyle} />RSS feed</span><span className="visually-hidden">: new essays as they are published</span> <Arrow />
           </a>
         </nav>
       </div>

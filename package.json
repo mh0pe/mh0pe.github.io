@@ -35,6 +35,7 @@
     "posthog-js": "^1.456.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "simple-icons": "16.39.0",
     "three": "^0.185.1"
   },
   "devDependencies": {

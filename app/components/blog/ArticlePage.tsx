@@ -12,6 +12,8 @@ import ArticleSourceTrail from "./ArticleSourceTrail";
 import { ArtDrawing } from "./EditorialArt";
 import { articleLinkedInThreads } from "@/app/data/linkedin-writing";
 import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
+import SocialIcon from "../SocialIcon";
+import { pendingCopyLabel, syndicatedCopies } from "@/app/data/syndication";
 
 const site = "https://mh0pe.github.io";
 
@@ -26,6 +28,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
   const coverage = workCoverage(dates.work);
   const linkedinThreads = articleLinkedInThreads[article.slug] ?? [];
   const mentions = linkedinMentions(linkedinThreads);
+  const copies = syndicatedCopies(article.slug);
   return (
     <RouteFrame current="blog" nested>
       {/* React places these in the document head. Vinext's current metadata
@@ -70,6 +73,28 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 <span aria-hidden="true"> · </span>Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
                 {dates.updated ? <><span aria-hidden="true"> · </span>Updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
               </p>
+              {copies.length ? (
+                <div className="article-syndication">
+                  <span className="article-syndication__label" id="article-syndication-label">Also on</span>
+                  <ul aria-labelledby="article-syndication-label">
+                    {copies.map((copy) => (
+                      <li key={copy.platform}>
+                        {copy.status === "live" && copy.href ? (
+                          <a href={copy.href} target="_blank" rel="noopener syndication" title={"Read on " + copy.name}>
+                            <SocialIcon id={copy.platform} />
+                            <span className="visually-hidden">{copy.name}, opens in a new tab</span>
+                          </a>
+                        ) : (
+                          <span className="article-syndication__pending" title={pendingCopyLabel(copy)} data-live-from={copy.liveFrom ?? undefined}>
+                            <SocialIcon id={copy.platform} />
+                            <span className="visually-hidden">{pendingCopyLabel(copy)}</span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               <ul className="journal-tags" aria-label="Article topics">
                 {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
               </ul>

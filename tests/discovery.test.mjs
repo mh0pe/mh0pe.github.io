@@ -115,7 +115,7 @@ test("feed items carry each whole essay and its social card, and every footer li
     const footer = (await read(`pages-dist/${output}`)).match(/<footer class="site-footer[\s\S]*?<\/footer>/)?.[0];
     if (!footer) continue;
     footers += 1;
-    assert.match(footer, /<a href="\/feed\.xml" type="application\/rss\+xml">RSS feed/, output);
+    assert.match(footer, /<a href="\/feed\.xml" type="application\/rss\+xml"><span class="site-footer__profile"><svg[^>]*data-icon="rss"[\s\S]*?<\/svg>RSS feed<\/span>/, output);
     for (const href of syndication) assert.ok(footer.includes(`href="${href}"`), `${output} links ${href}`);
   }
   assert.ok(footers >= 20, `${footers} pages carry the site footer`);

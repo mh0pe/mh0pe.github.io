@@ -72,6 +72,12 @@
 .article-byline { color: var(--hope-ink-muted); font-size: .95rem; margin: .5rem 0; }
 .article-byline a { display: inline-flex; align-items: center; min-height: 44px; }
 .article-dates { color: var(--hope-ink-muted); font-size: .95rem; margin: 0 0 .75rem; }
+.article-syndication { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; margin: -.5rem 0 .25rem; color: var(--hope-ink-muted); font-size: .95rem; }
+.article-syndication ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.article-syndication a, .article-syndication__pending { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; }
+.article-syndication a { color: inherit; transition: color .2s ease, background-color .2s ease; }
+.article-syndication a:hover, .article-syndication a:focus-visible { color: var(--journal-accent); background: var(--journal-tint); }
+.article-syndication__pending { opacity: .32; cursor: help; }
 .article-opening .journal-tags { margin-top: .5rem; }
 .article-layout { max-width: 72rem; display: grid; grid-template-columns: minmax(0,12rem) minmax(0,1fr); gap: clamp(2rem,4vw,4rem); align-items: start; }
 .article-contents { position: sticky; top: 6.5rem; }

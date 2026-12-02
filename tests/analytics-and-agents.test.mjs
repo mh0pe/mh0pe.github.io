@@ -111,6 +111,11 @@ test("event context describes each route the way the site is organized", async (
   assert.equal(linkDestination("lnkd.in"), "linkedin");
   assert.equal(linkDestination("github.com"), "github");
   assert.equal(linkDestination("awsmadi.github.io"), "github_pages");
+  assert.equal(linkDestination("dev.to"), "dev");
+  assert.equal(linkDestination("mh0pe.hashnode.dev"), "hashnode");
+  assert.equal(linkDestination("hashnode.com"), "hashnode");
+  assert.equal(linkDestination("hackernoon.com"), "hackernoon");
+  assert.equal(linkDestination("daily.dev"), "daily_dev");
   assert.equal(linkDestination("example.org"), "other");
 
   assert.equal(linkKind("https://www.linkedin.com/in/madisonhsteiner"), "profile");

@@ -1,4 +1,4 @@
-import { portfolioIdentity, profileLinks, publicSources } from "../../data/portfolio-v2";
+import { portfolioIdentity, profileLinks, publicSources, syndicationProfiles } from "../../data/portfolio-v2";
 import type { RouteMotifKey } from "../v3/RouteMotif";
 import { Arrow } from "./Evidence";
 
@@ -136,8 +136,8 @@ export default function SiteFooter({
           <p className="site-footer__disclosure">{portfolioIdentity.independenceNote}</p>
           <p className="site-footer__record">Open-source systems · Personal portfolio</p>
         </div>
-        <nav aria-label="GitHub profiles and RSS">
-          {profileLinks.filter((profile) => profile.id !== "linkedin").map((profile) => (
+        <nav aria-label="Profiles, essay copies and RSS">
+          {[...profileLinks.filter((profile) => profile.id !== "linkedin"), ...syndicationProfiles].map((profile) => (
             <a
               href={profile.href}
               target="_blank"

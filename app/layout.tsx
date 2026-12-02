@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { preload } from "react-dom";
+import { syndicationProfiles } from "./data/portfolio-v2";
 import { socialImageFor } from "./data/social";
 
 const title = "Madison Hope Steiner | Principal AI Architect";
@@ -17,6 +18,7 @@ const profileUrls = [
   "https://www.linkedin.com/in/madisonhsteiner",
   "https://www.credly.com/users/madisonhsteiner",
   "https://www.codementor.io/@madisonsteiner",
+  ...syndicationProfiles.map((profile) => profile.href),
 ] as const;
 
 const themeBootstrap = `(() => {
@@ -186,7 +188,7 @@ export default function RootLayout({
           href="/feed.xml"
         />
         {/* rel="me" states that these profiles and this site belong to the
-            same person. The Person schema below lists the same four URLs. */}
+            same person. The Person schema below lists the same URLs. */}
         {profileUrls.map((url) => (
           <link rel="me" href={url} key={url} />
         ))}

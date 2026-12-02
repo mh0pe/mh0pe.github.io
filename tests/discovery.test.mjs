@@ -21,12 +21,19 @@ const { blogArticles, articlePath } = await tsImport(new URL("app/data/blog.ts",
 const { articleLinkedInThreads, linkedinWriting } = await tsImport(new URL("app/data/linkedin-writing.ts", root).href, import.meta.url);
 const { feedDate, feedItemTitle, feedOrder, renderFeed } = await tsImport(new URL("tools/build-feed.mjs", root).href, import.meta.url);
 const articleDates = JSON.parse(await read("app/data/article-dates.json")).articles;
+const syndication = [
+  "https://dev.to/mh0pe",
+  "https://hashnode.com/@mh0pe",
+  "https://hackernoon.com/u/mh0pe",
+  "https://daily.dev/mh0pe",
+];
 const profiles = [
   "https://github.com/mh0pe",
   "https://github.com/awsmadi",
   "https://www.linkedin.com/in/madisonhsteiner",
   "https://www.credly.com/users/madisonhsteiner",
   "https://www.codementor.io/@madisonsteiner",
+  ...syndication,
 ];
 
 const unescapeXml = (value) => value
@@ -109,6 +116,7 @@ test("feed items carry each whole essay and its social card, and every footer li
     if (!footer) continue;
     footers += 1;
     assert.match(footer, /<a href="\/feed\.xml" type="application\/rss\+xml">RSS feed/, output);
+    for (const href of syndication) assert.ok(footer.includes(`href="${href}"`), `${output} links ${href}`);
   }
   assert.ok(footers >= 20, `${footers} pages carry the site footer`);
 });

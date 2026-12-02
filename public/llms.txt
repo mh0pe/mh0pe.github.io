@@ -53,5 +53,9 @@ Madison Hope Steiner, also known on GitHub as mh0pe and awsmadi, makes difficult
 - GitHub, mh0pe: https://github.com/mh0pe
 - GitHub, awsmadi: https://github.com/awsmadi
 - LinkedIn: https://www.linkedin.com/in/madisonhsteiner
+- DEV, mh0pe (essay copies): https://dev.to/mh0pe
+- Hashnode, mh0pe (essay copies): https://hashnode.com/@mh0pe
+- HackerNoon, mh0pe: https://hackernoon.com/u/mh0pe
+- daily.dev, mh0pe: https://daily.dev/mh0pe
 
 This is Madison Hope Steiner's personal portfolio. It does not speak for any employer.

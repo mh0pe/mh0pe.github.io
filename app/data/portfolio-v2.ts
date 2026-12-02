@@ -1021,6 +1021,41 @@ export const profileLinks = [
   },
 ] as const satisfies readonly ProfileLink[];
 
+export interface SyndicationProfile {
+  readonly id: "devto" | "hashnode" | "hackernoon" | "dailydev";
+  readonly display: string;
+  readonly ariaLabel: string;
+  readonly href: PublicUrl;
+}
+
+/** Where the essays are republished. Each copy names this site as canonical. */
+export const syndicationProfiles = [
+  {
+    id: "devto",
+    display: "DEV · mh0pe",
+    ariaLabel: "Madison Hope Steiner's essays on DEV",
+    href: "https://dev.to/mh0pe",
+  },
+  {
+    id: "hashnode",
+    display: "Hashnode · mh0pe",
+    ariaLabel: "Madison Hope Steiner's essays on Hashnode",
+    href: "https://hashnode.com/@mh0pe",
+  },
+  {
+    id: "hackernoon",
+    display: "HackerNoon · mh0pe",
+    ariaLabel: "Madison Hope Steiner on HackerNoon",
+    href: "https://hackernoon.com/u/mh0pe",
+  },
+  {
+    id: "dailydev",
+    display: "daily.dev · mh0pe",
+    ariaLabel: "Madison Hope Steiner on daily.dev",
+    href: "https://daily.dev/mh0pe",
+  },
+] as const satisfies readonly SyndicationProfile[];
+
 export interface PortfolioIdentity {
   readonly name: string;
   readonly role: string;

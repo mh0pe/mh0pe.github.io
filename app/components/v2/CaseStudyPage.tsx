@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Native links keep the static case-study export useful without hydration. */
 import { caseStudies, publicSources, type CaseStudy } from "../../data/portfolio-v2";
 import ProjectLineageField from "../v3/ProjectLineageField";
 import { SourceLink, StatusStamp } from "./Evidence";

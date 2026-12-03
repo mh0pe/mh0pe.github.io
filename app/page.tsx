@@ -72,7 +72,7 @@ export default function HomePage() {
           <RoutePress id="home" />
           <div className="ash-words">
             <h1 id="home-title">I made missing checks <em>visible.</em></h1>
-            <p className="ash-deck">I changed Automated Security Helper to flag checks that never ran, and to tell an operator when supported scanner data is too old.</p>
+            <p className="ash-deck">I’m Madison Hope Steiner (Madison Steiner; mh0pe and awsmadi on GitHub), a Principal AI Architect, CISSP, and holder of 12 AWS certifications. I changed Automated Security Helper to flag checks that never ran, and to tell an operator when supported scanner data is too old.</p>
             <a className="ash-action" data-reader-next="case" href={ashCasePath}>Read the Automated Security Helper case study</a>
             <a className="ash-source" href="#work">Explore selected work in security, infrastructure and AI</a>
             <p className="ash-signature">Bringing <em>Hope</em> to distributed systems.</p>

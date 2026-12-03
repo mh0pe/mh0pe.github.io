@@ -36,7 +36,7 @@ export default function AboutPage() {
         pressId="about"
         code="Experience / Organizational range"
         title="Experience across industries."
-        summary="My work spans security, financial systems, automotive data and cloud platforms."
+        summary="I’m Madison Hope Steiner (Madison Steiner; mh0pe and awsmadi on GitHub), a Principal AI Architect, CISSP, and holder of 12 AWS certifications. My work spans security, financial systems, automotive data and cloud platforms."
         visual={<AboutPortrait />}
       >
         <p className="experience-first-scope"><strong>Amazon Web Services.</strong> Organizational scope includes cloud infrastructure, application security, and developer tools.</p>

@@ -166,6 +166,9 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                         <p className="micro-label">{stage.name === "Proof" ? "Source" : stage.name}</p>
                         <h3>{stage.title}</h3>
                         <p>{stage.body}</p>
+                        {caseStudy.id === "cloudformation-guard" && stage.name === "Decision" ? (
+                          <p><a className="hope-text-link" href="/decisions/#guard-fail-closed">Why a rejected policy needs a test for the reason it failed</a></p>
+                        ) : null}
                         {stage.points ? <ul>{stage.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
                         <div className="case-path__proof">
                           <SourceLink sourceId={primary}>{stageActions[stage.name]}</SourceLink>

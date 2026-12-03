@@ -30,7 +30,9 @@ export default function DecisionsPage() {
                       <div><dt>Result</dt><dd>{decision.consequence}</dd></div>
                       <div><dt>Trade-off</dt><dd>{decision.tradeoff}</dd></div>
                     </dl>
-                    <div className="decision-pages__proofs">
+                    <p><a className="hope-text-link" href={decision.reading.href}>{decision.reading.label}</a></p>
+                    <p className="micro-label" id={`${decision.id}-sources`}>Public sources</p>
+                    <div className="decision-pages__proofs" role="group" aria-labelledby={`${decision.id}-sources`}>
                       {decision.sourceIds.map((sourceId) => <SourceLink sourceId={sourceId} key={sourceId}>{publicSources[sourceId].label}</SourceLink>)}
                     </div>
                   </div>

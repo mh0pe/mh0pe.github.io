@@ -39,6 +39,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
   const linkedinThreads = articleLinkedInThreads[article.slug] ?? [];
   const mentions = linkedinMentions(linkedinThreads);
   const copies = syndicatedCopies(article.slug);
+  const projectLink = article.relatedCase ?? article.relatedCapability ?? { href: "/work/", label: "Browse all four projects" };
   return (
     <RouteFrame current="blog" nested>
       {/* React places these in the document head. Vinext's current metadata
@@ -88,7 +89,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                   <p className="edition-cover__source"><a href={coverSource.href}>{coverSource.label}</a></p>
                 ) : null}
                 <div className="edition-cover__credit">
-                  <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
+                  <p className="article-byline">By <a href="/about/">Madison Hope Steiner</a></p>
                   <p className="edition-cover__subject">{article.project} <span aria-hidden="true">/</span> {topic.label}</p>
                 </div>
               </div>
@@ -205,7 +206,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
               </ul>
               </div>
-              {article.relatedCase ? <a className="article-case-link" href={article.relatedCase.href}>{article.relatedCase.label} <span aria-hidden="true">→</span></a> : null}
+              <a className="article-case-link" href={projectLink.href}>{projectLink.label} <span aria-hidden="true">→</span></a>
             </section>
           </div>
         </div>

@@ -49,6 +49,7 @@ export interface BlogArticle {
   readonly implementationNotes: readonly string[];
   readonly sources: readonly ArticleSource[];
   readonly relatedCase?: { readonly label: string; readonly href: string };
+  readonly relatedCapability?: { readonly label: string; readonly href: `/capabilities/#capability-${string}` };
   readonly linkedinPost?: { readonly href: PublicUrl; readonly label: string };
 }
 
@@ -411,6 +412,7 @@ export const blogArticles: readonly BlogArticle[] = [
       { id: "pnp-review", label: "rules_js: the zero-install importer design and tests", href: "https://github.com/aspect-build/rules_js/pull/2957" },
       { id: "pnp-implementation", label: "The public integrity-bound PnP implementation", href: "https://github.com/mh0pe/rules_js/tree/codex/yarn-lock-repo-cache-v2.3.7" },
     ],
+    relatedCapability: { label: "What the Yarn importer makes possible in my rules_js fork", href: "/capabilities/#capability-rules-js-pnp" },
   },
   {
     slug: "typed-svg-dom",
@@ -480,6 +482,7 @@ export const blogArticles: readonly BlogArticle[] = [
       href: "https://www.linkedin.com/posts/madisonhsteiner_webapi-derive-svg-prototype-chains-by-mh0pe-activity-7498223977895559168-vUST",
       label: "Join the conversation about SVG foundations on LinkedIn",
     },
+    relatedCapability: { label: "See what the seven SVG layers added to Lightpanda", href: "/capabilities/#capability-lightpanda-svg" },
   },
   {
     slug: "aws-labs-mcp",
@@ -544,6 +547,7 @@ export const blogArticles: readonly BlogArticle[] = [
       { id: "mcp-transport", label: "The selectable transport implementation", href: "https://github.com/awslabs/mcp/pull/2645" },
       { id: "mcp-browser", label: "The AgentCore Browser session implementation", href: "https://github.com/awslabs/mcp/pull/2740" },
     ],
+    relatedCapability: { label: "Where to use my AWS Labs document and browser tools", href: "/capabilities/#capability-aws-labs-mcp" },
   },
   {
     slug: "cloud-runtime",
@@ -611,6 +615,7 @@ export const blogArticles: readonly BlogArticle[] = [
       { id: "jsii-members", label: "jsii: member lookup", href: "https://github.com/aws/jsii/pull/5056" },
       { id: "jsii-bundle", label: "jsii: runtime bundle refinement", href: "https://github.com/aws/jsii/pull/5057" },
     ],
+    relatedCapability: { label: "What changed for developers using AWS CDK and jsii", href: "/capabilities/#capability-aws-cloud-runtime" },
   },
   zeroFindings,
   slowestShard,

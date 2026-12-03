@@ -2187,6 +2187,7 @@ export interface ArchitectureDecision {
   readonly decision: string;
   readonly consequence: string;
   readonly tradeoff: string;
+  readonly reading: { readonly href: `/work/${string}/` | `/blog/${string}/`; readonly label: string };
   readonly sourceIds: readonly PublicSourceId[];
   readonly statusIds: readonly PortfolioStatusId[];
 }
@@ -2210,6 +2211,7 @@ export const architectureDecisions = [
       "The verdict-integrity correction merged upstream and shipped in CloudFormation Guard 3.2.1.",
     tradeoff:
       "The broader semantic audit and more exact fixtures cost more than a superficial regression test, but they protect the meaning of the policy result.",
+    reading: { href: "/work/cloudformation-guard/", label: "Read about Madison’s role in the Guard fix" },
     sourceIds: ["guardPr717", "guardRelease321"],
     statusIds: [
       "available-upstream-release",
@@ -2229,6 +2231,7 @@ export const architectureDecisions = [
       "One contract now produces integrations for fifteen agent platforms in the upstream ASH project.",
     tradeoff:
       "The generator, schema cache, and backend validators become infrastructure that must be maintained, while cross-platform drift becomes visible and correctable in one place.",
+    reading: { href: "/blog/one-definition-many-agent-tools/", label: "See how one definition became 15 agent tools" },
     sourceIds: ["ashPr331"],
     statusIds: [
       "available-upstream",
@@ -2248,6 +2251,7 @@ export const architectureDecisions = [
       "Lightpanda merged the complete stack from prototype inheritance through deterministic text metrics.",
     tradeoff:
       "The layered path requires more integration sequencing, but each capability is independently testable, reviewable, and reusable.",
+    reading: { href: "/blog/typed-svg-dom/", label: "See how the SVG work was divided into seven changes" },
     sourceIds: [
       "lightpandaPr2157",
       "lightpandaPr3012",

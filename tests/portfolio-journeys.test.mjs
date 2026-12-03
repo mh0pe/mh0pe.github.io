@@ -48,12 +48,18 @@ test("each footer destination is available without duplication on home and suppo
     const html = (await page(path)).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
     const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(hrefs).size, hrefs.length, path + " repeats footer links");
-    for (const required of ["/work/", "/blog/", "/method/", "/about/", "/credentials/", "/proof/", "/decisions/", "/models/"]) {
+    for (const required of ["/work/", "/blog/", "/method/", "/about/", "/capabilities/", "/credentials/", "/proof/", "/decisions/", "/models/"]) {
       assert.ok(hrefs.includes(required), path + " lost " + required);
     }
     assert.equal(hrefs.filter((href) => href.includes("linkedin.com/")).length, 1, path);
     assert.equal(hrefs.filter((href) => href.startsWith("https://github.com/")).length, 2, path);
   }
+});
+
+test("the Guard case links its engineering decision where the choice is explained", async () => {
+  const html = await page("work/cloudformation-guard/index.html");
+  const stage = html.split('id="stage-decision"')[1]?.split('data-case-stage=')[0] ?? "";
+  assert.match(stage, /href="\/decisions\/#guard-fail-closed">Why a rejected policy needs a test for the reason it failed<\/a>/);
 });
 
 test("the catalog explains availability without applying a single claim's badge to the project", async () => {

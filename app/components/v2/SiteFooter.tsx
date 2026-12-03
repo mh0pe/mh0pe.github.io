@@ -16,7 +16,7 @@ function footerIcon(id: string): SocialIconId | null {
 const catalogGroups = [
   { title: "See the work", links: [["/work/", "Projects"], ["/blog/", "Writing"], ["/proof/", "Source links"]] },
   { title: "Explore the reasoning", links: [["/method/", "Philosophy"], ["/decisions/", "Architecture decisions"], ["/models/", "AI collaboration"]] },
-  { title: "Get to know me", links: [["/about/", "Experience"], ["/credentials/", "Credentials"]] },
+  { title: "Get to know me", links: [["/about/", "Experience"], ["/capabilities/", "Tools other teams can use"], ["/credentials/", "Credentials"]] },
 ] as const;
 
 const journeySteps = {

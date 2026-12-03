@@ -62,13 +62,13 @@ test("the shard finish marker follows the furthest tile throughout the redistrib
 
 test("article motion remains a local progressive enhancement with bounded cost", async () => {
   const bundle = await read("public/article-motion.js");
-  assert.ok(Buffer.byteLength(bundle) < 562_000);
-  assert.ok(gzipSync(bundle).length < 178_000);
-  const entry = await read("app/components/blog/motion/player-entry.tsx");
-  assert.match(entry, /useCurrentFrame|StoryComposition/);
-  assert.match(entry, /autoPlay=\{false\}/);
-  assert.match(entry, /numberOfSharedAudioTags=\{0\}/);
-  assert.match(entry, /initiallyMuted/);
+  assert.ok(Buffer.byteLength(bundle) <= 270_000);
+  assert.ok(gzipSync(bundle).length <= 85_000);
+  const meta = JSON.parse(await read("build/local-preview/article-motion-metafile.json"));
+  const sourceFiles = Object.keys(meta.inputs);
+  assert.ok(sourceFiles.some(file => file.endsWith("/ScrollFrameSurface.tsx")));
+  assert.ok(sourceFiles.some(file => file.endsWith("/StoryScene.tsx")));
+  assert.ok(!sourceFiles.some(file => /node_modules\/(?:@remotion\/player|remotion)\//.test(file)), "No video compositor or playback transport in scroll-only web output");
   assert.doesNotMatch(bundle, /vite-rsc|client-in-server-package-proxy|codex-remote\.invalid/);
   for (const article of blogArticles) {
     const html = await read("pages-dist/blog/" + article.slug + "/index.html");

@@ -171,7 +171,7 @@ export default function RootLayout({
     type: "font/woff2",
     crossOrigin: "anonymous",
   });
-  preload("/fonts/newsreader-variable.woff2", {
+  preload("/fonts/newsreader-reading.woff2", {
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",

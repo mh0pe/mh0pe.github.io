@@ -1,8 +1,7 @@
 import { Component, createRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { Player, type PlayerRef } from "@remotion/player";
-import { StoryComposition } from "@/app/components/blog/motion/StoryComposition";
-import { isMotionStory, motionStories, storyDuration, storyFps } from "@/app/data/article-motion";
+import { ScrollFrameSurface, type ScrollFrameRef } from "@/app/components/blog/motion/ScrollFrameSurface";
+import { isMotionStory, motionStories, storyDuration } from "@/app/data/article-motion";
 import { chapterAt, clamp } from "@/app/components/blog/motion/story-timing";
 import { canRevealStoryScene } from "@/app/components/blog/motion/scene-readiness";
 
@@ -20,10 +19,11 @@ declare global { interface Window { mountArticleStory?: (element: HTMLElement, s
 window.mountArticleStory = (element, slug, initialFrame, ready, failed) => {
   if (!isMotionStory(slug)) return null;
   const root = createRoot(element);
-  const ref = createRef<PlayerRef>();
+  const ref = createRef<ScrollFrameRef>();
   let disposed = false;
   let sceneReady = false;
   let committedScene: { svg: SVGSVGElement; frame: number } | null = null;
+  let fitted: SVGSVGElement | null = null;
   let latestFrame = clamp(Math.round(initialFrame), 0, storyDuration - 1);
   let lastChapter = -1;
   const stage = element.closest<HTMLElement>("[data-story-stage]")!;
@@ -33,9 +33,9 @@ window.mountArticleStory = (element, slug, initialFrame, ready, failed) => {
   stage.dataset.storyRequestedFrame = String(latestFrame);
   const caption = (frame: number) => {
     const chapter = chapterAt(frame, slug);
-    stage.dataset.storyChapter = String(chapter);
     if (lastChapter === chapter) return;
     lastChapter = chapter;
+    stage.dataset.storyChapter = String(chapter);
     const words = motionStories[slug].chapters[chapter];
     const title = stage.querySelector("[data-story-title]");
     const description = stage.querySelector("[data-story-caption]");
@@ -46,35 +46,34 @@ window.mountArticleStory = (element, slug, initialFrame, ready, failed) => {
   };
   const revealCommittedScene = () => {
     const player = ref.current;
-    if (disposed || !player || !committedScene) return;
-    if (!sceneReady && committedScene.frame !== latestFrame) { player.seekTo(latestFrame); return; }
-    if (!canRevealStoryScene(element, committedScene.svg, player.getContainerNode(), disposed)) return;
+    if (disposed || !player || !committedScene) return false;
+    if (!sceneReady && committedScene.frame !== latestFrame) { player.seekTo(latestFrame); return false; }
+    // Measure once for the handoff (and again before parking). Scroll changes
+    // SVG attributes, not the containing box, so don't force layout per frame.
+    if (fitted !== committedScene.svg) {
+      if (!canRevealStoryScene(element, committedScene.svg, player.getContainerNode(), disposed)) return false;
+      fitted = committedScene.svg;
+    }
     // A seek request is not a render acknowledgement. Once live, the copy and
     // mobile labels follow every committed drawing, even during rapid seeks.
     caption(committedScene.frame);
     if (!sceneReady) {
-      player.pause();
       sceneReady = true;
       ready();
     }
+    return true;
   };
   const onSceneReady = (svg: SVGSVGElement, frame: number) => {
-    if (disposed) return;
+    if (disposed) return false;
     committedScene = { svg, frame };
-    revealCommittedScene();
+    return revealCommittedScene();
   };
   const safeFailure = () => queueMicrotask(() => { if (!disposed) failed(); });
   root.render(<SceneBoundary failed={safeFailure}>
-    <Player ref={value => {
+    <ScrollFrameSurface ref={value => {
       ref.current = value;
-      if (value && !disposed) { value.pause(); value.seekTo(latestFrame); revealCommittedScene(); }
-    }} component={StoryComposition} inputProps={{ story: slug, instance, onSceneReady }}
-      durationInFrames={storyDuration} fps={storyFps} compositionWidth={1280} compositionHeight={800}
-      initialFrame={latestFrame} controls={false} autoPlay={false} loop={false} clickToPlay={false}
-      doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} showPosterWhenPaused={false}
-      numberOfSharedAudioTags={0} allowFullscreen={false} initiallyMuted
-      style={{ width: "100%", height: "100%" }}
-      errorFallback={() => { safeFailure(); return null; }}
+      if (value && !disposed) { value.seekTo(latestFrame); revealCommittedScene(); }
+    }} story={slug} instance={instance} initialFrame={latestFrame} onSceneReady={onSceneReady}
     />
   </SceneBoundary>);
   return {
@@ -96,6 +95,6 @@ window.mountArticleStory = (element, slug, initialFrame, ready, failed) => {
       stage.dataset.storyRequestedFrame = String(next);
       ref.current?.seekTo(next);
     },
-    destroy() { if (disposed) return; disposed = true; committedScene = null; delete stage.dataset.storyRequestedFrame; root.unmount(); },
+    destroy() { if (disposed) return; disposed = true; committedScene = null; fitted = null; delete stage.dataset.storyRequestedFrame; root.unmount(); },
   };
 };

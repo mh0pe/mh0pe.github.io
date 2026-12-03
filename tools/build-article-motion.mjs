@@ -1,7 +1,8 @@
 import { build } from "esbuild";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const result = await build({
@@ -15,6 +16,8 @@ const result = await build({
 await mkdir(resolve(root, "build/local-preview"), { recursive: true });
 await writeFile(resolve(root, "build/local-preview/article-motion-metafile.json"), JSON.stringify(result.metafile, null, 2));
 const output = Object.values(result.metafile.outputs)[0];
-// The regression suite also caps the compressed bundle at 178 KB. The preference gate keeps it off the hub and still reads.
-if (output.bytes > 562_000) throw new Error("Article motion exceeded the 562 KB uncompressed budget.");
-console.log(`Isolated article motion: ${output.bytes} bytes; no runtime imports.`);
+const compressed = gzipSync(await readFile(resolve(root, "public/article-motion.js"))).byteLength;
+if (output.bytes > 270_000 || compressed > 85_000) {
+  throw new Error(`Article motion exceeded its 270 KB raw / 85 KB gzip budget: ${output.bytes} raw, ${compressed} gzip.`);
+}
+console.log(`Isolated article motion: ${output.bytes} bytes (${compressed} gzip); no runtime imports.`);

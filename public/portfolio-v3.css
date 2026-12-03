@@ -4,6 +4,16 @@
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
+  unicode-range: U+0-1F, U+7F-9F, U+A1-AF, U+C0-D6, U+D8-14C, U+14E-1FFF, U+2C00-10FFFF;
+}
+
+@font-face {
+  font-family: "Newsreader Hope";
+  src: url("/fonts/newsreader-reading.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0, U+B0-BF, U+D7, U+14D, U+2000-2BFF;
 }
 
 .hope-brand main[data-route="method"] .route-intro h1 {
@@ -83,6 +93,16 @@
   font-style: italic;
   font-weight: 200 800;
   font-display: swap;
+  unicode-range: U+0-1F, U+7F-9F, U+A1-AF, U+C0-D6, U+D8-14C, U+14E-1FFF, U+2C00-10FFFF;
+}
+
+@font-face {
+  font-family: "Newsreader Hope";
+  src: url("/fonts/newsreader-reading-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0, U+B0-BF, U+D7, U+14D, U+2000-2BFF;
 }
 
 :root {
@@ -298,19 +318,6 @@ html:has(body.hope-brand) {
   box-shadow: none;
   background: rgb(24 34 57 / 6%);
   color: var(--hope-carbon);
-}
-
-.hope-brand .primary-nav .primary-nav__source {
-  min-width: 5.4rem;
-  margin-left: 0.25rem;
-  background: var(--hope-carbon);
-  color: var(--hope-porcelain);
-}
-
-.hope-brand .primary-nav .primary-nav__source:hover,
-.hope-brand .primary-nav .primary-nav__source[aria-current] {
-  background: var(--hope-green);
-  color: var(--hope-on-accent);
 }
 
 .mobile-nav {
@@ -2917,18 +2924,6 @@ html:has(body.hope-brand) {
   letter-spacing: 0.075em;
 }
 
-.hope-brand .primary-nav__source {
-  border-color: transparent;
-  background: transparent;
-  color: var(--hope-ink-muted);
-}
-
-.hope-brand .primary-nav__source[aria-current] {
-  border-color: var(--hope-green-dark);
-  background: var(--hope-green);
-  color: var(--hope-on-accent);
-}
-
 .hope-brand .primary-nav__conversation {
   border: 1px solid var(--hope-carbon);
   border-radius: 999px;
@@ -3692,12 +3687,6 @@ html[data-theme="dark"] .hope-brand {
 html[data-theme="dark"] .hope-brand .primary-nav a:hover,
 html[data-theme="dark"] .hope-brand .theme-toggle:hover {
   background: rgb(247 245 240 / 8%);
-}
-
-html[data-theme="dark"] .hope-brand .primary-nav .primary-nav__source:hover,
-html[data-theme="dark"] .hope-brand .primary-nav .primary-nav__source[aria-current] {
-  background: var(--hope-green);
-  color: var(--hope-on-accent);
 }
 
 html[data-theme="dark"] .theme-toggle__sun {

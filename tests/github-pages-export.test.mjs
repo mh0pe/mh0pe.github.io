@@ -37,7 +37,7 @@ const staticRuntimePattern =
   /data-static-runtime="(?:theme-bootstrap|theme|interactions|analytics)"/i;
 const criticalFontPreloads = [
   "/fonts/instrument-sans-variable.woff2",
-  "/fonts/newsreader-variable.woff2",
+  "/fonts/newsreader-reading.woff2",
 ];
 
 function fontPreloadTags(html) {

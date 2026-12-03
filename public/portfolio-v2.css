@@ -242,22 +242,6 @@ summary {
   color: var(--lime);
 }
 
-.primary-nav .primary-nav__proof {
-  min-width: 9.6rem;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.primary-nav .primary-nav__proof[aria-current="page"] {
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.primary-nav .primary-nav__proof:hover {
-  background: var(--lime);
-  color: var(--ink);
-}
-
 .home-opening {
   position: relative;
   overflow: hidden;
@@ -2663,10 +2647,6 @@ details > summary {
     min-width: 4.8rem;
   }
 
-  .primary-nav .primary-nav__proof {
-    min-width: 7.5rem;
-  }
-
   .home-hero {
     grid-template-columns: minmax(0, 3fr) minmax(12rem, 1fr);
   }
@@ -2748,8 +2728,7 @@ details > summary {
     border-top: 1px solid var(--line);
   }
 
-  .primary-nav a,
-  .primary-nav .primary-nav__proof {
+  .primary-nav a {
     flex: 1 1 3.2rem;
     min-width: 0;
     min-height: 48px;
@@ -3099,8 +3078,7 @@ details > summary {
 }
 
 @media (max-width: 22rem) {
-  .primary-nav a,
-  .primary-nav .primary-nav__proof {
+  .primary-nav a {
     font-size: 0.75rem;
   }
 }

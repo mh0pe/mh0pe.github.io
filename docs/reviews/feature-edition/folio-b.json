@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "integrity-bound-yarn-pnp-for-bazel",
+    "title": "Make the build prove what it loaded.",
+    "artTitle": "The five cuts in the key",
+    "ink": "#3f302f",
+    "paper": "#f3e9de",
+    "accent": "#ecae89",
+    "material": "#c8d3cb",
+    "opening": "A brass-edged key blank fills the right half of the cover; its long shank cuts clear into the left margin, beneath the headline. Across the fold, the shank becomes a full-width horizontal gauge. A file is the specimen; a second, matching silhouette is the project's declared dependency state. Label this a schematic before the first paragraph.",
+    "chapters": [
+      {"anchor":"respect-state","title":"Respect the state the project already owns.","action":"Unroll the project's lockfile, graph and resolver like three tracings on a workbench. Their registration holes must line up before the file specimen reaches the gauge. The text occupies the empty bench at left; leave the unverified specimen on that side of the cut."},
+      {"anchor":"files","title":"Bind more than the bytes.","action":"Turn the long shank into a magnified profile that bleeds across the column break. Five notches have different cuts: content, type, executable mode, canonical path and tree membership. A changed mode misses one notch even when the name matches. Hold on that mismatch beside the paragraph that explains it."},
+      {"anchor":"adoption","title":"Keep the usable boundary specific.","action":"Cut from the silhouette to a head-on view of the gauge. Only the matching schematic specimen crosses the before-load rule. Outside the rule, print the implementation's limits: Yarn 4 runtime execution, Yarn 3 import and verification, CommonJS. Do not imply the final-head Yarn 4 Bazel gate passed."}
+    ],
+    "ending": "Break off the gauged profile at the source margin. Its five cuts survive as the index to the review and tests; close with the experimental importer and its documented exclusions, not a security seal.",
+    "phone": "Rotate the five-cut profile into a vertical comb alongside the reading column. Pair each notch with a full-size word; place the rejected and matching examples one above the other, without horizontal tracking.",
+    "reduced": "Show aligned tracings, one labeled mismatch, and the accepted/rejected pair at their respective headings. The selected section is complete on arrival; do not replay prior cuts after a fling.",
+    "source": "https://github.com/aspect-build/rules_js/pull/2957"
+  },
+  {
+    "slug": "typed-svg-dom",
+    "title": "Build a browser capability in layers.",
+    "artTitle": "An anatomy of the letter R",
+    "ink": "#243956",
+    "paper": "#e9eff5",
+    "accent": "#edbc85",
+    "material": "#b5d9e8",
+    "opening": "Crop a monumental slab-serif R against two edges of the opening spread. The R is a printer's specimen, not browser output. At the lower edge, reveal seven thin acetate plates under it. Their registration hole becomes a margin mark running beside the article; the letter itself stays still.",
+    "chapters": [
+      {"anchor":"foundation","title":"Make the foundation extensible.","action":"Peel the foundation sheets apart at the R's curved shoulder. Label prototype identity, live values and collections in the margin. Move one attribute witness mark; its typed value tracks it while the other plates stay registered. The heading and prose stay still across the peel."},
+      {"anchor":"geometry","title":"Keep geometry and text precise about what they provide.","action":"Enlarge the bowl of the R until its outline becomes the outer edge of the page. Lay a simple bounds rectangle over it, then cut to an independent text-measure strip printed below the baseline. The geometry and fallback metrics have different leaders and separate sources. Never animate the letter being painted."},
+      {"anchor":"review","title":"Use the delivery shape to improve the design.","action":"Pull back from the letter into a compositor's side view. The seven layer names occupy the exposed edges in dependency order: prototypes, scalars, collections, geometry, structure, resources, text. Align the registration holes one by one and leave each edge accessible as a real review link."}
+    ],
+    "ending": "Return to the cover's R, now with seven exposed edges and the same stationary silhouette. Set the public geometry and fallback-text reviews under their own labels: the assembled stack is a typed document model, not a complete renderer.",
+    "phone": "Set the R in the top third like an illuminated initial. Run the section text below in one column and print the seven numbered edges as full-size lines. Use a tight second crop for the bounds and baseline, never tiny labels on the entire stack.",
+    "reduced": "Print each section's cutaway at rest with persistent witness marks and paired words for attribute/value and geometry/text. The static source index carries all seven dependencies in order.",
+    "source": "https://github.com/lightpanda-io/browser/pull/3012"
+  },
+  {
+    "slug": "aws-labs-mcp",
+    "title": "Useful agent tools need clear boundaries.",
+    "artTitle": "The cabinet of four rooms",
+    "ink": "#254757",
+    "paper": "#edf2e7",
+    "accent": "#eabd7d",
+    "material": "#b8d8ca",
+    "opening": "Cut four irregular but equally weighted openings into a single dark-green cabinet front. Behind them sit a folded slide, a contact print, a reversible socket and a session shutter. The headline occupies the offcut. Keep wood between the openings; no arrows, numbering or doors leading from one room to the next.",
+    "chapters": [
+      {"anchor":"documents","title":"Keep the useful parts of a document.","action":"Match-cut into the slide's crease. Unfold the page image across the spread without losing the document edge. A fixed margin names the configurable input size limit; no fabricated readout or successfully loaded-file tally."},
+      {"anchor":"images","title":"Choose the images before creating output.","action":"The caption gutter becomes a contact-sheet border. Frame several embedded assets without moving any; only after one is selected does a duplicate print appear in the output slot. Inspection and writing are different pictured states with their own labels."},
+      {"anchor":"transport","title":"Let the deployment shape be explicit.","action":"Replace the contact sheet with a reversible socket cut through the left margin. Show local and network interfaces on alternate faces of the same fitting; the tool engraving does not rotate. Name the local default and keep the exceptions beside the transport review."},
+      {"anchor":"sessions","title":"Give a session a beginning and an end.","action":"Widen the final aperture to fill the top of the section, then draw the session shutter closed. A bolted plate beneath it stays exposed, labeled operator-managed browser infrastructure. Only the temporary session disappears."}
+    ],
+    "ending": "Return to the undivided cabinet face with four separate review captions. Identify slide-image work as integrated; present the other reviews as public implementations. The last shutter can close without changing any other room.",
+    "phone": "Use a two-by-two unconnected silhouette as the cover. In the body each aperture is a broad horizontal cutout before its heading; keep its input, decision or lifecycle limit as ordinary text directly below.",
+    "reduced": "Four stationary cutaways show one bounded action each. For extraction and sessions, put the two end states beside their plain-language labels. No shutter movement, ambient light or transition is necessary to read the limits.",
+    "source": "https://github.com/awslabs/mcp/pull/2586"
+  },
+  {
+    "slug": "cloud-runtime",
+    "title": "Developer feedback is part of the platform.",
+    "artTitle": "An edition in the proofreader's margins",
+    "ink": "#273953",
+    "paper": "#e9eff3",
+    "accent": "#edbd7c",
+    "material": "#b9cee7",
+    "opening": "Open on a broadsheet already covered by four oversized proofreader's marks. A brace, a shared-path insertion, a reference tick and a retained-name underline stand for four independent contributions. Give the brace the cover crop. The article reads down an untouched text column; its generous outer margin becomes the work surface.",
+    "chapters": [
+      {"anchor":"preview","title":"Show the change in the language of the author.","action":"Swing the brace around a loop in an illustrative template. Its edges unfold into a change preview in the margin, with a dynamic collection explicitly unresolved. Leave open paper where an invented deploy-time resource count would go."},
+      {"anchor":"iterate","title":"Reuse the shared path for development updates.","action":"Enlarge a single insertion mark until it becomes a gutter notch. Slot a QuickSight development update into the existing Cloud Control handler there; do not route it past a deployment stamp. The hotswap review sits beside the word development."},
+      {"anchor":"examples","title":"Let an example make a checkable promise.","action":"Bisect the spread like a copy editor checking a reference: documented package subpath on one side, actual export on the other. Bring their baselines into register. Print 803 as the specifiers checked in the contribution's validation, never as a permanent coverage total."},
+      {"anchor":"runtime","title":"Improve the runtime without blurring its contract.","action":"Fold back the margin to expose the jsii internals. Tighten a bundle silhouette while the diagnostic name printed on the outside holds its width. Set promise cleanup, type caching and member lookup as separate marginal references, not steps in the bundling change."}
+    ],
+    "ending": "Pull back to the marked-up broadsheet. Each mark now points to its own source inside the article's references: CDK diff, development hotswap, the package-export check and the relevant jsii review. End on readable names, not a shipping or speed claim.",
+    "phone": "Move the proofreader's margin above each section as a full-width strip with a hanging mark. Stack the example and export comparison; keep the two labels and source links outside the crop.",
+    "reduced": "Typeset all four corrections at rest. Keep the unresolved collection, development-only scope, counted specifiers and surviving diagnostic name readable as HTML. Direct jumps open a complete correction with no page-turn animation.",
+    "source": "https://github.com/aws/aws-cdk-cli/pull/1063"
+  }
+]

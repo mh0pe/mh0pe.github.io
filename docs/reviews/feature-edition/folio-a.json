@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "workspace-security",
+    "title": "A shared security view should keep the local context.",
+    "artTitle": "The address book",
+    "ink": "#193930",
+    "paper": "#F1F0DF",
+    "accent": "#A33527",
+    "material": "#C8D4B8",
+    "opening": "Set the title across the fold of an open survey book. Two entries both read src/api.py. Their running heads, Application and Service, are what let you tell them apart. A thumb mark rests against Application.",
+    "chapters": [
+      {
+        "anchor": "plan-first",
+        "title": "Make the plan visible before the work starts.",
+        "action": "Use the whole outer margin for the surveyor’s list. As the chapter reaches the top, a pencil brace gathers the resolved folders and stops short of the line marked skipped. Leave both names legible. This sheet is headed Plan, not Results."
+      },
+      {
+        "anchor": "local-meaning",
+        "title": "Let each project remain itself.",
+        "action": "Let the gutter widen into two writing areas, each with its own running head. Set src/api.py at exactly the same height on both sides. The thumb mark shifts down the Application edge to its line; nothing is marked on the Service page."
+      },
+      {
+        "anchor": "carry-ownership",
+        "title": "Aggregation is a product decision.",
+        "action": "The ruled line from Application turns the bottom corner into a report row. Set the owner and path together again at the foot of the prose. Where a format cannot carry that column, show a separate leaf headed with the project name rather than erase it."
+      }
+    ],
+    "ending": "At the colophon print the complete address, Application / src/api.py, beside the project-aware reporting review. Label the example as illustrative and the review as feature-branch evidence.",
+    "phone": "Stack the two entries like consecutive pages of the same book. Repeat the project head above each identical filename; the margin becomes a short tab, never a second text column.",
+    "reduced": "Set the skip brace, project heads and final address as stationary printer’s marks. Native jumps open the chapter with its own complete entry.",
+    "source": "https://github.com/awslabs/automated-security-helper/pull/478"
+  },
+  {
+    "slug": "one-definition-many-agent-tools",
+    "title": "One definition. Many ways to use it.",
+    "artTitle": "One master, fifteen editions",
+    "ink": "#30223F",
+    "paper": "#F8F1E4",
+    "accent": "#75429B",
+    "material": "#DED2E3",
+    "opening": "Make the opening a printer’s title page. Set one diamond in the headline as the master mark. Fifteen tiny numbered edition marks run down the fore-edge; the number describes generated integrations, not fifteen successful installations.",
+    "chapters": [
+      {
+        "anchor": "shared-contract",
+        "title": "Start with the meaning, not the file format.",
+        "action": "Let the page edge take three cuts as the text passes: a single document, a tabbed directory, a plugin jacket. Each cut exposes the same printed diamond at the edge of the next paragraph. Name each wrapper in the running caption."
+      },
+      {
+        "anchor": "validate-output",
+        "title": "Generation needs a check on the other side.",
+        "action": "Set a proofreader’s line across the gutter. A printed wrapper reaches it, then stops; in the facing margin is the separate target-tool or schema check. Hold the gap so the reader can see exactly what producing the file did not test."
+      },
+      {
+        "anchor": "portability",
+        "title": "Portability is a maintenance property.",
+        "action": "Turn the foot margin into an errata strip. Mark a shared-content correction on the master line; mark a wrapper-specific correction only on its adapter line. End the strip at the appropriate checks, with the original edition numbers still in place."
+      }
+    ],
+    "ending": "Close on a compact imprint: definition, adapter, receiving check. The review sits under the imprint. Installing the integration and installing ASH remain two jobs.",
+    "phone": "Keep the edition count in one line beneath the headline, with three full-width specimen pages interleaved with prose. Place each receiving check directly below its wrapper.",
+    "reduced": "Print the three cuts and the unclosed proofing gap at rest. No page turn, animated count or hover is needed to read them.",
+    "source": "https://github.com/awslabs/automated-security-helper/pull/331"
+  },
+  {
+    "slug": "reproducible-security-checks",
+    "title": "The tools are part of the result.",
+    "artTitle": "The fixed edge",
+    "ink": "#183744",
+    "paper": "#ECF2ED",
+    "accent": "#954524",
+    "material": "#D4C5A2",
+    "opening": "Make the left edge of the page a straightedge engraved ‘scanner tools’. Keep the heading and body still. Two specimen dates protrude from the opposite edge; their difference is visible before either slip moves.",
+    "chapters": [
+      {
+        "anchor": "pin-tools",
+        "title": "Make the environment an explicit input.",
+        "action": "At the first baseline, lower a single clamp onto the engraved edge. Set the lockfile note against its jaw, and let the paragraph continue on ordinary paper: ASH still runs its usual local scan inside the selected environment."
+      },
+      {
+        "anchor": "boundaries",
+        "title": "Be precise about the boundary.",
+        "action": "Keep the straightedge in register while an external-data slip slides out of its right-margin pocket just far enough to show both date labels. Code and rules stay separately labeled on the sheet. Do not imply that changing the date necessarily changed a finding."
+      },
+      {
+        "anchor": "useful-result",
+        "title": "Reproducibility makes a result easier to discuss.",
+        "action": "At the foot of the page lay the two run records on the same baseline. One short proofreader’s tick lands between their database dates; directly above it the tool entries still match. Leave the two result fields unfilled rather than manufacture a verdict."
+      }
+    ],
+    "ending": "Finish with a notebook entry: ‘Same tool environment. Check the other inputs.’ Keep the Nix scanner review next to the entry, not under a badge promising identical output.",
+    "phone": "Rotate the engraved edge into a short heading rule above each record. Stack the two date slips in reading order, with their labels outside the art.",
+    "reduced": "Show clamp, both dates and the comparison tick already set; the reader can compare the printed entries with motion and color removed.",
+    "source": "https://github.com/awslabs/automated-security-helper/pull/508"
+  },
+  {
+    "slug": "security-feedback-where-you-work",
+    "title": "Put security feedback where the work happens.",
+    "artTitle": "A note beside line 42",
+    "ink": "#302C2B",
+    "paper": "#FCF1DF",
+    "accent": "#9B321E",
+    "material": "#E1CFB7",
+    "opening": "Run a column of line numbers up the page beside the title. Place a small note addressed to line 42 at the far edge. Label the page as a typeset illustration, not an editor capture.",
+    "chapters": [
+      {
+        "anchor": "installation",
+        "title": "Make the package boundary easy to check.",
+        "action": "Tear back a short length of the outer border like an envelope flap. The wheel is listed inside; dependencies supplied at install time are listed outside the perforation. Set the built-artifact note in that seam, not in the list of contents."
+      },
+      {
+        "anchor": "editor",
+        "title": "Let the editor consume the scanner's result.",
+        "action": "Carry the addressed note down the numbered gutter until it rests beside line 42. Repeat file and line on the note so the address survives the move. Name the configured ASH executable as the scanner and the editor as the reader of its result."
+      },
+      {
+        "anchor": "outcomes",
+        "title": "Keep different results distinct.",
+        "action": "Cut five equal index notches into the fore-edge. Set complete, no findings, incomplete, cancelled and unavailable beside those notches in plain type. Reading downward uncovers the notches as page furniture; no arrow or green finish joins them."
+      },
+      {
+        "anchor": "trust",
+        "title": "A good experience includes clear permission.",
+        "action": "Break the line numbering at a black bar above the last paragraph. Print ‘untrusted workspace: scan not started’ against its near face. The page and its source link continue below; the execution mark never crosses the bar."
+      }
+    ],
+    "ending": "Leave the finding beside its source and the trust bar intact. Set the pinned editor contract in the closing margin; source availability is not a marketplace release.",
+    "phone": "Use a narrow numbered gutter alongside the sample line only. Put the outcomes and trust statement in normal text below it, never in a simulated editor viewport.",
+    "reduced": "Show the open package, docked margin note, five labeled outcomes and stopped mark as four discrete stills. Keep their prose and sources independent of the illustration.",
+    "source": "https://github.com/awslabs/automated-security-helper/blob/bd1ce7de6f797548a603ca43d3bf6ab497d3fcee/editors/vscode/README.md"
+  },
+  {
+    "slug": "handoffs-that-carry-the-work",
+    "title": "A handoff should carry more than the conversation.",
+    "artTitle": "The overnight book",
+    "ink": "#392D34",
+    "paper": "#F3EEE4",
+    "accent": "#8D3F5C",
+    "material": "#D5C2CA",
+    "opening": "Set the essay as the last entry of one shift facing the first entry of the next. The fold is the session break. On both pages three small lines are already legible: Why, Now, Next.",
+    "chapters": [
+      {
+        "anchor": "decisions",
+        "title": "Separate a useful decision from a long transcript.",
+        "action": "Let the transcript stay on the departing leaf. Pull only a short quotation across the fold: ‘Keep the fallback; older inputs still exist.’ Bind reason and decision with one ink brace; the blank outer margin makes clear that the whole transcript did not travel."
+      },
+      {
+        "anchor": "state",
+        "title": "Make the current state something the tools agree on.",
+        "action": "Lift the corner of a carbon copy to expose the same working-state entry below it. Align the two ‘Now’ baselines at the spine, then place ‘test the older inputs’ on its own Next line. The copy is an illustration of shared state, not a screenshot of a recovered session."
+      },
+      {
+        "anchor": "learning",
+        "title": "Let improvement remain a reviewable decision.",
+        "action": "Slide a loose lesson slip under the outside cover, stopping before the ruled book begins. The slip is headed Proposed; the ledger is headed Approved guidance. Leave the review line unsigned—nothing about scrolling the page grants approval."
+      }
+    ],
+    "ending": "Close the old shift with the next action on the facing leaf, not a ‘completed’ stamp. Leave the proposal visible outside the binding and the BASE state review below the example.",
+    "phone": "Turn the facing leaves into consecutive full-width entries with explicit shift headings. Replace the spine with a short horizontal rule and put the unapproved slip below the entry, not offscreen.",
+    "reduced": "Print the departure and arrival entries with their matching reason intact. Show the loose lesson with the unsigned review line; nothing needs to turn, fold or be dragged.",
+    "source": "https://github.com/mh0pe/base-v1/pull/2"
+  }
+]

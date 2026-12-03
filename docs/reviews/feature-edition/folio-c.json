@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "zero-findings",
+    "title": "What does “zero findings” actually mean?",
+    "artTitle": "The carbon copy",
+    "ink": "#20231F",
+    "paper": "#F4EEDB",
+    "accent": "#963D27",
+    "material": "Cream fanfold paper, punched edges and a rust-colored carbon impression. The tear line separates the two illustrative scan records; it never divides success from failure.",
+    "opening": "Two enormous printed zeroes meet at the fold of a continuous form spanning the page. The headline and byline sit in the unprinted margin; both copies are labeled illustrative, not ASH output. The top copy slips a little out of register, exposing two different records under the identical count. The sprocket holes continue down the article gutter.",
+    "chapters": [
+      {"anchor":"same-count","title":"Start with the decision, not the counter.","action":"A perforated rule crosses the reading column before the paragraph. Both zeroes stay printed while the report lines below them unfold: the number summarizes findings, not the run."},
+      {"anchor":"coverage","title":"What did we expect to run?","action":"The punching die leaves three impressions beside A and only two beside B. At the missing third position the paper stays intact, printed “Infrastructure: expected, did not run.” The #640 citation sits on this same baseline."},
+      {"anchor":"freshness","title":"What did the completed check know?","action":"A date stamp lands on B's dependency line, not on the missing infrastructure line. Its words, “Ran with data past its limit,” remain legible under the impression; #696 is in the adjacent margin."},
+      {"anchor":"decision","title":"Keep the evidence attached to the verdict.","action":"The perforation separates into two labeled tear-offs: review A within scope; investigate or rerun B, or explicitly narrow the decision. Neither gets an approval stamp."}
+    ],
+    "ending": "The sprocket gutter bends across the last spread to become the lip of the source drawer. File the illustrative tear-offs above it, apart from the linked coverage PR, freshness PR, and ASH 3.8.0 release.",
+    "phone": "Print A and B on successive narrow sheets with repeated row labels. The fold becomes a divider between them. Fast flings land on fully printed records; the holes never track or block the reader.",
+    "reduced": "Flat registration, punched and unpunched positions, and a preprinted age note. All captions, verdicts and ordinary source links are present without motion or script.",
+    "source": "https://github.com/awslabs/automated-security-helper/pull/640"
+  },
+  {
+    "slug": "slowest-shard",
+    "title": "The slowest shard is the build.",
+    "artTitle": "The cutting table",
+    "ink": "#20262B",
+    "paper": "#F3F0E9",
+    "accent": "#A93625",
+    "material": "Strips of timing paper on a steel-edged cutting table. Length represents recorded test work; a single vermilion end-stop marks the heaviest lane.",
+    "opening": "Run broad timing strips across the width of the opening. Most finish in the left half. One runs under the title and meets the far margin. The distance between their ends, not a ticking clock, is the picture of waiting. Label this an illustration before showing any replay numbers.",
+    "chapters": [
+      {"anchor":"counting","title":"Equal files are not equal work.","action":"Ruled lanes cross the page behind their own divider. The same number of modules can occupy very different lengths. A straightedge touches the last end, not the average, then holds clear of the prose."},
+      {"anchor":"placement","title":"Give the heavy work a place first.","action":"Cut to a second spread with a shared ruler. Long strips move to the lightest lanes first; shorter strips nest into gaps. In the adjacent historical replay label 4,708 and 1,695 test-seconds as modeled peak loads, never wall-clock times."},
+      {"anchor":"verification","title":"Prove the faster plan kept the tests.","action":"Turn the strips lengthwise into a collection register. The timing ruler stops here. A separate ledger names 7,832 integration tests and 61,601 unit tests in the collect-only check: membership, not passes."}
+    ],
+    "ending": "The straightedge that found the last worker becomes the top rule of the source drawer. Open ASH #965 there to inspect the historical replay and the separate union check.",
+    "phone": "Stack the two plans on the same scale; put labels beneath, never at a thin bar end. Use ordinary vertical reading order, with no horizontal chart pan, race playback, or pinned chapter.",
+    "reduced": "Show the two cut patterns already arranged and the collection ledger below. The original and balanced endpoints, units and modeled qualifier remain visible in text with JavaScript off.",
+    "source": "https://github.com/awslabs/automated-security-helper/pull/965"
+  },
+  {
+    "slug": "support-is-a-matrix",
+    "title": "Support is a matrix, not a version number.",
+    "artTitle": "Three registration masks",
+    "ink": "#152E2C",
+    "paper": "#F1EEE0",
+    "accent": "#276F62",
+    "material": "Cut stencils on a light table: one sheet for SDK location, one for enabled components, one for chip capabilities. Each aperture belongs to a named header, not to the entire SDK.",
+    "opening": "Three translucent sheets cover the full opening at slightly different angles. A printed version number on the first is readable immediately. As the other sheets register against the left gutter, only particular apertures transmit the table light. Label the drawing illustrative; it is not a tested-device list.",
+    "chapters": [
+      {"anchor":"versions","title":"A version answers only one question.","action":"One stencil slides a window from the older VFS grouping to the console component. A caption on the unmoving paper names the USB CDC console header and its configuration condition."},
+      {"anchor":"targets","title":"A component can exist without a particular peripheral.","action":"At the next divider, the component aperture opens while the CSI aperture remains blocked on a chip lacking that capability. Keep the two captions attached to their individual cutouts; use different cut profiles as well as color."},
+      {"anchor":"proof","title":"A build matrix is a useful, bounded promise.","action":"Lift away the illustrative stencils. The backing sheet now names what the PR exercised: compilation across listed versions and targets, with exclusions. Print “outside the check” on exclusions; leave board wiring and field behavior outside the drawing."}
+    ],
+    "ending": "The registration holes align down the gutter and finish at the two corners of the source drawer. Credit drinkcat's earlier work and Madison's additions beside the link to esp-idf-sys #409.",
+    "phone": "Separate the stencils into three consecutive full-width impressions. Repeat each condition in plain type; nobody has to overlay sheets by dragging, zooming, or holding a finger.",
+    "reduced": "Draw each local aperture open or blocked and label the condition in static HTML. The same illustrated cases, exclusions, credit and source are readable with motion and script off.",
+    "source": "https://github.com/esp-rs/esp-idf-sys/pull/409"
+  },
+  {
+    "slug": "where-the-proof-stops",
+    "title": "Where does the proof stop?",
+    "artTitle": "The map ends here",
+    "ink": "#192431",
+    "paper": "#EAEFF0",
+    "accent": "#315CA0",
+    "material": "A folded survey sheet, blue traverse marks, and one hard selvage where the modeled territory ends. Native execution is outside the drawn boundary, not missing from the compiler.",
+    "opening": "Let a single survey line enter the page edge, pass beneath the title from LCNF to LNIR, and stop dead at a cut paper edge. The rest of the sheet is open space labeled “native execution: outside this theorem.” The byline and thesis occupy the near margin, not the uncharted area.",
+    "chapters": [
+      {"anchor":"one-path","title":"Make the theorem follow the code that runs.","action":"Two drafting guides, labeled compiler caller and theorem, align on one lowerer. The nearby source evaluator remains on its own line; the alignment describes the shared translation, not proof of every input."},
+      {"anchor":"follow-the-calls","title":"A function brings its callees with it.","action":"A second fold reveals a caller and two reachable helpers. Trace one segment at a time. A cycle or an unaccounted-for callee breaks eligibility for this local-call count; do not mark the translated program incorrect."},
+      {"anchor":"model-boundary","title":"Stop the claim where the theorem stops.","action":"Take the blue line to the actual edge. Set two annotations on this side: same returned value and same final modeled heap under the theorem's conditions. The native route continues as plain text across the cut, with no blue proof line."},
+      {"anchor":"keep-the-denominator","title":"Put the denominator beside the claim.","action":"Unfold the sheet into a receipt with three named input sets. Keep 880 of 902 targeted C1 and 53 of 10,658 Batteries beside their own denominators. Retain all three classification categories and mark 49 as an intermediate reclassification, not another run."}
+    ],
+    "ending": "The map's final fold becomes the source drawer crease. The pinned fork receipt is the primary destination; keep the theorem, measured revision and separate upstream follow-up individually labeled. A fork snapshot is not today's upstream coverage.",
+    "phone": "Rotate the traverse down a short side margin, then place the native boundary across the column. Stack the receipt rows by named input, with labels repeated. A deep link or fling arrives at a complete drawing, not the start of a timed journey.",
+    "reduced": "Print the complete map, the interrupted callees, the hard boundary and the receipt at rest. Preserve the theorem's conditions and exact source links in HTML; no dash drawing, camera travel or autoplay.",
+    "source": "https://github.com/awsmadi/turbo-lean/blob/33edb2ddad34fcc6c7d834f1b4e6d17f51b2c0ae/scripts/lcnf_coverage_results.json"
+  }
+]

@@ -1,0 +1,36 @@
+// Local design review. Nothing under this directory is part of the Pages export.
+// Usage: node build-report.mjs <directory containing trace.mp4 and poster.jpg>
+import {readFile,writeFile} from 'node:fs/promises';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url)), media=process.argv[2];
+if (!media) throw new Error('Pass the directory containing trace.mp4 and poster.jpg');
+const transcript=await readFile(join(root,'council-transcript-20261202.md'),'utf8');
+const score=await readFile(join(root,'route-score.md'),'utf8');
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const inline=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g,(_,label,url)=>'<a href="'+(url.startsWith('/')?'http://127.0.0.1:4231':'')+url+'">'+label+'</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function prose(str) {
+  let html='', table=false;
+  for(const raw of str.trim().split('\n')){
+    const s=raw.trim(); if(s.startsWith('|')){if(/^\|[\s:|-]+$/.test(s))continue;
+      const cell=table?'td':'th'; if(!table){html+='<div class="wide"><table>';table=true}html+='<tr>'+s.replace(/^\||\|$/g,'').split('|').map(c=>'<'+cell+'>'+inline(c.trim())+'</'+cell+'>').join('')+'</tr>';continue;}
+    if(table){html+='</table></div>';table=false}
+    if(!s)continue;
+    const h=/^(#{1,5})\s+(.*)/.exec(s);
+    if(h){const tag=h[1].length<=2?'h3':'h4';html+='<'+tag+'>'+inline(h[2])+'</'+tag+'>';continue}
+    html+='<p>'+inline(s.replace(/^- /,'• '))+'</p>';
+  }
+  return html+(table?'</table></div>':'');
+}
+function section(name){const i=transcript.indexOf('## '+name+'\n');if(i<0)throw Error(name);const start=i+name.length+4;const end=transcript.indexOf('\n## ',start);return transcript.slice(start,end===-1?undefined:end).trim()}
+function detailsBlocks(s){return s.split(/^### /m).filter(x=>x.trim()).map(x=>{const i=x.indexOf('\n');return '<details><summary>'+inline(x.slice(0,i))+'</summary>'+prose(x.slice(i+1))+'</details>'}).join('')}
+const pic=(await readFile(join(media,'poster.jpg'))).toString('base64'), movie=(await readFile(join(media,'trace.mp4'))).toString('base64');
+const marks=['A','B','C','D','E'].map((k,i)=>{const names=['Follow the label','Follow Project B','The margin key','The tracing sheet','The registration cut'], votes=[0,2,2,0,1];return '<li><span>'+names[i]+'</span><span aria-label="'+votes[i]+' first-place votes">'+('●'.repeat(votes[i])||'·')+' <small>'+votes[i]+'</small></span></li>'}).join('');
+const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Follow the label | Madison Hope Steiner | Motion council</title><style>'+
+'*{box-sizing:border-box}html{font-family:system-ui,sans-serif;color:#202c31;background:#faf9f5}body{margin:0}main{max-width:74rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}h1,h2,h3,h4{line-height:1.12;text-wrap:balance}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em}h1{font-size:clamp(3rem,9vw,7.6rem);margin:.2em 0}h2{font-size:clamp(2rem,4vw,3.4rem);margin:.35em 0}h3{font-size:1.25rem;margin:1.55em 0 .4em}p,li{line-height:1.55;max-width:70ch}p{margin:.55em 0 1em}.k,small{font:600 .75rem/1.5 ui-monospace,monospace;letter-spacing:.05em}.k{text-transform:uppercase;color:#984629}.lead{font:1.35rem/1.48 Georgia,serif;max-width:53ch}section,footer{margin-top:clamp(2.4rem,6vw,5rem);border-top:1px solid #a9aaa0;padding-top:1rem}header{border-top:4px solid #263940;padding-top:1rem}a{color:#284e76;text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #096b67;outline-offset:3px}figure{margin:1rem 0}video{width:100%;height:auto;display:block;max-height:35rem;background:#e9e4d9}figcaption{padding:.8rem 0;font-size:.94rem}details{border-bottom:1px solid #cbc6be;padding:.3rem 0}summary{cursor:pointer;font-weight:650;padding:.8rem .2rem}details p{margin-left:.8rem}ul.votes{list-style:none;padding:0;max-width:38rem}ul.votes li{display:flex;justify-content:space-between;border-bottom:1px solid #c9c8bf;padding:.35em 0}ul.votes li span:last-child{color:#914225;letter-spacing:.13em}.wide{overflow:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #cfc9bd;padding:.6rem;text-align:left;vertical-align:top}td{min-width:10rem;font-size:.94rem}code{overflow-wrap:anywhere}footer{font-size:.85rem}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;padding:.7rem 0}nav a{padding:.45rem 0}@media(min-width:780px){.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(18rem,.8fr);gap:2.5rem;align-items:center}}@media print{video,nav{display:none}main{max-width:none}details{break-inside:avoid}}'+
+'</style><main><header><div class="k">Madison Hope Steiner / private motion study / 02 December 2026</div><h1>Follow the label.</h1><p class="lead">'+inline(section('Original question'))+'</p><nav aria-label="Report"><a href="#decision">Decision</a><a href="#study">Play the study</a><a href="#score">Every page</a><a href="#council">Council record</a><a href="http://127.0.0.1:4231/">Open branch homepage</a></nav></header>'+
+'<section id="decision"><div class="k">01 / Council decision</div><h2>Move the mark. Keep the evidence still.</h2>'+prose(section('Chair verdict'))+'</section>'+
+'<section id="study"><div class="k">02 / Remotion animatic</div><div class="demo"><figure><video controls playsinline muted preload="none" aria-label="Follow the Project B label to its row in a combined report" poster="data:image/jpeg;base64,'+pic+'"><source src="data:video/mp4;base64,'+movie+'" type="video/mp4"></video><figcaption>Silent illustration. A and B remain on the page; only B’s registration mark travels. The final report keeps both project identities.</figcaption></figure><div><h2>One project, still itself.</h2><p>Look at the B on the scan slip. It belongs to the same project when it arrives in the combined report. The movement makes that continuity easier to follow; the labels explain it even on a still frame.</p><p><a href="http://127.0.0.1:4231/work/automated-security-helper/">Try the case on the branch</a> · <a href="https://github.com/awslabs/automated-security-helper/pull/462">Read PR #462</a></p></div></div></section>'+
+'<section id="score"><div class="k">03 / Direction by page</div><h2>The whole edition.</h2>'+prose(score)+'</section>'+
+'<section id="council"><div class="k">04 / Five advisors, five blind ballots, one independent chair</div><h2>Where the votes landed.</h2><p>First-place votes, not a measure of quality. Two peers led with the concrete ASH trace; two with the essay’s margin key. One chose the printed-plate system.</p><ul class="votes">'+marks+'</ul><h3>Independent proposals</h3>'+detailsBlocks(section('Independent proposals'))+'<h3>Anonymous peer review</h3>'+detailsBlocks(section('Blind peer reviews'))+'</section><footer>Local design review · 2026-12-02 · All council agents: Astra, ultra reasoning. This report does not deploy the site.</footer></main></html>';
+await writeFile(join(media,'council-report-20261202.html'),html);

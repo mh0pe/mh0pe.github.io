@@ -1,0 +1,96 @@
+/* Stage the comparison, move one piece of evidence, then hold. Values are
+   real displacements between landmarks in each 600x500 drawing, not generic
+   parallax. Positive Y is down. Static HTML already has the final print. */
+[data-explainer-actor="finding-address"]   { --explainer-action: explainer-file-address; }
+[data-explainer-actor="native-wrapper"]    { --explainer-from: 0 165px; }
+[data-explainer-actor="database-refresh"]  { --explainer-from: 0 -238px; }
+[data-explainer-actor="line-finding"]      { --explainer-action: explainer-locate-line; }
+[data-explainer-actor="handoff-decision"]  { --explainer-from: -295px 0; }
+[data-explainer-actor="file-through-gate"] { --explainer-from: -175px 0; }
+[data-explainer-actor="radius-growth"]     { --explainer-start-size: .5; }
+[data-explainer-actor="selected-image"]    { --explainer-from: -324px 17px; --explainer-start-size: .82; }
+[data-explainer-actor="loop-in-diff"]      { --explainer-from: -182px 19px; }
+[data-explainer-actor="receipt-inspection"] { --explainer-from: 0 -162px; }
+[data-explainer-actor="reassigned-shard"]  { --explainer-from: 175.6px -266px; }
+[data-explainer-actor="fixture-selector"]  { --explainer-from: 0 87px; }
+[data-explainer-actor="modeled-program"]   { --explainer-from: -202px 0; }
+
+@keyframes explainer-carry-part {
+  from { translate: var(--explainer-from,0 0); scale: var(--explainer-start-size,1); }
+  86%, to { translate: 0 0; scale: 1; }
+}
+@keyframes explainer-file-address {
+  /* Follow the elbow from the project's finding to the report's upper lip,
+     then file that same diamond next to the original project address. */
+  from { translate: 23px -311px; }
+  30% { translate: 23px -166px; }
+  49% { translate: 129px -166px; }
+  66% { translate: 129px -99px; }
+  86%, to { translate: 0 0; }
+}
+@keyframes explainer-locate-line {
+  /* Leave the report along its right-hand leader; read back to line 42. */
+  from { translate: 94px 230px; }
+  26% { translate: 376px 230px; }
+  48% { translate: 376px 91px; }
+  65% { translate: 295px 0; }
+  86%, to { translate: 0 0; }
+}
+@keyframes explainer-measure-radius {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: .5; }
+  86%, to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+
+/* Seams and the sources colophon are printed punctuation, not additional
+   actions. Leave their authored SVG transforms intact. */
+.edition-sheet :is(.edition-seam,.edition-colophon__art) :is(.edition-ink-near,.edition-ink-far) {
+  animation: none;
+}
+
+[data-explainer-actor="radius-growth"], [data-explainer-actor="selected-image"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-explainer-hero="typed-svg-dom"] [data-explainer-trace] { --explainer-action: explainer-measure-radius; }
+
+/* The data attribute exists only after JS sees a visible artwork and an
+   available, unpressed control. Older browsers need neither :has() nor the
+   scripting media feature to sample these same keyframes. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports not ((animation-timeline: scroll(root block)) and (view-timeline-name: --explainer-sheet) and (animation-range: 0px 10px)) {
+    .edition-sheet [data-explainer-hero][data-editorial-scrub] [data-explainer-actor],
+    .edition-sheet [data-explainer-hero="typed-svg-dom"][data-editorial-scrub] [data-explainer-trace] {
+      animation: var(--explainer-action,explainer-carry-part) 1s linear var(--editorial-offset,0s) both paused;
+    }
+  }
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root block)) and (view-timeline-name: --explainer-sheet) and (animation-range: 0px 10px) {
+    /* The cover sits at the head of the document. Start at the very first
+       pixel, independent of when a chapter player loads or crosses a gate. */
+    [data-explainer-hero] {
+      --explainer-clock: scroll(root block);
+      --explainer-travel: 0px clamp(9rem, 39svh, 20rem);
+    }
+
+    /* At high zoom/short viewports the figure can begin below the fold.
+       Let the illustration's entry, not the top of a long title, set zero. */
+    @media (max-height: 32rem), (max-width: 22rem) {
+      [data-explainer-hero] {
+        view-timeline-name: --explainer-sheet;
+        --explainer-clock: --explainer-sheet;
+        --explainer-travel: entry 24% exit 42%;
+      }
+    }
+
+    /* An explicitly available control is the positive enhancement gate:
+       disabled JS, failed runtime, save-data and a stored still preference
+       cannot briefly animate the diagram while preferences initialize. */
+    .edition-sheet:has([data-story-global-control][aria-pressed="false"]:not([hidden])) [data-explainer-hero] [data-explainer-actor],
+    .edition-sheet:has([data-story-global-control][aria-pressed="false"]:not([hidden])) [data-explainer-hero="typed-svg-dom"] [data-explainer-trace] {
+      animation: var(--explainer-action,explainer-carry-part) auto linear both;
+      animation-timeline: var(--explainer-clock);
+      animation-range: var(--explainer-travel);
+    }
+  }
+}

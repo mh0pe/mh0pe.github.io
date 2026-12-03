@@ -32,6 +32,7 @@ test("the 15 distinct press subjects, both route aliases and 13 essays exhaust t
   assert.equal(essays.length, 13);
   assert.deepEqual(Object.keys(routePress).sort(), Object.keys(canonical).sort());
   assert.equal(new Set(Object.values(routePress).map(item => item.label)).size, 15);
+  assert.equal(new Set(Object.values(routePress).map(item => item.gesture)).size, 15);
   const expected = [...byFile.keys(), ...essays.map(slug => "blog/" + slug + "/index.html")].sort();
   assert.deepEqual((await readdir(output, { recursive: true })).filter(isPageExport).sort(), expected);
 });
@@ -41,6 +42,7 @@ test("non-essay openings and endings carry real route-specific ink without displ
   const subjects = new Map();
   for (const [file, id] of byFile) {
     const document = await readPage(file);
+    assert.equal(document.querySelector("[data-press-motion], [data-editorial-scrub]"), null, "script-free exports never opt in to illustration motion");
     const main = one(document, "main");
     assert.equal(main.getAttribute("data-route-edition"), id, file);
     assert.equal(one(document, 'link[rel="stylesheet"][href^="/route-press.css"]').getAttribute("href"), "/route-press.css?v=" + cssHash, file);
@@ -63,6 +65,9 @@ test("non-essay openings and endings carry real route-specific ink without displ
       const drawing = one(layer, "svg");
       assert.equal(drawing.parentNode, layer);
       assert.equal(drawing.getAttribute("data-press-drawing"), id);
+      const actor = one(drawing, "[data-press-actor]");
+      assert.equal(actor.getAttribute("data-press-actor"), id === "method" ? "trace" : "tool");
+      assert.ok(actor.rawTagName !== "text" && !actor.querySelector("text"), file + " only moves a working part of the drawing");
       for (const group of [".press-far", ".press-near"]) {
         assert.ok(one(drawing, group).querySelector("path, rect, circle, ellipse, polygon, polyline, line"), file + " must print both ink layers without a player");
       }

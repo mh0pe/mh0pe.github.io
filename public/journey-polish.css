@@ -19,9 +19,27 @@
 .work-index-lead p, .case-choice p { margin-block: 0 .45rem; }
 .work-index-lead .hope-text-link { display: inline-flex; align-items: center; min-block-size: 44px; }
 .case-choice { border-block-start: 1px solid var(--hope-hairline); margin-block: 1rem; padding-block-start: .7rem; }
+.case-choice[id] { scroll-margin-block-start: 7rem; }
 .case-choice a { display: inline-block; margin: .15rem 1rem .15rem 0; text-underline-offset: .2em; }
 .route-intro .capability-name-index { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-block-start: .7rem; }
 .capability-name-index a { min-block-size: 44px; display: inline-flex; align-items: center; }
+/* Navigation on a directory cover is an action, not a folio label. Use the
+   cover's own ink on both stocks; leave the selected-section colors intact. */
+.hope-brand :where([data-route="proof"], [data-route="models"], [data-route="capabilities"], [data-route="credentials"]) .route-intro nav a {
+  min-block-size: 44px;
+  font: 650 .95rem/1.4 var(--hope-sans);
+  text-transform: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .22em;
+}
+.hope-brand :where([data-route="proof"], [data-route="models"], [data-route="capabilities"], [data-route="credentials"]) .route-intro nav a:not([aria-current]) {
+  color: var(--press-ink);
+}
+.hope-brand :where([data-route="proof"], [data-route="models"], [data-route="capabilities"], [data-route="credentials"]) .route-intro nav a:focus-visible {
+  outline: 2px solid var(--press-ink);
+  outline-offset: 2px;
+}
 .capability-atlas__detail { scroll-margin-top: 7rem; }
 .site-footer__catalog-group { min-inline-size: 0; }
 .hope-brand .site-footer__catalog-group h3 { font: 650 1rem/1.3 var(--hope-sans); margin-block: 0 .45rem; }

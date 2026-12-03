@@ -150,7 +150,8 @@ test("server-rendered articles place each visual immediately after its explainin
     assert.equal((html.match(/data-mobile-story-chapter=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/data-story-source-chapter=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length, "each inline figure retains its own static illustration");
-    assert.equal((html.match(/class="edition-cover__art"/g) ?? []).length, 1, "one full-page edition cover, separate from the chapter stills");
+    assert.equal((html.match(/\sdata-explainer-hero=/g) ?? []).length, 1, "one article explainer, separate from the chapter stills");
+    assert.doesNotMatch(html, /class="edition-cover__art"/, "the explanatory figure replaces the decorative cover");
     assert.match(html, /data-story-layout="inline"/);
     assert.doesNotMatch(html, /data-story-stage="rail"|class="article-visual-rail"/);
     const sections = articleSections(html);

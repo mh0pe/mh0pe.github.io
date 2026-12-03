@@ -17,6 +17,7 @@ import {
   attributionRepositories,
   filtersEqual,
   modelIdsForCommit,
+  rankAttributionRows,
   readAgentAttributionData,
   serializeAttributionSearch,
   type AttributionAgentSummary,
@@ -25,6 +26,7 @@ import {
   type AttributionMetric,
   type AttributionScope,
   type AttributionSurface,
+  type AssociationBasis,
   type AgentAttributionData,
 } from "./attribution-model";
 import transport from "../data/attribution-transport.json";
@@ -291,6 +293,20 @@ function metricValue(
   }`;
 }
 
+const basisLabels: Record<AssociationBasis, string> = {
+  r: "recorded in commits",
+  h: "inferred from history",
+  t: "from tool records",
+};
+
+function sourceSplit(row: AttributionAgentSummary, metric: AttributionMetric): string {
+  const origins = (Object.keys(basisLabels) as AssociationBasis[]).filter(code => row.basis?.[code]);
+  return origins.map(code => {
+    const weight = row.basis![code]![metric];
+    return origins.length === 1 ? basisLabels[code] : `${integerFormatter.format(weight)} ${basisLabels[code]}`;
+  }).join(" · ");
+}
+
 function surfaceLabel(surface: AttributionSurface): string {
   if (surface === "pr") {
     return "changes sent for review";
@@ -322,7 +338,7 @@ function filterSummary(
     commitCount === 1 ? "code change" : "code changes"
   } across ${repositories}; ${surfaceLabel(filters.surface)}; ${scopeLabel(
     filters.scope,
-  )}; model focus: ${modelLabel}.`;
+  )}; counted by ${filters.metric === "commits" ? "code changes" : "lines added"}; model focus: ${modelLabel}.`;
 }
 
 type AttributionExplorerProps = {
@@ -340,8 +356,11 @@ export default function AttributionExplorer({
   const [requestedFilters, setFilters] = useState<AttributionFilters>(
     DEFAULT_ATTRIBUTION_FILTERS,
   );
-  const filters = archive ? requestedFilters : DEFAULT_ATTRIBUTION_FILTERS;
-  const needsArchive = !filtersEqual(requestedFilters, DEFAULT_ATTRIBUTION_FILTERS);
+  const hasActiveFilters = !filtersEqual(requestedFilters, DEFAULT_ATTRIBUTION_FILTERS);
+  // Both count-by options share the complete public totals; only narrower filters need the archive.
+  const needsArchive = !filtersEqual({ ...requestedFilters, metric: "additions" }, DEFAULT_ATTRIBUTION_FILTERS);
+  const filters = !needsArchive || archive ? requestedFilters : DEFAULT_ATTRIBUTION_FILTERS;
+  const seedEvidence = filters.metric === "commits" ? transport.changesView : transport.defaultView;
   const [interactive, setInteractive] = useState(false);
   const recordRef = useRef<HTMLDetailsElement | null>(null);
   // This single explorer has the same identity across the framework-rendered
@@ -355,12 +374,12 @@ export default function AttributionExplorer({
   const repositories = useMemo(() => archive ? attributionRepositories(data) : transport.repositories, [archive, data]);
   const selectableAgents = useMemo(() => archive ? attributionAgents(data) : initialModels, [archive, data]);
   const rows = useMemo(
-    () => archive ? aggregateAttribution(data, filters).filter((row) => row.value > 0) : transport.defaultView.rows as unknown as AttributionAgentSummary[],
+    () => archive ? aggregateAttribution(data, filters, archive.basisBySha) : rankAttributionRows(transport.defaultView.rows as unknown as AttributionAgentSummary[], filters.metric),
     [archive, data, filters],
   );
   const evidence = useMemo(
-    () => archive ? attributionEvidence(data, filters) : initialData.commits,
-    [archive, data, filters],
+    () => archive ? attributionEvidence(data, filters) : seedEvidence.commits as unknown as readonly AttributionCommit[],
+    [archive, data, filters, seedEvidence],
   );
   const agents = useMemo(
     () => new Map(selectableAgents.map((agent) => [agent.id, agent])),
@@ -471,7 +490,6 @@ export default function AttributionExplorer({
     updateFilter("agent", requestedFilters.agent === nextAgentId ? "all" : nextAgentId);
   }
 
-  const hasActiveFilters = needsArchive;
   const representativeEvidence = visibleCommits.slice(0, 3);
   const remainingEvidence = visibleCommits.slice(representativeEvidence.length);
   const inlineCommitEvidence = remainingEvidence.slice(
@@ -482,8 +500,8 @@ export default function AttributionExplorer({
   const additionalEvidenceCount = archive ? remainingEvidence.length : Math.max(0, transport.defaultView.evidenceCount - representativeEvidence.length);
   function basisFor(commit: AttributionCommit) {
     if (archive) return archive.basisBySha.get(commit.sha);
-    const index = transport.defaultView.commits.findIndex(row => row.sha === commit.sha);
-    return index < 0 ? undefined : transport.defaultView.basis[index];
+    const index = seedEvidence.commits.findIndex(row => row.sha === commit.sha);
+    return index < 0 ? undefined : seedEvidence.basis[index];
   }
 
   return (
@@ -674,7 +692,10 @@ export default function AttributionExplorer({
                             </span>
                             <span className="attribution-trace-label">
                               <AgentMarker marker={row.agent.marker} />
-                              <strong>{row.agent.label}</strong>
+                              <span>
+                                <strong>{row.agent.label}</strong><br />
+                                <small>{sourceSplit(row, filters.metric)}</small>
+                              </span>
                               {isSelected ? (
                                 <span className="attribution-trace-selection">
                                   Selected
@@ -783,8 +804,8 @@ export default function AttributionExplorer({
                   </h3>
                 </div>
                 <p>
-                  Ranked by the selected measure, with direct links to the code
-                  and review history.
+                  {filters.metric === "commits" ? "Newest changes first" : "Largest additions first"},
+                  with direct links to the code and review history.
                 </p>
               </div>
 
@@ -879,8 +900,8 @@ export default function AttributionExplorer({
                               <AgentMarker marker={row.agent.marker} />
                               {row.agent.label}
                             </th>
-                            <td>{integerFormatter.format(row.additions)}</td>
-                            <td>{integerFormatter.format(row.commits)}</td>
+                            <td>{integerFormatter.format(row.additions)}<br /><small>{sourceSplit(row, "additions")}</small></td>
+                            <td>{integerFormatter.format(row.commits)}<br /><small>{sourceSplit(row, "commits")}</small></td>
                             <td>
                               {percentageFormatter.format(row.percentage)}%
                             </td>

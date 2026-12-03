@@ -54,6 +54,10 @@ html[data-theme="dark"] [data-route-press] {
 }
 .hope-brand .route-press-hero .route-intro__grid--with-visual .route-folio { grid-column: 1 / -1; margin: 0; }
 .hope-brand .route-press-hero .route-intro__visual { width: 100%; align-self: end; grid-column: 2; }
+.route-press-hero[data-route-press="about"] .route-intro__visual { grid-template-columns: minmax(0,1fr); }
+.route-press-hero[data-route-press="about"] .about-portrait { width: 100%; margin: 0; }
+.route-press-hero[data-route-press="about"] .experience-case-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.route-press-hero[data-route-press="about"] .experience-case-links a { font-size: 1rem; color: var(--press-ink); }
 .hope-brand main .route-press-paired > :is(.ash-plate,.journal-feature) {
   grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; border: 0; border-radius: 0;
   box-sizing: border-box; padding: clamp(1.5rem, 3vw, 3.2rem) max(var(--press-gutter), calc((100% - 52rem) / 2));
@@ -90,39 +94,64 @@ html[data-theme="dark"] [data-route-press] {
 .route-press-end .route-press__art { height: 100%; }
 .route-press-end .route-press__art > svg { inset: auto 0 50%; height: auto; width: 100%; transform: translateY(50%); }
 
-/* The movement belongs to the hand-operated object, not an identical parallax pass. */
-[data-press-gesture="reveal"]   { --press-x: -3%; --press-y: -15%; --press-a: -6deg; --press-pivot: 10% 80%; }
-[data-press-gesture="fan"]      { --press-x: 5%; --press-y: -6%; --press-a: 9deg; --press-pivot: 20% 88%; }
-[data-press-gesture="riffle"]   { --press-x: 3%; --press-y: -10%; --press-a: -7deg; --press-pivot: 12% 84%; }
-[data-press-gesture="collate"]  { --press-x: -4%; --press-y: 9%; --press-a: 1deg; }
-[data-press-gesture="register"] { --press-x: 0%; --press-y: 13%; --press-a: 0deg; }
-[data-press-gesture="bridge"]   { --press-x: -6%; --press-y: -2%; --press-a: 2deg; --press-pivot: 94% 90%; }
-[data-press-gesture="relay"]    { --press-x: 7%; --press-y: 0%; --press-a: 0deg; }
-[data-press-gesture="weave"]    { --press-x: -5%; --press-y: 4%; --press-a: -2deg; }
-[data-press-gesture="emboss"]   { --press-x: 0%; --press-y: 12%; --press-a: 0deg; }
-[data-press-gesture="trace"]    { --press-x: 9%; --press-y: -4%; --press-a: -3deg; }
-[data-press-gesture="fit"]      { --press-x: -5%; --press-y: 10%; --press-a: 0deg; }
-[data-press-gesture="scribe"]   { --press-x: 0%; --press-y: 0%; --press-a: 15deg; --press-pivot: 24% 85%; }
-[data-press-gesture="pivot"]    { --press-x: 0%; --press-y: 0%; --press-a: -11deg; --press-pivot: 50% 70%; }
-[data-press-gesture="align"]    { --press-x: 3%; --press-y: -2%; --press-a: 8deg; }
-[data-press-gesture="turn"]     { --press-x: 4%; --press-y: -12%; --press-a: -9deg; --press-pivot: 18% 82%; }
-@keyframes press-tool {
-  from { transform: translate(0,0) rotate(0); }
-  to { transform: translate(var(--press-x),var(--press-y)) rotate(var(--press-a)); }
+/* One engraved working part, a fixed bed. Distances live in the 900x220
+   drawing's coordinates. Use individual translate to retain SVG transforms. */
+[data-press-gesture="reveal"]   { --press-to: 14px -13px; }
+[data-press-gesture="fan"]      { --press-to: 0 -19px; }
+[data-press-gesture="collate"]  { --press-to: -24px 0; }
+[data-press-gesture="register"] { --press-to: 0 25px; }
+[data-press-gesture="bridge"]   { --press-to: 24px -6px; }
+[data-press-gesture="relay"]    { --press-to: 28px -9px; }
+[data-press-gesture="weave"]    { --press-to: 13px -3px; }
+[data-press-gesture="emboss"]   { --press-to: 0 16px; }
+[data-press-gesture="trace"]    { --press-to: 43px -5px; }
+[data-press-gesture="fit"]      { --press-to: 26px -5px; }
+[data-press-gesture="pivot"]    { --press-from: 0 -9px; }
+[data-press-gesture="align"]    { --press-from: 15px -6px; }
+[data-press-gesture="turn"]     { --press-to: -15px -4px; }
+@keyframes press-seat-tool {
+  from { translate: var(--press-from,0 0); }
+  86%, to { translate: var(--press-to,0 0); }
 }
-@keyframes press-bed {
-  from { transform: translate(0,0); }
-  to { transform: translate(calc(var(--press-x) * -.32),calc(var(--press-y) * -.25)); }
+@keyframes press-turn-corner {
+  from { scale: .68 .78; }
+  86%, to { scale: 1; }
+}
+@keyframes press-scribe-arc {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: .60; }
+  86%, to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+.route-press-hero[data-press-gesture="riffle"] [data-press-actor] {
+  --press-action: press-turn-corner;
+  transform-box: fill-box;
+  transform-origin: right bottom;
+}
+.route-press-hero [data-press-actor="trace"] { --press-action: press-scribe-arc; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports not ((animation-timeline: scroll(root block)) and (view-timeline-name: --press-tool-view) and (animation-range: 0px 10px)) {
+    html[data-press-motion] .route-press-hero [data-editorial-scrub] [data-press-actor] {
+      animation: var(--press-action,press-seat-tool) 1s cubic-bezier(.18,.52,.27,1) var(--editorial-offset,0s) both paused;
+    }
+  }
 }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports (animation-timeline: view()) {
-    .route-press__art { view-timeline: --press-tool-view block; }
-    .route-press__art :is(.press-near,.press-far) {
-      transform-box: fill-box; transform-origin: var(--press-pivot,50% 50%);
-      animation: press-tool 1s cubic-bezier(.22,.63,.29,1) both;
-      animation-timeline: --press-tool-view; animation-range: entry 65% exit 80%;
+  @supports (animation-timeline: scroll(root block)) and (view-timeline-name: --press-tool-view) and (animation-range: 0px 10px) {
+    .route-press-hero {
+      --press-clock: scroll(root block);
+      --press-travel: 0px clamp(9rem,39svh,20rem);
     }
-    .route-press__art .press-far { animation-name: press-bed; }
+    @media (max-height: 32rem), (max-width: 22rem) {
+      .route-press-hero > .route-press__art {
+        view-timeline-name: --press-tool-view;
+        --press-clock: --press-tool-view;
+        --press-travel: entry 24% exit 42%;
+      }
+    }
+    html[data-press-motion] .route-press-hero [data-press-actor] {
+      animation: var(--press-action,press-seat-tool) auto cubic-bezier(.18,.52,.27,1) both;
+      animation-timeline: var(--press-clock);
+      animation-range: var(--press-travel);
+    }
   }
   @media (hover:hover) and (pointer:fine) {
     .route-press-hero :is(.hope-text-link,.ash-source,.ash-action,.journal-back):hover { text-decoration-thickness: .13em; text-underline-offset: .28em; }

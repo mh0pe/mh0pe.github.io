@@ -91,7 +91,7 @@ test("article motion remains a local progressive enhancement with bounded cost",
   for (const story of Object.values(motionStories)) assert.doesNotMatch(JSON.stringify(story), /—/u);
 });
 
-async function harness({ reduced = false, saved = false, deferredReady = false, deferredCommit = false, observers = true, desktop = false, globalControl = false, runtime = "/article-motion.js?v=bound-byte-hash" } = {}) {
+async function harness({ reduced = false, saved = false, deferredReady = false, deferredCommit = false, observers = true, desktop = false, globalControl = false, storage, runtime = "/article-motion.js?v=bound-byte-hash" } = {}) {
   const events = new Map(), frames = new Map(); let nextId = 0;
   const scripts = [], mounts = [], destroyed = [], seeks = [];
   const targets = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; }, removeEventListener(name, fn) { if (this.events[name] === fn) delete this.events[name]; } });
@@ -142,7 +142,7 @@ async function harness({ reduced = false, saved = false, deferredReady = false, 
     getElementById: name => ({ getBoundingClientRect: () => ({ top: ({ overview: 100, focus: 1100, resolve: 2200, takeaway: 3300 }[name]) - context.scrollY }) }),
   });
   let callback;
-  const context = vm.createContext({ document, navigator: { connection }, innerHeight: 900, scrollY: 0, fontSize: "16px", narrowScreen: false,
+  const context = vm.createContext({ document, navigator: { connection }, localStorage: storage, innerHeight: 900, scrollY: 0, fontSize: "16px", narrowScreen: false,
     matchMedia: query => query.includes("reduced") ? media : forced,
     getComputedStyle: node => ({ fontSize: context.fontSize, display: node.hidden ? "none" : "block", visibility: "visible" }),
     IntersectionObserver: class { constructor(fn) { callback = fn; } observe() {} disconnect() {} },
@@ -176,6 +176,32 @@ test("the article-wide still preference works before the first player download",
   h.quietButton.events.click(); h.flush();
   assert.equal(h.quietButton["aria-pressed"], "false");
   assert.equal(h.scripts.length, 1);
+});
+
+test("stored Still controls the first pose, live changes in another tab, and a restored article", async () => {
+  const key = "portfolio:still-illustrations";
+  const values = new Map([[key, "1"]]);
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) };
+  const h = await harness({ globalControl: true, storage });
+  const quiet = () => h.quietButton["aria-pressed"];
+  assert.equal(quiet(), "true");
+  h.enter(h.stages[0]); h.flush(); assert.equal(h.scripts.length, 0);
+  values.set(key, "0"); h.events.get("storage")({ key: "unrelated" }); assert.equal(quiet(), "true");
+  h.events.get("storage")({ key }); assert.equal(quiet(), "false"); h.flush(); h.loaded();
+  assert.equal(h.mounts.length, 1);
+  values.set(key, "1"); h.events.get("storage")({ key }); assert.equal(quiet(), "true");
+  assert.equal(h.destroyed.length, 1);
+  values.clear(); h.events.get("storage")({ key: null }); assert.equal(quiet(), "false");
+  h.quietButton.events.click(); assert.equal(values.get(key), "1");
+  h.events.get("pagehide")(); values.set(key, "0"); h.events.get("pageshow")(); assert.equal(quiet(), "false");
+});
+
+test("a reader's in-page Still choice survives a history restore when storage rejects writes", async () => {
+  const h = await harness({ globalControl: true, storage: { getItem: () => null, setItem() { throw new Error("storage disabled"); } } });
+  h.quietButton.events.click();
+  h.events.get("pagehide")(); h.events.get("pageshow")(); h.enter(h.stages[0]); h.flush();
+  assert.equal(h.quietButton["aria-pressed"], "true");
+  assert.equal(h.scripts.length, 0);
 });
 
 test("mid-story shortcuts only appear when the article-wide still control can be used", async () => {

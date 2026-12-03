@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-css-tags -- This reading path works in the static export without hydration. */
 import { publicSources } from "../data/portfolio-v2";
+import { caseReaderRecords } from "../data/case-reader-records";
 import { pressAttributes, RoutePress } from "./RoutePress";
 
 export const ashCasePath = "/work/automated-security-helper/";
@@ -67,6 +68,7 @@ function ProjectRoute({ project }: { project: "A" | "B" }) {
 }
 
 export function AshCaseLead() {
+  const record = caseReaderRecords["automated-security-helper"];
   return <header id="story" className="ash-lead shell route-press-hero route-press-paired"
     data-ash-path="case" {...pressAttributes("automated-security-helper")}>
     <RoutePress id="automated-security-helper" />
@@ -74,9 +76,9 @@ export function AshCaseLead() {
       <nav className="section-code case-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work/">Projects</a></li><li aria-current="page">Automated Security Helper</li></ol></nav>
       <h1>Automated Security Helper</h1>
       <p className="ash-deck">I gave each project its own scan, then brought the results back together without losing which project they belonged to.</p>
-      <p>That distinction matters when a report says nothing was found. Did every planned check actually run?</p>
+      <p>{record.limit} <a href={publicSources.ashPr640.href}>PR #640 records missing checks</a>; <a href={publicSources.ashPr696.href}>PR #696 records the age of supported scanner data</a>.</p>
       <a className="ash-action" data-reader-next="essay" href={scanEssayPath}>Read the two-scan comparison</a>
-      <a className="ash-source" href={publicSources.ashPr462.href}>Inspect per-project execution in PR #462</a>
+      <a className="ash-source" href={publicSources[record.sourceId].href}>{record.label}</a>
     </div>
     <figure className="ash-plate ash-plate--case">
       <strong className="ash-plate__title">Two projects, one report</strong>

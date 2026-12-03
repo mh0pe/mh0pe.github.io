@@ -25,7 +25,7 @@ export default function FeaturedProjectStory() {
             <li key={work.sourceId}>
               <h4>{work.title}</h4>
               <p>{work.summary}</p>
-              <SourceLink sourceId={work.sourceId}>Read the change</SourceLink>
+              <SourceLink sourceId={work.sourceId}>{work.linkLabel}</SourceLink>
             </li>
           ))}
         </ul>

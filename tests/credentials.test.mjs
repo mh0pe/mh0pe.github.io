@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 import sharp from "sharp";
 
 const root = new URL("../", import.meta.url);
@@ -98,30 +99,39 @@ test("renders 25 source-linked credentials without lifecycle claims", async () =
       `${item.id} local art`,
     );
   }
-
-  for (const link of html.matchAll(/<a class="credential-card__verify"[^>]+>/g)) {
-    assert.match(link[0], /target="_blank"/);
-    assert.match(link[0], /rel="noopener"/);
-  }
-
-  for (const item of records) {
-    const escapedName = item.name.replaceAll("&", "&amp;");
-    assert.ok(
-      html.includes(`aria-label="Verify on Credly: ${escapedName}, opens in a new tab"`),
-      `${item.name} standalone verification label`,
-    );
-  }
 });
 
-test("credential verification names retain their visible label for voice control", async () => {
-  const html = await readFile(new URL("pages-dist/credentials/index.html", root), "utf8");
-  const links = [...html.matchAll(/<a class="credential-card__verify"[^>]*aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.equal(links.length, 25);
-  for (const [, name, body] of links) {
-    const visible = body.replace(/<span\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
-    assert.equal(visible, "Verify on Credly");
-    assert.ok(name.startsWith(visible + ": "), "The accessible name starts with the complete visible label");
-    assert.ok(name.endsWith(", opens in a new tab"));
+test("credential records name the issuer, label the exact badge, and precede their secondary IDs", async () => {
+  const [html, source] = await Promise.all([
+    readFile(new URL("pages-dist/credentials/index.html", root), "utf8"),
+    readFile(new URL("app/data/credentials.ts", root), "utf8"),
+  ]);
+  const document = htmlParser.parse(html);
+  const records = credentialRecords(source);
+  const catalog = document.querySelector("#credential-catalog");
+  const jump = document.querySelector('.route-intro a[href="#credential-catalog"]');
+  assert.ok(catalog && jump, "The hero jumps directly to the exported catalog without script");
+  assert.match(jump.text.replace(/\s+/g, " ").trim(), new RegExp(`Browse the ${records.length} credentials\\b`));
+  assert.equal(catalog.querySelectorAll(".credential-card").length, records.length);
+  for (const item of records) {
+    const card = catalog.querySelector(`#credential-${item.id}`);
+    assert.ok(card, item.name);
+    const links = card.querySelectorAll("a[href]");
+    assert.equal(links.length, 1, item.name + " has a single issuer record link");
+    const [link] = links;
+    const label = `View ${item.issuer} record`;
+    assert.equal(link.getAttribute("aria-label"), `${label}: ${item.name}, opens in a new tab`);
+    assert.equal(link.getAttribute("href"), `https://www.credly.com/badges/${item.id}/public_url`);
+    assert.equal(link.getAttribute("target"), "_blank");
+    assert.ok(link.getAttribute("rel")?.split(/\s+/).includes("noopener"));
+    assert.equal(link.querySelector('[aria-hidden="true"]')?.text.trim(), "↗");
+    assert.equal(link.text.replace("↗", "").replace(/\s+/g, " ").trim(), label);
+    const earned = card.querySelector("time");
+    assert.equal(earned?.getAttribute("datetime"), item.issuedDate);
+    assert.match(earned.text, /Earned/);
+    const id = card.querySelector("code");
+    assert.equal(id?.text, item.id, item.name + " retains its copyable record ID");
+    assert.ok(link.range[0] < id.range[0], "The named record precedes the raw ID");
   }
 });
 

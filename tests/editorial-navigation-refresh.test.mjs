@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
 const read = path => readFile(new URL("../pages-dist/" + path, import.meta.url), "utf8");
 
@@ -48,6 +49,6 @@ test("topic-specific browser titles keep the authored essay headline", async () 
   ]) {
     const html = await read("blog/" + slug + "/index.html");
     assert.ok(html.includes("<title>" + title + " | Madison Hope Steiner</title>"), slug);
-    assert.ok(html.includes("<h1>" + headline + "</h1>"), slug);
+    assert.deepEqual(htmlParser.parse(html).querySelectorAll("h1").map(node => node.text), [headline], slug);
   }
 });

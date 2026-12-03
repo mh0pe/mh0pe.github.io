@@ -19,7 +19,8 @@ export default function ModelsPage() {
       >
         <p className="model-reading-cue">Try comparing code changes instead of lines added. A large change can add many lines, but neither measure tells you what one model personally wrote.</p>
         <nav className="route-jump" aria-label="Model collaboration page sections">
-          <a href="#agent-collaboration">Open the chart and filters</a>
+          <a href="/models/?metric=commits#agent-collaboration">Start with code changes</a>
+          <a href="/models/#agent-collaboration">Start with lines added</a>
           <a href="/proof/">How to read the public work</a>
         </nav>
       </RouteIntro>

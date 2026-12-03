@@ -40,8 +40,11 @@ export default function AboutPage() {
         visual={<AboutPortrait />}
       >
         <p className="experience-first-scope"><strong>Amazon Web Services.</strong> Organizational scope includes cloud infrastructure, application security, and developer tools.</p>
-        <p>In my public work, I <a className="hope-text-link" href="/work/automated-security-helper/">helped keep project ownership visible in combined security reports</a>.</p>
-        <SourceLink sourceId="linkedinMadison">View on LinkedIn</SourceLink>
+        <p>In Automated Security Helper, I helped keep findings tied to their projects when several scans appeared in one report.</p>
+        <div className="experience-case-links">
+          <a className="hope-text-link" href="/work/automated-security-helper/">Read the Automated Security Helper case study</a>
+          <SourceLink sourceId="linkedinMadison">View on LinkedIn</SourceLink>
+        </div>
       </RouteIntro>
 
       <section className="route-section" id="impact" aria-labelledby="impact-title">

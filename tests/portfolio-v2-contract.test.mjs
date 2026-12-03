@@ -189,9 +189,10 @@ test("keeps the flagship and agent-system claims inside their exact evidence", (
   }
 
   assert.match(JSON.stringify(flagship), /nine participating end to end/i);
-  assert.match(agentSystems.responsibility, /^I have helped pioneer practical patterns/i);
-  assert.match(agentSystems.responsibility, /BASE, CARL, PAUL, and SEED/i);
-  assert.match(agentSystems.responsibility, /recoverable state, reviewed decisions/i);
+  assert.match(agentSystems.responsibility, /^I implemented session setup in CARL and native-plugin support in PAUL/i);
+  assert.match(agentSystems.responsibility, /in my public forks/i);
+  assert.match(agentSystems.responsibility, /My aim.*understand why a decision was made/i);
+  assert.doesNotMatch(JSON.stringify(agentSystems), /pioneer/i);
   assert.equal(agentSystems.repository, "BASE public fork");
   assert.doesNotMatch(agentSystems.proofState, /repositories/i);
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 import { tsImport } from "tsx/esm/api";
 import { isPageExport } from "../tools/export-catalog.mjs";
 
@@ -68,9 +69,12 @@ test("caption relationships reject nested, orphan, middle and duplicate captions
 
 test("every exported figure gives captions a valid figure relationship", async () => {
   for (const article of blogArticles) {
-    const result = captionRelationships(await read("pages-dist/blog/" + article.slug + "/index.html"));
-    const scanComparison = article.slug === "zero-findings" ? 1 : 0;
-    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + scanComparison, article.slug + " captions every chapter still and the separate explanatory scan comparison, not decorative page ink.");
+    const html = await read("pages-dist/blog/" + article.slug + "/index.html");
+    const result = captionRelationships(html), dom = htmlParser.parse(html);
+    const supplemental = dom.querySelectorAll("details:not([open]) figure.ash-plate--essay");
+    assert.ok(supplemental.length <= (article.slug === "zero-findings" ? 1 : 0));
+    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + 1 + supplemental.length,
+      article.slug + " captions its opening explainer, every chapter still and any optional scan detail.");
   }
   const collection = captionRelationships(await read("pages-dist/blog/index.html"));
   assert.equal(collection.captions.length, 2, "Both collection figure captions remain present.");
@@ -121,8 +125,8 @@ for (const article of blogArticles) {
     const direction = artFor(article.slug);
     const chapters = motionStories[article.slug].chapters;
     assert.equal((html.match(/data-story-stage=/g) ?? []).length, chapters.length);
-    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length, "chapter stills stay independent of the new edition cover");
-    assert.equal((html.match(/class="edition-cover__art"/g) ?? []).length, 1, "one authored cover per essay");
+    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length, "chapter stills stay independent of the opening explainer");
+    assert.equal((html.match(/\sdata-explainer-hero=/g) ?? []).length, 1, "one authored explainer per essay");
     for (const { moment } of chapters) assert.ok(html.includes(`data-story-stage="${moment}"`));
     assert.doesNotMatch(html, /data-story-stage="rail"/);
     assert.ok(html.includes(`data-art="${direction.family}"`));
@@ -138,7 +142,8 @@ for (const article of blogArticles) {
     assert.doesNotMatch(html, /<canvas|<video|<iframe|type="module"|vite-rsc|__next_f/);
     assert.doesNotMatch(html, /<details open=""/);
     const overview = html.indexOf('id="overview"');
-    assert.ok(overview > html.indexOf('class="edition-cover__art"') && html.indexOf('data-story-stage="opening"') > overview);
+    const hero = html.indexOf(" data-explainer-hero=");
+    assert.ok(hero >= 0 && hero < overview && overview < html.indexOf('data-story-stage="opening"'));
   });
 }
 

@@ -44,14 +44,8 @@ test("ships one responsive identity portrait with bounded local assets", async (
   assert.match(source, /fetchPriority="high"/);
   assert.match(source, /data-motion-once/);
   assert.match(source, /focusable="false"/);
-  assert.equal(
-    (
-      source.match(
-        /sizes="\(max-width: 25rem\) 8\.5rem, \(max-width: 29\.5rem\) 34vw, \(max-width: 48rem\) 10rem, \(max-width: 68rem\) 18rem, 22\.5rem"/g,
-      ) ?? []
-    ).length,
-    3,
-  );
+  assert.match(source, /const portraitSizes = "\(max-width: 48rem\) 4\.6rem, clamp\(4\.5rem, 7vw, 6\.5rem\)"/);
+  assert.equal((source.match(/sizes=\{portraitSizes\}/g) ?? []).length, 3);
   assert.doesNotMatch(source, /imgur\.com/i);
 
   const layout = await readFile(new URL("app/layout.tsx", root), "utf8");

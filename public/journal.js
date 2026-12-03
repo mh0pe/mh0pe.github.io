@@ -60,13 +60,24 @@
   const topicLinks = [...journal.querySelectorAll("[data-journal-topic]")];
   const resetLinks = [...journal.querySelectorAll("[data-journal-reset]")];
   const groups = [...journal.querySelectorAll("[data-journal-group]")];
+  const entriesByTopic = new Map(groups.map(group => [
+    group.dataset.journalGroup,
+    [...group.querySelectorAll("[data-journal-entry]")].map(node => ({ node, tags: JSON.parse(node.dataset.journalTags) })),
+  ]));
   const tagControl = journal.querySelector("[data-journal-tag]");
   const tagValues = new Set([...tagControl.options].map((option) => option.value));
   const topicValues = new Set(groups.map((group) => group.dataset.journalGroup));
   const status = journal.querySelector("[data-journal-status]");
   const empty = journal.querySelector("[data-journal-empty]");
+  const widen = empty.querySelector("[data-journal-widen]");
   let topic = "all";
   let tag = "";
+
+  function fragmentForTopic(id, focus) {
+    // A shared link must not point at a heading the selected focus will hide.
+    const matches = entriesByTopic.get(id)?.some(entry => !focus || entry.tags.includes(focus));
+    return matches ? "topic-" + id : "articles";
+  }
 
   function destination(nextTopic, nextTag, fragment) {
     const url = new URL(location.href);
@@ -82,24 +93,27 @@
     let count = 0;
     for (const group of groups) {
       let groupCount = 0;
-      for (const entry of group.querySelectorAll("[data-journal-entry]")) {
-        const tags = JSON.parse(entry.dataset.journalTags);
-        entry.hidden = (topic !== "all" && topic !== group.dataset.journalGroup) || (tag !== "" && !tags.includes(tag));
-        if (!entry.hidden) groupCount += 1;
+      for (const { node, tags } of entriesByTopic.get(group.dataset.journalGroup)) {
+        node.hidden = (topic !== "all" && topic !== group.dataset.journalGroup) || (tag !== "" && !tags.includes(tag));
+        if (!node.hidden) groupCount += 1;
       }
       group.hidden = groupCount === 0;
       count += groupCount;
     }
     for (const link of topicLinks) {
       const nextTopic = link.dataset.journalTopic;
-      link.setAttribute("href", destination(nextTopic, tag, nextTopic === "all" ? "articles" : "topic-" + nextTopic));
+      link.setAttribute("href", destination(nextTopic, tag, fragmentForTopic(nextTopic, tag)));
       if (link.dataset.journalTopic === topic) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
     for (const link of resetLinks) link.setAttribute("href", destination("all", "", "articles"));
+    widen?.setAttribute("href", destination(topic, "", fragmentForTopic(topic, "")));
     tagControl.value = tag;
     empty.hidden = count !== 0;
-    status.textContent = count + (count === 1 ? " essay" : " essays") + (tag ? " with a focus on " + tag.toLowerCase() : topic !== "all" ? " in " + topicLinks.find((link) => link.dataset.journalTopic === topic).textContent.toLowerCase() : " to explore");
+    const topicLabel = topic !== "all" && topicLinks.find(link => link.dataset.journalTopic === topic).textContent;
+    status.textContent = count + (count === 1 ? " essay" : " essays") +
+      (topicLabel ? " in " + topicLabel : "") + (tag ? " with a focus on " + tag : "") +
+      (!topicLabel && !tag ? " to explore" : "");
   }
 
   function readLocation() {
@@ -112,7 +126,8 @@
   }
 
   function writeLocation(fragment) {
-    history.pushState(null, "", destination(topic, tag, fragment));
+    const next = destination(topic, tag, fragment);
+    if (new URL(next, location.href).href !== location.href) history.pushState(history.state, "", next);
     filter();
   }
 
@@ -128,14 +143,23 @@
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       topic = link.dataset.journalTopic;
-      writeLocation(topic === "all" ? "articles" : "topic-" + topic);
-      const target = document.getElementById(topic === "all" ? "articles" : "topic-" + topic);
+      const fragment = fragmentForTopic(topic, tag);
+      writeLocation(fragment);
+      const target = empty.hidden ? document.getElementById(fragment) : empty;
       showResults(target);
     });
   }
   tagControl.addEventListener("change", () => {
     tag = tagControl.value;
     writeLocation("articles");
+  });
+  widen?.addEventListener("click", event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    tag = "";
+    const fragment = fragmentForTopic(topic, tag);
+    writeLocation(fragment);
+    showResults(document.getElementById(fragment));
   });
   for (const reset of resetLinks) {
     reset.addEventListener("click", (event) => {

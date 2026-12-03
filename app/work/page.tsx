@@ -3,6 +3,7 @@ import { RouteFrame, RouteIntro } from "../components/v2/RouteFrame";
 import ProjectLineageField from "../components/v3/ProjectLineageField";
 import { ContributionScene } from "../components/v3/LivingArchitecture";
 import { caseStudies } from "../data/portfolio-v2";
+import { caseReaderRecords } from "../data/case-reader-records";
 import { routeMetadata } from "../data/route-metadata";
 import { PublicEngineeringNotes } from "../components/v2/PublicEngineeringNotes";
 import { publicWorkbenchNotes } from "../data/recent-public-notes";
@@ -54,15 +55,17 @@ export default function WorkPage() {
                       <div><dt>Who it helps</dt><dd>{caseStudy.audience}</dd></div>
                       <div><dt>My role</dt><dd>{caseStudy.responsibility}</dd></div>
                     </dl>
+                    {caseStudy.id === "nix-windows" ? <p>{caseReaderRecords[caseStudy.id].establishes} {caseReaderRecords[caseStudy.id].limit}</p> : null}
                     <div className="work-index__actions">
                       <a className="button button--primary" href={`/work/${caseStudy.id}/`}>Read about {caseStudy.title}</a>
-                      <SourceLink sourceId={caseStudy.repositorySourceId}>View code for {caseStudy.title}</SourceLink>
+                      <SourceLink sourceId={caseReaderRecords[caseStudy.id].sourceId}>{caseReaderRecords[caseStudy.id].label}</SourceLink>
                     </div>
                   </div>
                   <div className="work-index__cover">
                     <ContributionScene kind={caseStudy.id === "automated-security-helper" ? "security" : caseStudy.id === "cloudformation-guard" ? "policy" : caseStudy.id === "nix-windows" ? "windows" : "continuity"} />
                     <details className="work-index__history">
                       <summary>Explore the contribution history</summary>
+                      <SourceLink sourceId={caseStudy.repositorySourceId}>View code for {caseStudy.title}</SourceLink>
                       <ProjectLineageField caseStudy={caseStudy} compact />
                     </details>
                   </div>

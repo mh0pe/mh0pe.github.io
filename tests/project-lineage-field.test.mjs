@@ -17,7 +17,7 @@ test("source records have readable destinations without invented source-flow geo
     for (const compact of [false, true]) {
       const html = render(caseStudy, { compact });
       assert.doesNotMatch(html, /<svg|<canvas|data-lineage-field|data-lineage-tooltip|Follow the thread/);
-      assert.match(html, /Explore the contributions/);
+      assert.match(html, /Other changes in this project/);
       assert.match(html, /On GitHub/);
       assert.equal((html.match(/data-source-kind="change"/g) ?? []).length, 2);
       for (const [link] of html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
@@ -30,6 +30,43 @@ test("source records have readable destinations without invented source-flow geo
       assert.equal((initiallyVisible.match(/Read the reviewed change/g) ?? []).length, 2);
     }
   }
+});
+
+test("historical records stay fixed when activity, dates and agent associations change", () => {
+  const expected = {
+    "automated-security-helper": [[717, "d85c6e4", "f77d0b0", "tests/snapshot/conftest.py"], [804, "c050843", "8f13dd8", "docs/content/concepts/glossary.md"]],
+    "cloudformation-guard": [[727, "40195e5", "40195e5", "guard/src/rules/functions/strings_tests.rs"], [720, "fe08940", "567c0d7", "guard/tests/test_command.rs"]],
+    "nix-windows": [[16347, "6632a08", "6632a08", "src/libstore/unix/build/unix-derivation-builder.cc"], [16449, "df1bf34", "d6384fb", "src/libutil/windows/file-descriptor.cc"]],
+    "agent-systems": [[1, "8d87c44", "8d87c44", ".github/workflows/plugin-install.yml"], [1, "7ec9d0f", "7ec9d0f", "commands/tasks/ideate.md"]],
+  };
+  for (const caseStudy of caseStudies) {
+    const graph = getContributionGraph(graphIds[caseStudy.id]);
+    const records = contributionRecords({ ...graph, nodes: [...graph.nodes].reverse().map(node => ({
+      ...node, weight: 0, date: null, agentId: null,
+    })) });
+    assert.equal(records.length, expected[caseStudy.id].length);
+    for (const [index, { change, commit, file }] of records.entries()) {
+      const [pr, sha, fileRev, path] = expected[caseStudy.id][index];
+      assert.ok(change.href.endsWith(`/pull/${pr}`));
+      assert.ok(commit.href.includes(`/commit/${sha}`));
+      assert.ok(file.href.includes(`/blob/${fileRev}`));
+      assert.ok(decodeURIComponent(file.href).endsWith(`/${path}`));
+    }
+  }
+});
+
+test("reversals and install checks are identified before opening implementation details", () => {
+  const visibleRows = id => [...render(caseStudies.find(study => study.id === id))
+    .matchAll(/<li\b[^>]*>([\s\S]*?)<details\b/g)].map(([, row]) => row);
+  const guard = visibleRows("cloudformation-guard");
+  for (const [index, number] of [727, 720].entries()) {
+    assert.match(guard[index], new RegExp(`Historical reversal within PR #${number}:`));
+    assert.doesNotMatch(guard[index], /reverted PR|released (?:fix|change)/i);
+  }
+  const agent = visibleRows("agent-systems");
+  assert.match(agent[0], /does not test whether a handoff preserves context/);
+  assert.match(agent[1], /covers installation, not the contents of a handoff/);
+  assert.equal((render(caseStudies.find(study => study.id === "agent-systems")).match(/<small>Install check<\/small>/g) ?? []).length, 2);
 });
 
 test("every displayed link retains an exact existing public record", () => {

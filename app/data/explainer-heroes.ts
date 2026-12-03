@@ -1,0 +1,70 @@
+import type { MotionStory } from "./article-motion";
+
+/** Opening diagrams describe a single example, not a second summary of every section. */
+export const explainerHeroes = {
+  "workspace-security": {
+    title: "An address that survives the merge",
+    description: "In this example, the finding comes from the application. The shared report keeps both the project name and its local path, src/api.py.",
+    alt: "Three neighboring project territories. A diamond in Application follows a line to the same diamond beside Application / src/api.py in the combined report.",
+  },
+  "one-definition-many-agent-tools": {
+    title: "One definition, fifteen wrappers",
+    description: "Every wrapper carries the same diamond: the shared guidance. Rules files, skill directories and plugins still need to be checked against the tools that receive them.",
+    alt: "Fifteen file, directory and plugin shapes surround one central definition. Their silhouettes differ; each contains the same diamond mark. The symbols illustrate formats, not a count by format.",
+  },
+  "reproducible-security-checks": {
+    title: "One fixed input, one moving input",
+    description: "Two runs can use the very same pinned scanner. Refresh its vulnerability database between runs and the result may change.",
+    alt: "A single hash pin spans two runs. Two separate database stacks, labeled Earlier and Refreshed, connect to that same pin. Only the database changes in this example.",
+  },
+  "security-feedback-where-you-work": {
+    title: "From the report to line 42",
+    description: "The editor reads ASH’s report and locates its finding. In this illustration, the address src/api.py:42 is the same in both places; the editor hasn’t run a second scanner.",
+    alt: "A finding in a SARIF report points to the numbered line 42 in the file src/api.py. The same diamond marks the record and the line in the editor.",
+  },
+  "handoffs-that-carry-the-work": {
+    title: "Send the reason with the decision",
+    description: "“Keep the fallback” is useful to the next session because older inputs still exist. This example carries that reason and a concrete next check across the break.",
+    alt: "Across a fold between the earlier and next session, three lines remain paired: Decision with Keep the fallback, Reason with Older inputs still exist, and Next step with Check an older input.",
+  },
+  "integrity-bound-yarn-pnp-for-bazel": {
+    title: "Same bytes, different mode",
+    description: "A file can have the expected contents and still be the wrong input. Here only the executable bit changes: the second specimen no longer matches and must not load.",
+    alt: "Two file specimens have matching bytes. One has the expected executable mode, the other does not. With the other checks satisfied, only the first may cross the loading boundary.",
+  },
+  "typed-svg-dom": {
+    title: "A radius that stays attached",
+    description: "Change the radius attribute from 12 to 24 and the same live SVG value reflects 24. The circles illustrate that relationship in the document model, not a browser rendering result.",
+    alt: "An SVG circle’s radius attribute changes from 12 to 24. A retained typed value reflects the new radius without having to fetch a new value object.",
+  },
+  "aws-labs-mcp": {
+    title: "Choose what to extract",
+    description: "Inspecting a document’s images doesn’t write them to disk. Here one image is selected for output; the others stay in the document.",
+    alt: "A document contact sheet contains three images. A selected leaf image is traced to its single output file; the unselected images are not written.",
+  },
+  "cloud-runtime": {
+    title: "Show the loop. Leave its size unknown.",
+    description: "The change preview can name an added CloudFormation loop even when its collection hasn’t resolved. It describes the template change, not a deployment or a resource count.",
+    alt: "An Fn::ForEach loop passes from a template into the diff as an addition. A question mark stays with the unresolved collection; the preview does not expand it into an invented number of resources.",
+  },
+  "zero-findings": {
+    title: "What the zero leaves out",
+    description: "Both illustrative scans reported zero findings. Review A within scope: all three checks ran. Investigate or rerun B: only two ran, and its dependency data was past its age limit. Neither zero approves a release.",
+    alt: "Two example receipts both show zero findings. Scan A: three of three checks ran using current data. Scan B: two of three checks ran, infrastructure did not run, and a completed dependency check used stale data.",
+  },
+  "slowest-shard": {
+    title: "Follow the last worker",
+    description: "Each letter is one test; its width is estimated duration. Assigning long tests first to the least-loaded worker shortens the longest lane in this example without dropping a test.",
+    alt: "The same nine lettered test blocks are first grouped by name, then reassigned across three workers. Every block keeps its width. The new finish line is closer to the start; this is not a measured speedup.",
+  },
+  "support-is-a-matrix": {
+    title: "The chip changes the answer",
+    description: "Even with the newer SDK and camera enabled, the CSI check depends on the chip. A passing build applies to the combination tested; it isn’t a test of the physical camera.",
+    alt: "Three illustrative build rows compare SDK, camera setting and chip CSI capability. Only the newer SDK row with camera enabled and a CSI-capable chip includes the CSI check.",
+  },
+  "where-the-proof-stops": {
+    title: "The bracket stops before native code",
+    description: "Under the theorem’s assumptions, a successful source run has a target run with the same value and final modeled heap. That comparison does not reach the native executable.",
+    alt: "A bracket binds the modeled LCNF and LNIR runs by their value and final heap. A separate native code chip sits beyond the bracket, outside the proof.",
+  },
+} satisfies Record<MotionStory, { title: string; description: string; alt: string }>;

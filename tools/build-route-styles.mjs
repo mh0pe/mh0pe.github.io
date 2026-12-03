@@ -9,7 +9,7 @@ import { compactStylesheet, sharedStylesheets } from "./export-stylesheets.mjs";
 // Whole component families, not first-viewport coverage. Stateful variants stay
 // included even when a filter, disclosure or motion control has not opened yet.
 const sharedFamilies = [
-  "hope-brand", "hope-button", "hope-text-link", "shell", "visually-hidden", "skip-link", "anchor-alias",
+  "hope-brand", "hope-text-link", "shell", "visually-hidden", "skip-link", "anchor-alias",
   "site-", "primary-nav", "mobile-nav", "theme-", "section", "route-", "press-",
   "button-row", "text-action", "micro-label", "is-", "has-", "js-",
 ];
@@ -17,12 +17,12 @@ export const routeFamilies = {
   home: [...sharedFamilies, "ash-", "landing-", "opening-proof", "architecture-", "atlas-mark", "contribution-scene", "lineage-", "source-", "article-art"],
   models: [...sharedFamilies, "proof-models", "model-reading-cue", "attribution-"],
   method: [...sharedFamilies, "philosophy-", "method-", "motion-film"],
-  blog: [...sharedFamilies, "ash-", "edition-", "journal", "article-", "story-reading-cue"],
+  blog: [...sharedFamilies, "ash-", "edition-", "explainer-", "journal", "article-", "story-reading-cue"],
   credentials: [...sharedFamilies, "credential-"],
   work: [...sharedFamilies, "button", "work-", "contribution-scene", "lineage-", "source-", "status-stamp"],
   "case-study": [...sharedFamilies, "ash-", "case-", "work-notes", "atlas-mark", "contribution-scene", "claim-ledger", "lineage-", "source-", "status-stamp"],
   proof: [...sharedFamilies, "proof-", "source-", "vocabulary-"],
-  about: [...sharedFamilies, "about-", "experience-first-scope", "career-ledger", "case-close__grid", "source-"],
+  about: [...sharedFamilies, "about-", "experience-", "career-ledger", "case-close__grid", "source-"],
   capabilities: [...sharedFamilies, "capability-", "atlas-", "source-"],
   decisions: [...sharedFamilies, "decision-pages", "source-"],
 };

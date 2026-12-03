@@ -5,7 +5,7 @@ import { routeMetadata } from "../../data/route-metadata";
 export const metadata = routeMetadata(
   "/work/agent-systems/",
   "Organizational agent systems",
-  "How Madison Hope Steiner helps pioneer subagents, coordinated agent teams, durable decisions, and organizations that improve their own operating playbooks.",
+  "Madison Hope Steiner’s contributions to the public CARL and PAUL forks: automatic configuration at plugin startup and portable native-plugin support.",
 );
 
 export default function Page() {

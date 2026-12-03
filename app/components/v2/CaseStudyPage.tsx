@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native links keep the static case-study export useful without hydration. */
 import { caseStudies, publicSources, type CaseStudy } from "../../data/portfolio-v2";
+import { caseReaderRecords } from "../../data/case-reader-records";
 import ProjectLineageField from "../v3/ProjectLineageField";
 import { SourceLink, StatusStamp } from "./Evidence";
 import { RouteFrame } from "./RouteFrame";
@@ -13,13 +14,6 @@ import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 import { articleBySlug, articlePath } from "../../data/blog";
 import { AshCaseLead, ReaderStyles, scanEssayPath } from "../AshReaderPath";
 import { pressAttributes, RoutePress } from "../RoutePress";
-
-const caseDecisions = {
-  "automated-security-helper": ["Keep the evidence attached to the result, so a combined report still tells you what ran and what it missed.", "ashPr640", "Review how the report records scan coverage"],
-  "cloudformation-guard": ["Keep the verdict tied to the rule that produced it, so a rendered result does not change the meaning of the check.", "guardPr717", "Review the verdict-reporting change"],
-  "nix-windows": ["Build and review Windows support in independently testable steps instead of treating platform parity as a single switch.", "nixPr16347", "Review the minimal Windows derivation builder"],
-  "agent-systems": ["Keep the reason for the decision next to the working state, so a handoff does not depend on replaying the conversation.", "carlDecisions", "See how CARL records and recalls decisions"],
-} as const;
 
 const diagramTakeaways = {
   "automated-security-helper": "Follow a finding from the application project into the combined report. The infrastructure check in another project can still be incomplete.",
@@ -43,7 +37,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
   const previous = caseStudies[(caseIndex - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(caseIndex + 1) % caseStudies.length];
   const engineeringNotes = caseStudy.id === "automated-security-helper" ? ashEngineeringNotes : [];
-  const [choice, choiceSource, choiceLabel] = caseDecisions[caseStudy.id];
+  const record = caseReaderRecords[caseStudy.id];
   const essaySlugs = caseStudy.id === "automated-security-helper" ? ["zero-findings", "security-feedback-where-you-work"]
     : caseStudy.id === "agent-systems" ? ["handoffs-that-carry-the-work"] : [];
   const essays = essaySlugs.map((slug) => {
@@ -94,12 +88,23 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               {caseStudy.id !== "automated-security-helper" && <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>}
               {caseStudy.id === "automated-security-helper" ? <h2 className="case-hero__plain">{caseStudy.cardHeadline}</h2> : <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>}
               <p className="case-hero__result">{caseStudy.operatingResult}</p>
-              <div className="case-choice">
-                <p><strong>My decision.</strong> {choice}</p>
-                <SourceLink sourceId={choiceSource}>{choiceLabel}</SourceLink>
+              <div className="case-choice" data-case-record={record.sourceId} id={caseStudy.id === "nix-windows" ? "windows-build-scope" : undefined}>
+                <p><strong>My decision.</strong> {record.decision}</p>
+                <p>{record.establishes} {record.limit}</p>
+                <SourceLink sourceId={record.sourceId}>{record.label}</SourceLink>
+                {caseStudy.id === "automated-security-helper" ? <SourceLink sourceId="ashPr640">Inspect missing checks in ASH PR #640</SourceLink> : null}
+                {caseStudy.id === "cloudformation-guard" ? <SourceLink sourceId="guardRelease321">Find the verdict fix in the Guard 3.2.1 release</SourceLink> : null}
+                {caseStudy.id === "nix-windows" ? <>
+                  <SourceLink sourceId="nixRecursiveImplementation">Inspect recursive builds in the public fork</SourceLink>
+                  <a className="hope-text-link" href="#windows-build-scope">Link to this passage</a>
+                </> : null}
+                {caseStudy.id === "agent-systems" ? <>
+                  <p>In my PAUL fork, I also added native-plugin support so the planning tools could be installed across coding environments.</p>
+                  <SourceLink sourceId="paulPr1">Inspect native-plugin support in PAUL PR #1</SourceLink>
+                </> : null}
                 {essays[0] ? <a className="hope-text-link" href={articlePath(essays[0])}>{essays[0].title}</a> : null}
               </div>
-              <div className="case-hero__code"><SourceLink sourceId={caseStudy.repositorySourceId}>View the working code<span className="visually-hidden">: {caseStudy.repository}</span></SourceLink></div>
+              <div className="case-hero__code"><SourceLink sourceId={caseStudy.repositorySourceId}>{publicSources[caseStudy.repositorySourceId].label}</SourceLink></div>
               <dl className="case-hero__facts">
                 <div>
                   <dt>Who this helps</dt>
@@ -118,7 +123,10 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                   <dd>{caseStudy.period}</dd>
                 </div>
               </dl>
-              <ProjectLineageField caseStudy={caseStudy} />
+              <details className="case-history">
+                <summary>Other changes in this project</summary>
+                <ProjectLineageField caseStudy={caseStudy} />
+              </details>
             </div>
           </div>
         </ContextElement>

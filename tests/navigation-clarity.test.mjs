@@ -106,7 +106,7 @@ test("home projects expose story and code after the contribution, outside disclo
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const visible = project.slice(0, project.indexOf('<details className="landing-details"'));
   assert.match(visible, /Read the project story/);
-  assert.match(visible, /<SourceLink sourceId=\{[^}]*"ashPr331"[^}]*\}>Read \{project\.id === "agent-systems" \? "the proposed change" : "a reviewed change"\}/);
+  assert.match(visible, /<SourceLink sourceId=\{caseReaderRecords\[project\.id\]\.sourceId\}>\{caseReaderRecords\[project\.id\]\.label\}/);
   assert.match(home, /configurations for 15 AI coding tools/);
   assert.match(home, /native Windows builds in Nix/);
 });

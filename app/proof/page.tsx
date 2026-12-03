@@ -57,7 +57,7 @@ export default function ProofPage() {
               <span>03</span><h3>Clearer results from policy checks.</h3>
               <p>CloudFormation Guard contributions align reported results with evaluated rules so teams can act on the outcome.</p>
               <a className="hope-text-link" href="/work/cloudformation-guard/">Read the Guard case study</a>
-              <SourceLink sourceId="guardPr717">Read the policy-result review</SourceLink>
+              <SourceLink sourceId="guardPr717">Inspect verdict reporting in Guard PR #717</SourceLink>
               <SourceLink sourceId="guardRelease321">Explore the Guard release</SourceLink>
             </article>
             <article>

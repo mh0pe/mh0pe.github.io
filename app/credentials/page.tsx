@@ -29,7 +29,7 @@ function LearningOverview() {
       </div>
       <ol className="credential-learning__areas">
         {credentialCategories.map((category, index) => (
-          <li key={category.id}><span aria-hidden="true">0{index + 1}</span><a href={`#${category.id}`}>{category.label} <Arrow /></a></li>
+          <li key={category.id}><span aria-hidden="true">0{index + 1}</span><a href={`#${category.id}`}>{category.label} <span aria-hidden="true">↓</span></a></li>
         ))}
       </ol>
     </div>
@@ -44,8 +44,12 @@ export default function CredentialsPage() {
         pressId="credentials"
         code={`Credentials / ${publicCredentials.length} earned`}
         title="Learning is part of the architecture."
-        summary="Browse the credentials I’ve earned and open each issuer’s record to see what it covered."
-      />
+        summary="The earned dates and issuer records show what I studied across security, cloud architecture, AI, and infrastructure."
+      >
+        <nav className="route-jump" aria-label="Credential catalog">
+          <a href="#credential-catalog">Browse the {publicCredentials.length} credentials</a>
+        </nav>
+      </RouteIntro>
 
       <section className="route-section credential-overview" aria-labelledby="credential-overview-title">
         <div className="shell">
@@ -53,16 +57,13 @@ export default function CredentialsPage() {
         </div>
       </section>
 
-      <section className="route-section route-section--paper credential-catalog" aria-labelledby="credential-catalog-title">
+      <section className="route-section route-section--paper credential-catalog" id="credential-catalog" aria-labelledby="credential-catalog-title">
         <div className="shell">
           <div className="section-heading">
             <p className="section-code">02 / Credentials earned</p>
             <div>
-              <h2 id="credential-catalog-title">Every credential links directly to Credly.</h2>
-              <p>
-                Each credential below includes its issuing organization, earned date,
-                and full Credly record ID for direct verification.
-              </p>
+              <h2 id="credential-catalog-title">Credentials by discipline.</h2>
+              <p>Each link opens the issuer’s record on Credly. Dates show when I earned the credential.</p>
             </div>
           </div>
 
@@ -95,20 +96,19 @@ export default function CredentialsPage() {
                           <time className="credential-card__date" dateTime={item.issuedDate}>Earned {item.issued}</time>
                           <h4 className="credential-card__title">{item.name}</h4>
                           <span className="credential-card__type">{credentialKind(item.name)}</span>
-                          <span className="credential-card__issuer">{item.issuer}</span>
-                          <span className="credential-card__record">
-                            <span>Credly record ID</span>
-                            <code>{item.id}</code>
-                          </span>
                           <a
                             className="credential-card__verify"
                             href={item.href}
                             target="_blank"
                             rel="noopener"
-                            aria-label={`Verify on Credly: ${item.name}, opens in a new tab`}
+                            aria-label={`View ${item.issuer} record: ${item.name}, opens in a new tab`}
                           >
-                            Verify on Credly <Arrow />
+                            View {item.issuer} record <Arrow />
                           </a>
+                          <span className="credential-card__record">
+                            <span>Credly record ID</span>
+                            <code>{item.id}</code>
+                          </span>
                         </div>
                       </article>
                     </li>

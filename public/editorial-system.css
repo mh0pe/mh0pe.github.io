@@ -271,11 +271,11 @@ html[data-theme="dark"] .hope-brand {
   background: var(--edition-surface-soft);
   border-radius: var(--edition-cover-radius);
 }
-.work-index__history {
+.work-index__history, .case-history {
   margin-top: 1.5rem;
   border-top: 1px solid var(--edition-line);
 }
-.work-index__history > summary {
+.work-index__history > summary, .case-history > summary {
   display: list-item;
   cursor: pointer;
   padding-block: 1rem;

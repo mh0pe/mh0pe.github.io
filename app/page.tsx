@@ -20,6 +20,7 @@ import { articleDates, formatDay } from "./data/article-dates";
 import { articleLinkedInThreads, linkedinPieces } from "./data/linkedin-writing";
 import { ArtDrawing } from "./components/blog/EditorialArt";
 import { artFor, artStyle } from "./data/article-art";
+import { caseReaderRecords } from "./data/case-reader-records";
 import {
   agentSystemsCaseStudy,
   automatedSecurityHelperFlagship,
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
 
 const stories = [
   { project: automatedSecurityHelperFlagship, kind: "security", title: "One report, with every finding in context.", description: "I helped bring security checks across multiple projects into one report without losing where each finding came from.", layer: "Security & delivery" },
-  { project: cloudFormationGuardCaseStudy, kind: "policy", title: "A result you can act on.", description: "Keep the meaning of a policy intact, from the rule a person writes to the result they receive.", layer: "Developer tools" },
-  { project: nixWindowsCaseStudy, kind: "windows", title: "Open another place to build.", description: "Bring the shared Nix build system to Windows, with native execution and builds that can invoke further work.", layer: "Infrastructure" },
-  { project: agentSystemsCaseStudy, kind: "continuity", title: "Let the next session pick up the work.", description: "Carry decisions, working context, and recoverable state across the tools an agent team uses.", layer: "AI workflows" },
+  { project: cloudFormationGuardCaseStudy, kind: "policy", title: "A result you can act on.", description: cloudFormationGuardCaseStudy.operatingResult, layer: "Developer tools" },
+  { project: nixWindowsCaseStudy, kind: "windows", title: "Open another place to build.", description: "Nix merged my minimal Windows builder. The wider runtime, including builds that start other builds, is in my public fork.", layer: "Infrastructure" },
+  { project: agentSystemsCaseStudy, kind: "continuity", title: "Let the next session pick up the work.", description: caseReaderRecords["agent-systems"].decision, layer: "AI workflows" },
 ] as const;
 
 const legacyWritingEntries = legacyEntryPoints.filter((entry) => entry.kind === "article").map((entry) => ({
@@ -73,7 +74,7 @@ export default function HomePage() {
             <h1 id="home-title">I made missing checks <em>visible.</em></h1>
             <p className="ash-deck">I changed Automated Security Helper to flag checks that never ran, and to tell an operator when supported scanner data is too old.</p>
             <a className="ash-action" data-reader-next="case" href={ashCasePath}>Read the Automated Security Helper case study</a>
-            <a className="ash-source" href="#work">Explore selected work</a>
+            <a className="ash-source" href="#work">Explore selected work in security, infrastructure and AI</a>
             <p className="ash-signature">Bringing <em>Hope</em> to distributed systems.</p>
           </div>
           <ScanPair />
@@ -103,7 +104,7 @@ export default function HomePage() {
                   <span className="landing-project__layer"><AtlasMark mark={architectureAreas.find(area => area.kind === kind)!.mark} />{layer}</span>
                   <div className="landing-project__actions">
                     {index !== 0 ? <a className="landing-link" href={`/work/${project.id}/`}>Read the project story<span className="visually-hidden">: {project.title}</span></a> : null}
-                    <SourceLink sourceId={project.id === "automated-security-helper" ? "ashPr331" : project.id === "cloudformation-guard" ? "guardPr717" : project.id === "nix-windows" ? "nixPr16347" : "basePr2"}>Read {project.id === "agent-systems" ? "the proposed change" : "a reviewed change"}<span className="visually-hidden">: {project.title}</span></SourceLink>
+                    <SourceLink sourceId={caseReaderRecords[project.id].sourceId}>{caseReaderRecords[project.id].label}</SourceLink>
                   </div>
                 </div>
                 <div className="landing-project__depth">
@@ -114,11 +115,12 @@ export default function HomePage() {
                         <>
                           <h4>One definition, fifteen coding tools.</h4>
                           <p>A shared definition becomes the configuration each tool needs, so teams can carry the same guidance across working environments.</p>
+                          <SourceLink sourceId="ashPr331">Integrations for 15 coding tools: ASH PR #331</SourceLink>
                           <ContributionScene kind="guidance" />
                           <section className="landing-recent" aria-label="Recent contributions to Automated Security Helper">
                             <h4>Recent work</h4>
                             <ul>{automatedSecurityHelperFlagship.recentWork.map((work) => (
-                              <li key={work.sourceId}><h5>{work.title}</h5><p>{work.summary}</p><SourceLink sourceId={work.sourceId}>Read the change</SourceLink></li>
+                              <li key={work.sourceId}><h5>{work.title}</h5><p>{work.summary}</p><SourceLink sourceId={work.sourceId}>{work.linkLabel}</SourceLink></li>
                             ))}</ul>
                           </section>
                         </>

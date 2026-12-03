@@ -137,7 +137,7 @@ test("review fixes preserve one-step source access and a bounded decorative laye
     assert.ok(story.indexOf("<h3") < story.indexOf("<figure"));
     assert.match(story, /class="source-records__details" open=""/);
     assert.match(story, /Read the reviewed change/);
-    const proofLink = story.match(/Read (?:a reviewed change|the proposed change)/);
+    const proofLink = story.match(/<a\b[^>]*data-proof-kind="pull-request"[^>]*>/);
     assert.ok(proofLink);
     assert.ok(story.indexOf("Read the project story") < story.indexOf("<details"), "the story is visible without opening a disclosure");
     assert.ok(proofLink.index < story.indexOf("<details"), "the exact change is visible without opening a disclosure");

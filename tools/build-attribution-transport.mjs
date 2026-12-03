@@ -37,16 +37,22 @@ export function buildAttributionTransport(canonicalBytes, basisBytes) {
   assert.ok(archive.length <= 4096 && archive.reduce((sum, row) => sum + row.bytes, 0) <= 64 * 1024 * 1024);
   const evidence = attributionEvidence(data, DEFAULT_ATTRIBUTION_FILTERS);
   const basisBySha = new Map(data.commits.map((row, index) => [row.sha, basis.basis[index]]));
+  const seedEvidence = commits => {
+    const sample = commits.slice(0, 15);
+    return { commits: sample, basis: sample.map(row => basisBySha.get(row.sha)).join('') };
+  };
   const seed = {
     schemaVersion: 1, canonicalSha256, basisSha256: hash(basisBytes), basisCodesSha256: hash(basis.basis), shaOrderSha256,
     expandedSha256: hash(JSON.stringify(data)), totalRows: data.commits.length,
     catalog, archive, repositories: attributionRepositories(data), models: attributionModels(data),
     defaultView: {
-      rows: aggregateAttribution(data, DEFAULT_ATTRIBUTION_FILTERS).filter(row => row.value > 0),
+      rows: aggregateAttribution(data, DEFAULT_ATTRIBUTION_FILTERS, basisBySha),
       evidenceCount: evidence.length,
       repositoryCount: new Set(evidence.flatMap(row => row.repositories)).size,
-      commits: evidence.slice(0, 15), basis: evidence.slice(0, 15).map(row => basisBySha.get(row.sha)).join(''),
+      ...seedEvidence(evidence),
     },
+    // Counts and source splits are in the same complete rows; only the evidence order differs.
+    changesView: seedEvidence(attributionEvidence(data, { ...DEFAULT_ATTRIBUTION_FILTERS, metric: 'commits' })),
   };
   const seedBytes = encode(seed);
   assert.ok(seedBytes.length <= 48 * 1024, 'Initial attribution raw budget exceeded');

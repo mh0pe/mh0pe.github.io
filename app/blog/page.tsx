@@ -108,7 +108,9 @@ export default function BlogPage() {
           ))}
           <div className="journal-empty" data-journal-empty hidden>
             <h3 tabIndex={-1} data-journal-result-heading>Try a wider view.</h3>
-            <p>No essay matches both of those choices. Clear the focus area or browse all writing.</p>
+            <p>No essay matches this topic and focus area together.</p>
+            <a href="#articles" data-journal-widen>Keep this topic and remove the focus area</a>
+            {" · "}
             <a href="#articles" data-journal-reset="empty">Show all writing</a>
           </div>
         </section>

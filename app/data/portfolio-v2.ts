@@ -304,12 +304,12 @@ export const publicSources = {
     href: "https://github.com/aws-cloudformation/cloudformation-guard/pull/717",
   },
   guardPr720: {
-    label: "CloudFormation Guard #720, four-valued outcomes",
+    label: "Guard #720, historical review of four-valued outcomes",
     kind: "pull-request",
     href: "https://github.com/aws-cloudformation/cloudformation-guard/pull/720",
   },
   guardPr727: {
-    label: "CloudFormation Guard #727, query and reporter integrity",
+    label: "Guard #727, historical review of query and reporter behavior",
     kind: "pull-request",
     href: "https://github.com/aws-cloudformation/cloudformation-guard/pull/727",
   },
@@ -1336,6 +1336,7 @@ export interface CaseStudy {
     readonly title: string;
     readonly summary: string;
     readonly sourceId: PublicSourceId;
+    readonly linkLabel: string;
   }[];
   readonly claims: readonly EvidenceClaim[];
   readonly stages: AuditableLoadPathStages;
@@ -1368,16 +1369,19 @@ export const automatedSecurityHelperFlagship = {
       title: "Know which image was scanned.",
       summary: "An image scan now carries the identity of the image it inspected, separate from the source directory and the tag someone submitted.",
       sourceId: "ashPr1190",
+      linkLabel: "Image identity: PR #1190",
     },
     {
       title: "Distinguish a missing finding from a fix.",
       summary: "When the scanner did not evaluate the next run, the history can say it did not observe the finding instead of claiming it went away.",
       sourceId: "ashPr1150",
+      linkLabel: "Finding history: PR #1150",
     },
     {
       title: "Give performance a fair comparison.",
       summary: "CI times the current change, its parent, and the latest release on the same runner with the same fixtures.",
       sourceId: "ashPr1138",
+      linkLabel: "Benchmark comparison: PR #1138",
     },
   ],
   claims: [
@@ -1794,7 +1798,7 @@ export const cloudFormationGuardCaseStudy = {
   proofState:
     "Guard 3.2.1 corrected verdict reporting. Guard 3.2.2 preserves surrounding text during replacements and pairs rules with their intended tests.",
   operatingResult:
-    "Policy verdicts keep their intended meaning from evaluation through reporting, testing, and published rule packs.",
+    "I corrected cases where Guard could hide a rejection between evaluating a rule and reporting the result. That fix shipped in Guard 3.2.1.",
   responsibility:
     "I traced policy errors across evaluation and reporting, corrected the semantics, and added regression coverage for the full verdict path.",
   contributionSummary: "Policy evaluation and reporting corrections, with regression tests across the full result path.",
@@ -1820,7 +1824,7 @@ export const cloudFormationGuardCaseStudy = {
       state: "Open",
       availability: "Available in linked public pull-request branches.",
       adoption:
-        "Guard #747 and #748 carry focused implementations. Earlier reviews #720 and #727 and Rules Registry #287 document the wider program.",
+        "Guard #747 and #748 carry focused implementations. The earlier reviews #720 and #727 include reversals of individual changes; the review histories do not establish what shipped. Rules Registry #287 covers assembled rule packs.",
       maturity: "Executable implementations with targeted fixtures and regression tests.",
       sourceIds: ["guardPr747", "guardPr748", "guardPr720", "guardPr727", "guardRulesPr287"],
       observedAt: "2026-11-21",
@@ -1876,10 +1880,10 @@ export const cloudFormationGuardCaseStudy = {
       index: "04",
       title: "Strengthen the full verdict path.",
       body:
-        "The released correction restores verdict and diagnostic integrity where evaluator and reporter behavior could hide a rejection. The wider implementation adds an explicit value for nothing-to-compare cases, hardens filter and capture behavior, keeps reporter failures from obscuring results, and checks duplicate rules in the assembled registry artifact.",
+        "Guard #717 corrected evaluator and reporter defects and shipped in 3.2.1. Two separate reviews explored how to handle empty comparisons (#720) and how to report query results (#727). Each review includes commits that reverse an individual edit. For released behavior, follow the release notes.",
       points: [
         "Repair wrong-pass and missing-diagnostic behavior at the root semantic layer.",
-        "Add four-valued outcomes for empty and absent comparisons.",
+        "Inspect the proposed fourth outcome for empty and absent comparisons in the #720 review history.",
         "Exercise published rule packs after assembly to catch duplicate declarations.",
         "Treat ranges inside lists as range membership and keep non-finite number comparisons consistent.",
         "Preserve unmatched text during replacements and pair each test with the most specific policy filename.",
@@ -2060,16 +2064,16 @@ export const agentSystemsCaseStudy = {
   period: "Public contribution activity · 2026",
   cardHeadline: "Agent teams that carry context forward.",
   plainResult:
-    "Agent teams can remember reviewed decisions, recover interrupted work, and hand delivery across tools without losing context.",
+    "I added automatic configuration at plugin startup in my CARL fork and portable native-plugin support in my PAUL fork.",
   audience:
     "Engineering organizations building durable workflows around coding agents and coordinated agent teams.",
   proofState:
     "The connected systems are available as working implementations across the linked public projects.",
   operatingResult:
-    "Agent teams can retain reviewed decisions, recover delivery state, coordinate plans, and hand work across coding tools without losing context.",
+    "In my CARL fork, I made plugin sessions start with the configuration their hooks need.",
   responsibility:
-    "I have helped pioneer practical patterns for subagents, coordinated agent teams, and organizations that improve their own operating playbooks. In BASE, CARL, PAUL, and SEED, those ideas become recoverable state, reviewed decisions, portable configuration, and reliable cross-tool handoff.",
-  contributionSummary: "Recoverable context, reviewed decisions, and portable handoffs for coordinated agent teams.",
+    "I implemented session setup in CARL and native-plugin support in PAUL. These changes are in my public forks. My aim across these projects is for the next person or agent to recover the work and understand why a decision was made.",
+  contributionSummary: "Configuration at CARL session startup and native-plugin support in PAUL, implemented in my public forks.",
   summary:
     "A portable operating layer that helps agent teams remember decisions, coordinate work, and improve their own methods.",
   claims: [
@@ -2126,8 +2130,8 @@ export const agentSystemsCaseStudy = {
       index: "03",
       title: "Give memory, policy, planning, and delivery separate contracts.",
       body:
-        "BASE handles session memory and reviewed learning. CARL recalls relevant decisions and operating rules. PAUL manages planning and subagent policy. SEED carries typed handoff into delivery. The components interoperate, but their separation keeps memory, policy, planning, and execution from collapsing into one opaque agent loop.",
-      sourceIds: ["baseRepository", "carlRepository", "paulRepository", "seedRepository"],
+        "I want the reason for a decision to travel with the work, without turning every observation into a rule. The projects have different jobs: BASE handles session memory and reviewed learning. CARL recalls relevant decisions. PAUL manages planning and subagent policy. SEED carries the resulting handoff into delivery.",
+      sourceIds: ["carlDecisions", "baseRepository", "carlRepository", "paulRepository", "seedRepository"],
       claimIds: ["agent-portability-merged", "agent-state-hardening-open"],
     },
     {

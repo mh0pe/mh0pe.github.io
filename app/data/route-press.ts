@@ -18,10 +18,10 @@ export const routePress = {
     description: "Two scan records report zero. The top sheet lifts to expose a gap in the row of planned checks beneath it: one check never ran. These are illustrations, not scan output.",
   },
   work: {
-    label: "Four project drawers",
+    label: "Four tools in one drawer",
     ...pressRun("work"),
     gesture: "fan",
-    description: "A tool chest holds four shallow drawers. They fan open just far enough to distinguish security scanning, policy testing, Windows builds and agent handoffs. Each drawer opens a different project, not a higher rank.",
+    description: "Four tools rest in separate compartments of one long drawer. A wrench lifts from its slot; the other three tools stay in place. The projects are different kinds of work, not positions in a ranking.",
   },
   blog: {
     label: "The writing desk",
@@ -87,7 +87,7 @@ export const routePress = {
     label: "The cost of the choice",
     ...pressRun("decisions"),
     gesture: "pivot",
-    description: "A beam pivots on a fixed fulcrum with a decision on one side and its cost on the other. Testing which policy rule failed takes more upkeep than checking an exit code; neither side disappears.",
+    description: "A weight settles into the pan opposite a stack of decision records. Testing which policy rule failed takes more upkeep than checking an exit code; both the choice and its cost stay on the scale.",
   },
   models: {
     label: "Where an association comes from",

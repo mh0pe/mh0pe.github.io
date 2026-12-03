@@ -99,7 +99,7 @@ export default function NotFound() {
                     <small>{route.description}</small>
                   </span>
                   <span className="not-found__route-arrow" aria-hidden="true">
-                    {index === 0 ? "←" : "↗"}
+                    →
                   </span>
                 </a>
               </li>
@@ -118,8 +118,9 @@ export default function NotFound() {
           <ul>
             {githubProfiles.map((profile) => (
               <li key={profile.handle}>
-                <a href={profile.href}>
+                <a href={profile.href} target="_blank" rel="noopener">
                   GitHub / {profile.handle}
+                  <span className="visually-hidden">, opens in a new tab</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </li>

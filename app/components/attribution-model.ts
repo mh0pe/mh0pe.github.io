@@ -173,10 +173,14 @@ export function readAgentAttributionData(value: unknown): AgentAttributionData {
   return value as AgentAttributionData;
 }
 
-export interface AttributionAgentSummary {
+export type AssociationBasis = "r" | "h" | "t";
+type MeasureWeights = { additions: number; commits: number };
+type ModelWeights = MeasureWeights & {
   readonly agent: AttributionModel;
-  readonly additions: number;
-  readonly commits: number;
+  readonly basis?: Partial<Record<AssociationBasis, MeasureWeights>>;
+};
+
+export interface AttributionAgentSummary extends ModelWeights {
   readonly value: number;
   readonly percentage: number;
 }
@@ -458,14 +462,12 @@ export function attributionEvidence(
 export function aggregateAttribution(
   data: AgentAttributionData,
   filters: AttributionFilters,
+  basisBySha?: ReadonlyMap<string, string>,
 ): readonly AttributionAgentSummary[] {
   const agents = new Map(
     attributionModels(data).map((agent) => [agent.id, agent]),
   );
-  const rows = new Map<
-    string,
-    { agent: AttributionModel; additions: number; commits: number }
-  >();
+  const rows = new Map<string, ModelWeights>();
 
   for (const commit of filterAttributionCommits(data, filters)) {
     const modelIds = modelIdsForCommit(data, commit);
@@ -476,30 +478,43 @@ export function aggregateAttribution(
         continue;
       }
 
-      const row = rows.get(agent.id) ?? {
+      const row: ModelWeights = rows.get(agent.id) ?? {
         agent,
         additions: 0,
         commits: 0,
+        ...(basisBySha ? { basis: {} } : {}),
       };
-      row.additions +=
+      const additions =
         (filters.scope === "code"
           ? commit.additions.code
           : commit.additions.allText) * share;
+      row.additions += additions;
       row.commits += share;
+      if (basisBySha && row.basis) {
+        const origin = basisBySha.get(commit.sha);
+        if (origin !== "r" && origin !== "h" && origin !== "t") {
+          throw new Error("Missing association source for a measured public change.");
+        }
+        const weight = row.basis[origin] ?? { additions: 0, commits: 0 };
+        weight.additions += additions;
+        weight.commits += share;
+        row.basis[origin] = weight;
+      }
       rows.set(agent.id, row);
     }
   }
 
-  const total = [...rows.values()].reduce(
-    (sum, row) =>
-      sum + (filters.metric === "additions" ? row.additions : row.commits),
-    0,
-  );
+  return rankAttributionRows([...rows.values()], filters.metric);
+}
 
-  return [...rows.values()]
+export function rankAttributionRows(
+  rows: readonly ModelWeights[],
+  metric: AttributionMetric,
+): readonly AttributionAgentSummary[] {
+  const total = rows.reduce((sum, row) => sum + row[metric], 0);
+  return rows
     .map((row) => {
-      const value =
-        filters.metric === "additions" ? row.additions : row.commits;
+      const value = row[metric];
       return {
         ...row,
         value,

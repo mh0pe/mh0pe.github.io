@@ -28,7 +28,7 @@ test('archive preserves every record, SHA order, identity, line metric and basis
 
 test('seed is the complete default aggregation, counts and exact top fifteen, never a partial summary', () => {
   const evidence=attributionEvidence(expected,DEFAULT_ATTRIBUTION_FILTERS);
-  assert.deepEqual(seed.defaultView.rows,aggregateAttribution(expected,DEFAULT_ATTRIBUTION_FILTERS).filter(row=>row.value>0));
+  assert.deepEqual(seed.defaultView.rows,aggregateAttribution(expected,DEFAULT_ATTRIBUTION_FILTERS,result.basisBySha));
   assert.equal(seed.defaultView.evidenceCount,evidence.length);
   assert.equal(seed.defaultView.repositoryCount,new Set(evidence.flatMap(row=>row.repositories)).size);
   assert.deepEqual(seed.defaultView.commits,evidence.slice(0,15));
@@ -130,7 +130,7 @@ test('client imports only seed and loader, passes basis per record, and guards s
   assert.doesNotMatch(source,/import .*agent-attribution(?:-basis|-provenance)?\.json/);
   assert.match(source,/if \(!needsArchive \|\| archive\) return/);
   assert.match(source,/controller\.signal\.aborted \|\| epoch !== requestEpoch\.current/);
-  assert.match(source,/const filters = archive \? requestedFilters : DEFAULT_ATTRIBUTION_FILTERS/);
+  assert.match(source,/const filters = !needsArchive \|\| archive \? requestedFilters : DEFAULT_ATTRIBUTION_FILTERS/);
   assert.match(source,/basis=\{basisFor\(commit\)\}/);
   assert.match(source,/parseArchiveSearch\(window\.location\.search, transport\)/);
   assert.match(source,/Retry selected view/);

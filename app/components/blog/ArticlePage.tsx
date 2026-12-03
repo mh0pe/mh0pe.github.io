@@ -7,6 +7,7 @@ import { artFor, artStyle } from "../../data/article-art";
 import { StoryStage } from "@/app/components/blog/StoryStage";
 import { isMotionStory, motionStories } from "@/app/data/article-motion";
 import { EditionPaper, editionColors } from "./EditionPaper";
+import { ExplainerHero } from "./ExplainerHero";
 import { socialImageData } from "@/app/data/social";
 import { articleDates, formatDay, formatWorkRange, modifiedDate, workCoverage } from "@/app/data/article-dates";
 import ArticleSourceTrail from "./ArticleSourceTrail";
@@ -66,33 +67,33 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
       <link rel="stylesheet" href="/article-mobile-labels.css" precedence="article-mobile-labels" />
       {story === "zero-findings" ? <ReaderStyles /> : null}
       <link rel="stylesheet" href="/edition-paper.css" precedence="edition-paper" />
+      <link rel="stylesheet" href="/editorial-motion.css" precedence="editorial-motion" />
       <script data-static-runtime="article-scroll" src="/article-scroll.js?v=20261007-living-feature" defer />
       <article className="journal article-page edition-sheet" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
         data-story-focus={direction.beats[0].section} data-story-resolve={direction.beats[1].section}
         data-topic={article.topic} data-art={direction.family} data-edition-motif={direction.family}
         style={{ ...artStyle(direction), ...editionColors, ...{ "--edition-spot":pressRun(story).spot, "--edition-night-spot":pressRun(story).nightSpot } }}>
         <div className="article-opening-band edition-cover">
-        <div className="edition-utility">
-          <a className="journal-back" href="/blog/">← All writing</a>
+          <div className="edition-utility">
+            <a className="journal-back" href="/blog/">← All writing</a>
             <button id="illustration-settings" type="button" className="article-story__quiet" data-story-quiet data-story-global-control hidden>Still view for all illustrations</button>
-        </div>
-        <EditionPaper slug={story} phase="cover" />
-        <header className="shell article-opening">
-          <div className="article-opening__grid">
-            <div className="article-opening__words">
-              <p className="journal-eyebrow">{topic.label} <span aria-hidden="true">/</span> {article.project}</p>
-              <h1>{article.title}</h1>
-              <p className="article-deck">{article.deck}</p>
-              {story === "zero-findings" ? <ArticleProofLinks /> : coverSource ? (
-                <p className="edition-cover__source">
-                  <a href={coverSource.href}>{coverSource.label}</a>
-                </p>
-              ) : null}
-              <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
-
-            </div>
           </div>
-        </header>
+          <header className="article-opening">
+            <div className="edition-spread">
+              <h1 className="edition-cover__headline">{article.title}</h1>
+              <div className="edition-cover__plate"><ExplainerHero story={story} /></div>
+              <div className="edition-cover__context">
+                <p className="article-deck">{article.deck}</p>
+                {story === "zero-findings" ? <ArticleProofLinks /> : coverSource ? (
+                  <p className="edition-cover__source"><a href={coverSource.href}>{coverSource.label}</a></p>
+                ) : null}
+                <div className="edition-cover__credit">
+                  <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
+                  <p className="edition-cover__subject">{article.project} <span aria-hidden="true">/</span> {topic.label}</p>
+                </div>
+              </div>
+            </div>
+          </header>
         </div>
         <div className="shell article-layout">
           <div className="article-reading">
@@ -108,7 +109,6 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               </nav>
             </details>
           </aside>
-            {story === "zero-findings" ? <ScanPair essay /> : null}
             <div className="article-overview" id="overview">
               <p className="journal-eyebrow">At a glance</p>
               <p>{article.overview}</p>
@@ -130,6 +130,12 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 {section.detail ? <details className="article-implementation"><summary>{section.detail.title}</summary>
                   <ol>{section.detail.steps.map((item) => <li key={item}>{item}</li>)}</ol><p>{section.detail.caption}</p>
                 </details> : null}
+                {story === "zero-findings" && section.id === "freshness" ? (
+                  <details className="article-implementation edition-inspect">
+                    <summary>Inspect coverage and data age in the two records</summary>
+                    <ScanPair essay />
+                  </details>
+                ) : null}
                 {linkedinThreads.filter((thread) => thread.at === section.id).map((thread, index) => (
                   <LinkedInThreadText thread={thread} className="article-linkedin" key={section.id + "-linkedin-" + index} />
                 ))}

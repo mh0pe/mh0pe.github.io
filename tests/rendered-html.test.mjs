@@ -114,7 +114,7 @@ test("renders one visual landing journey with four distinct contribution stories
     assert.ok(contribution.indexOf("<h3") < contribution.indexOf("<figure"), "the outcome precedes its illustration");
     assert.match(contribution, /<strong>My contribution<\/strong>/);
     assert.match(contribution, /<summary>Explore the changes and source history<\/summary>/);
-    const visibleProof = contribution.match(/Read (?:a reviewed change|the proposed change)/);
+    const visibleProof = contribution.match(/<a\b[^>]*data-proof-kind="pull-request"[^>]*>/);
     assert.ok(visibleProof && visibleProof.index < contribution.indexOf("<details"), "a precise proof link is visible before disclosure");
     assert.match(contribution, /Read the reviewed change/);
     assert.match(contribution, /class="source-records__details" open=""/);
@@ -390,7 +390,7 @@ test("renders case pages with an outcome H1 and a six-stage operating path", asy
       "/work/agent-systems",
       "BASE, CARL, PAUL, and SEED",
       "Agent teams that carry context forward.",
-      "Agent teams can remember reviewed decisions, recover interrupted work, and hand delivery across tools without losing context.",
+      "I added automatic configuration at plugin startup in my CARL fork and portable native-plugin support in my PAUL fork.",
       "Public contribution activity · 2026",
     ],
   ];

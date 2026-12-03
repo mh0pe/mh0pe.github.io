@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
+import { ashCasePath, ReaderStyles, ScanPair } from "./components/AshReaderPath";
 import { CredentialBadge } from "./components/v2/CredentialBadge";
 import { SourceLink } from "./components/v2/Evidence";
 import { RouteFrame } from "./components/v2/RouteFrame";
@@ -61,20 +62,18 @@ export default function HomePage() {
       {/* eslint-disable @next/next/no-css-tags */}
       <link rel="stylesheet" href="/editorial-art.css?v=20261010-writing-previews" />
       <ProfilePageData />
+      <ReaderStyles />
       <div className="landing-story">
         <span className="anchor-alias" id="top" aria-hidden="true" />
-        <section className="landing-opening shell" data-home-section="opening" aria-labelledby="home-title">
-          <div className="landing-opening__copy">
-            <p className="landing-role">Principal AI Architect</p>
-            <h1 id="home-title">Bringing <em className="landing-hope">Hope</em> to distributed systems.</h1>
-            <p className="landing-lead">I help teams make AI, security, and cloud platforms work together at enterprise scale.</p>
-            <p className="opening-proof"><strong><a href="/work/automated-security-helper/">Automated Security Helper</a>:</strong> I helped turn one shared definition into <a href="/blog/one-definition-many-agent-tools/">configurations for 15 AI coding tools</a>.</p>
-            <div className="landing-actions">
-              <a className="hope-button hope-button--primary" href="#work">Explore selected work</a>
-              <a className="landing-link" href={publicSources.linkedinMadison.href} target="_blank" rel="noopener">Connect on LinkedIn<span className="visually-hidden">, opens in a new tab</span></a>
-            </div>
+        <section className="ash-lead shell" data-ash-path="home" data-home-section="opening" aria-labelledby="home-title">
+          <div className="ash-words">
+            <h1 id="home-title">I made missing checks <em>visible.</em></h1>
+            <p className="ash-deck">I changed Automated Security Helper to flag checks that never ran, and to tell an operator when supported scanner data is too old.</p>
+            <a className="ash-action" data-reader-next="case" href={ashCasePath}>Read the Automated Security Helper case study</a>
+            <a className="ash-source" href="#work">Explore selected work</a>
+            <p className="ash-signature">Bringing <em>Hope</em> to distributed systems.</p>
           </div>
-          <ArchitectureHero />
+          <ScanPair />
         </section>
 
         <span className="anchor-alias" id="range" aria-hidden="true" />
@@ -129,6 +128,12 @@ export default function HomePage() {
             ))}
           </div>
           <p className="shell landing-work__more"><a className="landing-link" href="/work/">Browse all projects and shorter write-ups</a></p>
+          <div className="shell ash-stack-context">
+            <div><h3>Where the projects fit</h3><p>I help teams make AI, security, and cloud platforms work together at enterprise scale.</p>
+              <p className="opening-proof">In Automated Security Helper I also turned a shared definition into <a href="/blog/one-definition-many-agent-tools/">configurations for 15 AI coding tools</a>.</p>
+              <a className="ash-source" href={publicSources.linkedinMadison.href}>Connect on LinkedIn</a></div>
+            <ArchitectureHero />
+          </div>
           <div className="shell"><RecentWorkGraphics /></div>
         </section>
 

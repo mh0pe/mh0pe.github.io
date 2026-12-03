@@ -14,13 +14,13 @@ const sharedFamilies = [
   "button-row", "text-action", "micro-label", "is-", "has-", "js-",
 ];
 export const routeFamilies = {
-  home: [...sharedFamilies, "landing-", "opening-proof", "architecture-", "atlas-mark", "contribution-scene", "lineage-", "source-", "article-art"],
+  home: [...sharedFamilies, "ash-", "landing-", "opening-proof", "architecture-", "atlas-mark", "contribution-scene", "lineage-", "source-", "article-art"],
   models: [...sharedFamilies, "proof-models", "model-reading-cue", "attribution-"],
   method: [...sharedFamilies, "philosophy-", "method-", "motion-film"],
-  blog: [...sharedFamilies, "journal", "article-", "story-reading-cue"],
+  blog: [...sharedFamilies, "ash-", "journal", "article-", "story-reading-cue"],
   credentials: [...sharedFamilies, "credential-"],
   work: [...sharedFamilies, "button", "work-", "contribution-scene", "lineage-", "source-", "status-stamp"],
-  "case-study": [...sharedFamilies, "case-", "work-notes", "atlas-mark", "contribution-scene", "claim-ledger", "lineage-", "source-", "status-stamp"],
+  "case-study": [...sharedFamilies, "ash-", "case-", "work-notes", "atlas-mark", "contribution-scene", "claim-ledger", "lineage-", "source-", "status-stamp"],
   proof: [...sharedFamilies, "proof-", "source-", "vocabulary-"],
   about: [...sharedFamilies, "about-", "experience-first-scope", "career-ledger", "case-close__grid", "source-"],
   capabilities: [...sharedFamilies, "capability-", "atlas-", "source-"],

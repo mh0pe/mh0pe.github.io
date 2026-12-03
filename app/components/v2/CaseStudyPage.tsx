@@ -11,6 +11,7 @@ import { PublicEngineeringNotes } from "./PublicEngineeringNotes";
 import { caseStudyLinkedInThreads } from "../../data/linkedin-writing";
 import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 import { articleBySlug, articlePath } from "../../data/blog";
+import { AshCaseLead, ReaderStyles, scanEssayPath } from "../AshReaderPath";
 
 const caseDecisions = {
   "automated-security-helper": ["Keep the evidence attached to the result, so a combined report still tells you what ran and what it missed.", "ashPr640", "Review how the report records scan coverage"],
@@ -54,6 +55,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
   )];
   const linkedinThread = caseStudyLinkedInThreads[caseStudy.id];
   const mentions = linkedinMentions(linkedinThread ? [linkedinThread] : []);
+  const ContextElement = caseStudy.id === "automated-security-helper" ? "section" : "header";
 
   return (
     <RouteFrame current="work" motif="case-study">
@@ -69,7 +71,8 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
           {/* eslint-disable-next-line @next/next/no-css-tags */}
           <link rel="stylesheet" href="/living-architecture.css" />
         </> : null}
-        <header className="case-hero" id="story">
+        {caseStudy.id === "automated-security-helper" ? <><ReaderStyles /><AshCaseLead /></> : null}
+        <ContextElement className="case-hero" id={caseStudy.id === "automated-security-helper" ? "project-context" : "story"}>
           <div className="shell case-hero__grid">
             <div className="case-hero__rail" aria-hidden="true">
               <span>RESULT</span>
@@ -77,15 +80,15 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               <span>WORK</span>
             </div>
             <div className="case-hero__body">
-              <nav className="section-code case-breadcrumb" aria-label="Breadcrumb">
+              {caseStudy.id !== "automated-security-helper" && <nav className="section-code case-breadcrumb" aria-label="Breadcrumb">
                 <ol>
                   <li><a href="/">Home</a></li>
                   <li><a href="/work/">Projects</a></li>
                   <li aria-current="page">{caseStudy.family}</li>
                 </ol>
-              </nav>
-              <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>
-              <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>
+              </nav>}
+              {caseStudy.id !== "automated-security-helper" && <p className="micro-label case-hero__eyebrow">{layer ? <AtlasMark mark={layer.mark} /> : null}{caseStudy.title}</p>}
+              {caseStudy.id === "automated-security-helper" ? <h2 className="case-hero__plain">{caseStudy.cardHeadline}</h2> : <h1 className="case-hero__plain">{caseStudy.cardHeadline}</h1>}
               <p className="case-hero__result">{caseStudy.operatingResult}</p>
               <div className="case-choice">
                 <p><strong>My decision.</strong> {choice}</p>
@@ -114,7 +117,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
               <ProjectLineageField caseStudy={caseStudy} />
             </div>
           </div>
-        </header>
+        </ContextElement>
 
         <nav className="case-jump shell" aria-label={`${caseStudy.title} sections`}>
           <a href="#story">Result</a>
@@ -184,6 +187,11 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
                 {linkedinThread ? <LinkedInThreadText thread={linkedinThread} className="case-linkedin" /> : null}
               </div>
             </div>
+            {caseStudy.id === "automated-security-helper" ? <aside className="ash-inline-note">
+              <h3>Why two clean-looking scans call for different decisions</h3>
+              <p>The <a href={publicSources.ashPr640.href}>coverage change</a> preserves missing checks. The <a href={publicSources.ashPr696.href}>freshness change</a> records the age of supported inputs. Those are different reasons to revisit a zero.</p>
+              <a className="ash-source" href={scanEssayPath}>Follow the two scans through the essay</a>
+            </aside> : null}
             <div className="claim-ledger-grid">
               {caseStudy.claims.map((claim) => (
                 <article className="claim-ledger" data-claim-id={claim.id} id={`claim-${claim.id}`} key={claim.id}>

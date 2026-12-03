@@ -1,7 +1,7 @@
 {
   "kind": "Rendered static sharing graphics, not webpage screenshots",
   "renderer": "Remotion 4.0.520",
-  "sourceHash": "3c47b7f5b4d7e8b4cc1b10ce2047071933acc3c31739c1887668893ff4b9a96c",
+  "sourceHash": "b4ab9e651d367ec5c0bd2f549ef192f00e0717b67828326d92658df22773c02a",
   "inputs": [
     {
       "file": "app/data/social-pages.json",
@@ -17,7 +17,7 @@
     },
     {
       "file": "app/data/zero-findings.ts",
-      "sha256": "22b7443856407f4fe12fab5dd818031c7dcbcdc7633c7f04f7cf8952be696123"
+      "sha256": "9a2cc4be361c3e189c08da230631cdc74200376788b7884c9198b4048448d837"
     },
     {
       "file": "app/data/new-engineering-essays.ts",
@@ -174,8 +174,8 @@
       "alt": "Two scan receipts show the same zero findings. The essay compares which checks ran and the age of their data.",
       "width": 1200,
       "height": 630,
-      "bytes": 56785,
-      "sha256": "73f516d1ba2d409a8618409803831d946059af546da76a8111775ef71f944a97"
+      "bytes": 58107,
+      "sha256": "0186b86b76b188bcaf2f3cf1b5b3330d51b445c0886199b45b4a5f03a52865f0"
     },
     {
       "path": "/blog/slowest-shard/",

@@ -398,6 +398,10 @@ test("renders case pages with an outcome H1 and a six-stage operating path", asy
   for (const [pathname, system, headline, outcome, period] of cases) {
     const response = await render(pathname);
     const html = (await response.text()).replaceAll("<!-- -->", "");
+    if (pathname === "/work/automated-security-helper") {
+      assert.match(html, /<h1>Automated Security Helper<\/h1>/);
+      assert.ok(html.includes('<h2 class="case-hero__plain">' + headline + '</h2>'));
+    } else
     assert.match(
       html,
       new RegExp(

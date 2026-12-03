@@ -21,7 +21,7 @@ const html = (await read("pages-dist/index.html")).replaceAll("<!-- -->", "");
 
 test("route-only art direction follows the existing theme in delivered CSS order", () => {
   const styles = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1].split("?")[0]);
-  assert.deepEqual(styles, ["/route-styles/home.css", "/living-architecture.css", "/landing-story.css", "/editorial-art.css"]);
+  assert.deepEqual(styles, ["/route-styles/home.css", "/ash-reader.css", "/living-architecture.css", "/landing-story.css", "/editorial-art.css"]);
 });
 
 test("the homepage has no remaining dependency on legacy living-system styles", async () => {

@@ -148,7 +148,7 @@ test("server-rendered articles place each visual immediately after its explainin
     assert.equal((html.match(/data-story-description=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/data-mobile-story-chapter=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/data-story-source-chapter=/g) ?? []).length, chapters.length);
-    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length + 1, "one compact cover plus inline figures");
+    assert.equal((html.match(/class="article-story__drawing"|class="ash-plate ash-plate--essay"/g) ?? []).length, chapters.length + 1, "one editorial cover plus all inline figures");
     assert.match(html, /data-story-layout="inline"/);
     assert.doesNotMatch(html, /data-story-stage="rail"|class="article-visual-rail"/);
     for (const section of article.sections) {

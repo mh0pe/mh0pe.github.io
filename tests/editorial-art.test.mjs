@@ -120,7 +120,7 @@ for (const article of blogArticles) {
     const direction = artFor(article.slug);
     const chapters = motionStories[article.slug].chapters;
     assert.equal((html.match(/data-story-stage=/g) ?? []).length, chapters.length);
-    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length + 1);
+    assert.equal((html.match(/class="article-story__drawing"|class="ash-plate ash-plate--essay"/g) ?? []).length, chapters.length + 1);
     for (const { moment } of chapters) assert.ok(html.includes(`data-story-stage="${moment}"`));
     assert.doesNotMatch(html, /data-story-stage="rail"/);
     assert.ok(html.includes(`data-art="${direction.family}"`));

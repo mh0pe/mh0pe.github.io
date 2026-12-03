@@ -14,6 +14,7 @@ import { articleLinkedInThreads } from "@/app/data/linkedin-writing";
 import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 import SocialIcon from "../SocialIcon";
 import { pendingCopyLabel, syndicatedCopies } from "@/app/data/syndication";
+import { ArticleProofLinks, ReaderStyles, ScanPair } from "../AshReaderPath";
 
 const site = "https://mh0pe.github.io";
 
@@ -55,6 +56,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
       }} />
       <link rel="stylesheet" href="/living-feature.css?v=20261202-linkedin-threads" precedence="living-feature" />
       <link rel="stylesheet" href="/article-mobile-labels.css" precedence="article-mobile-labels" />
+      {story === "zero-findings" ? <ReaderStyles /> : null}
       <script data-static-runtime="article-scroll" src="/article-scroll.js?v=20261007-living-feature" defer />
       <article className="journal article-page" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
         data-story-focus={direction.beats[0].section} data-story-resolve={direction.beats[1].section}
@@ -67,6 +69,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               <p className="journal-eyebrow">{topic.label} <span aria-hidden="true">/</span> {article.project}</p>
               <h1>{article.title}</h1>
               <p className="article-deck">{article.deck}</p>
+              {story === "zero-findings" ? <ArticleProofLinks /> : null}
               <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
               <p className="article-dates">
                 Covers work from {formatWorkRange(dates.work)}
@@ -99,10 +102,10 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
               </ul>
             </div>
-            <figure className="article-opening__vignette">
+            {story === "zero-findings" ? <ScanPair essay /> : <figure className="article-opening__vignette">
               <StoryScene story={story} frame={chapters[0].frame} id={story + "-cover"} accessible />
               <figcaption>{motionStories[story].name}</figcaption>
-            </figure>
+            </figure>}
           </div>
         </header>
         </div>

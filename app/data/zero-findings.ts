@@ -3,7 +3,7 @@ import type { BlogArticle } from "./blog";
 export const zeroFindings = {
   slug: "zero-findings",
   title: "What does “zero findings” actually mean?",
-  deck: "Two scans report the same number. Only one tells me enough to make the next decision.",
+  deck: "Both scans report zero. One is ready for review within its stated scope. The other needs a closer look.",
   topic: "security",
   tags: ["Scan coverage", "Data freshness", "Release decisions"],
   project: "Automated Security Helper",

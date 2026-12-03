@@ -34,8 +34,9 @@ const artifactRect = (html, artifact) => {
 const translation = tag => tag.transform.match(/^translate\(([-\d.]+) ([-\d.]+)\)/).slice(1).map(Number);
 
 const outcomesParagraph = "It also keeps different outcomes distinct. A scan with no findings, an incomplete scan, a cancelled run, and an unavailable report are not interchangeable editor states. The implementation preserves that distinction while letting a person cancel work and return to it later.";
+const articleSections = html => new Map([...html.matchAll(/<section\b(?=[^>]* class="[^"]*\barticle-section\b[^"]*")(?=[^>]* id="([^"]+)")[^>]*>([\s\S]*?)<\/section>/g)].map(match => [match[1], match[2]]));
 function assertSecurityOutcomePlacement(html) {
-  const sections = new Map([...html.matchAll(/<section class="article-section" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(match => [match[1], match[2]]));
+  const sections = articleSections(html);
   assert.deepEqual([...sections.keys()], ["installation", "editor", "outcomes", "trust"], "Keep legacy anchors and insert outcomes before permission.");
   const outcomes = sections.get("outcomes");
   assert.ok(outcomes.includes('<p>' + escaped(outcomesParagraph) + '</p><figure class="article-story article-story--ending"'), "The ending must immediately follow the actual outcomes explanation, not an inferred metadata paragraph.");
@@ -148,11 +149,13 @@ test("server-rendered articles place each visual immediately after its explainin
     assert.equal((html.match(/data-story-description=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/data-mobile-story-chapter=/g) ?? []).length, chapters.length);
     assert.equal((html.match(/data-story-source-chapter=/g) ?? []).length, chapters.length);
-    assert.equal((html.match(/class="article-story__drawing"|class="ash-plate ash-plate--essay"/g) ?? []).length, chapters.length + 1, "one editorial cover plus all inline figures");
+    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length, "each inline figure retains its own static illustration");
+    assert.equal((html.match(/class="edition-cover__art"/g) ?? []).length, 1, "one full-page edition cover, separate from the chapter stills");
     assert.match(html, /data-story-layout="inline"/);
     assert.doesNotMatch(html, /data-story-stage="rail"|class="article-visual-rail"/);
+    const sections = articleSections(html);
     for (const section of article.sections) {
-      const sectionHTML = html.split('<section class="article-section" id="' + section.id + '"')[1]?.split("</section>")[0];
+      const sectionHTML = sections.get(section.id);
       assert.ok(sectionHTML, article.slug + " keeps " + section.id);
       const beats = chapters.filter(beat => beat.section === section.id);
       for (const [index, beat] of beats.entries()) {

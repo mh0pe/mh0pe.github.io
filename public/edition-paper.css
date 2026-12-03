@@ -1,0 +1,281 @@
+/* The edition is the page. Only ink moves; type, source links and controls
+   stay in document flow. The initial HTML already contains the finished pose. */
+.edition-sheet {
+  --edition-margin: clamp(1rem, 4.75vw, 5.75rem);
+  --edition-ray: color-mix(in srgb, var(--edition-ink) 20%, transparent);
+  --edition-press: color-mix(in srgb, var(--edition-material) 60%, var(--edition-paper));
+  --edition-mark: color-mix(in srgb, var(--edition-ink) 41%, var(--edition-accent));
+  --edition-hinge: 68% 66%;
+  --edition-shift-x: 7%;
+  --edition-shift-y: -4%;
+  --edition-turn: -3deg;
+  --edition-far-turn: 1deg;
+  --edition-cut: 99deg;
+  --edition-stock: linear-gradient(var(--edition-cut), transparent 0 56%, var(--edition-press) 56%);
+}
+/* The stocks extend the engraving beyond its SVG: ledger gutters, proof
+   shoulders, a gauge, an address edge, a fold, a cut profile, tracing leaves,
+   a window, a correction, feed perforations, lanes, stencils and a coast. */
+.edition-sheet[data-art="reports"] {
+  --edition-stock: linear-gradient(96deg, transparent 55%, var(--edition-ray) 55.15%, var(--edition-material) 55.3%, var(--edition-paper) 58%, var(--edition-press) 100%);
+  --edition-shift-x: 2%; --edition-shift-y: 10%; --edition-hinge: 14% 90%;
+}
+.edition-sheet[data-art="editions"] {
+  --edition-stock: linear-gradient(110deg, transparent 55%, var(--edition-ray) 55.2%, var(--edition-paper) 55.4% 58%, var(--edition-ray) 58.15%, var(--edition-material) 58.35%);
+  --edition-turn: 6deg; --edition-far-turn: -3deg; --edition-hinge: 18% 94%;
+}
+.edition-sheet[data-art="registration"] {
+  --edition-stock: linear-gradient(91deg, transparent 54%, var(--edition-mark) 54% 54.4%, var(--edition-material) 54.4% 57.5%, var(--edition-ink) 57.5% 57.65%, var(--edition-press) 57.65%);
+  --edition-shift-x: 2%; --edition-shift-y: 13%; --edition-turn: 0deg;
+}
+.edition-sheet[data-art="annotations"] {
+  --edition-stock: linear-gradient(104deg, transparent 57%, var(--edition-ray) 57% 57.2%, transparent 57.2% 58%, var(--edition-mark) 58% 58.3%, var(--edition-press) 58.3%);
+  --edition-shift-x: -10%; --edition-shift-y: 6%; --edition-turn: 2deg;
+}
+.edition-sheet[data-art="folio"] {
+  --edition-stock: conic-gradient(from 176deg at 66% 0, var(--edition-press) 0 5deg, transparent 5deg 266deg, var(--edition-material) 266deg 360deg);
+  --edition-hinge: 44% 0%; --edition-turn: -7deg; --edition-shift-x: 2%;
+}
+.edition-sheet[data-art="verification"] {
+  --edition-stock: linear-gradient(132deg, transparent 54%, var(--edition-press) 54% 66%, var(--edition-ray) 66% 66.2%, var(--edition-material) 66.2%);
+  --edition-shift-x: -11%; --edition-turn: -1deg;
+}
+.edition-sheet[data-art="cutaway"] {
+  --edition-stock: linear-gradient(113deg, transparent 53%, var(--edition-press) 53% 56%, var(--edition-ray) 56% 56.2%, var(--edition-paper) 56.2% 59%, var(--edition-ray) 59% 59.2%, var(--edition-material) 59.2%);
+  --edition-hinge: 10% 5%; --edition-turn: 7deg; --edition-far-turn: -2deg;
+}
+.edition-sheet[data-art="apertures"] {
+  --edition-stock: linear-gradient(88deg, transparent 54%, var(--edition-press) 54% 80%, var(--edition-material) 80%);
+  --edition-shift-x: 0%; --edition-shift-y: -10%; --edition-turn: 1deg;
+}
+.edition-sheet[data-art="revisions"] {
+  --edition-stock: linear-gradient(106deg, transparent 54%, var(--edition-material) 54% 55%, var(--edition-paper) 55% 55.5%, var(--edition-press) 55.5%);
+  --edition-hinge: 90% 8%; --edition-turn: -5deg; --edition-shift-y: 6%;
+}
+.edition-sheet[data-art="receipts"] {
+  --edition-stock: linear-gradient(96deg, transparent 53%, var(--edition-ray) 53% 53.2%, var(--edition-press) 53.2% 96%, var(--edition-material) 96%);
+  --edition-shift-x: 1%; --edition-shift-y: -12%; --edition-turn: 2deg;
+}
+.edition-sheet[data-art="shards"] {
+  --edition-stock: linear-gradient(90deg, transparent 53%, var(--edition-press) 53% 91%, var(--edition-mark) 91% 91.35%, var(--edition-press) 91.35%);
+  --edition-shift-x: 13%; --edition-shift-y: 0%; --edition-turn: 0deg;
+}
+.edition-sheet[data-art="matrix"] {
+  --edition-stock: linear-gradient(104deg, transparent 53%, var(--edition-ray) 53% 53.2%, var(--edition-press) 53.2% 59%, var(--edition-paper) 59% 61%, var(--edition-material) 61%);
+  --edition-hinge: 9% 12%; --edition-turn: -8deg; --edition-far-turn: 2deg;
+}
+.edition-sheet[data-art="proof-gate"] {
+  --edition-stock: linear-gradient(84deg, transparent 55%, var(--edition-press) 55% 79%, var(--edition-mark) 79% 79.25%, var(--edition-paper) 79.25%);
+  --edition-turn: 0deg; --edition-far-turn: 0deg; --edition-shift-x: -6%; --edition-shift-y: 3%;
+}
+html[data-theme="dark"] .edition-sheet {
+  --edition-dark-paper: color-mix(in srgb, var(--art-ink) 62%, #101722);
+  --edition-dark-ink: color-mix(in srgb, var(--art-paper) 93%, white);
+  --edition-dark-material: color-mix(in srgb, var(--art-ink) 83%, var(--art-light));
+  --edition-dark-accent: var(--art-pop);
+}
+.edition-sheet .edition-cover {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  background: var(--edition-stock), var(--edition-paper);
+  color: var(--edition-ink);
+  border-block: 1px solid var(--edition-ray);
+  view-timeline-name: --edition-cover-turn;
+  --hope-carbon: var(--edition-ink);
+  --hope-ink-muted: color-mix(in srgb, var(--edition-ink) 83%, var(--edition-paper));
+  --hope-blue: var(--edition-ink);
+  --journal-accent: var(--edition-mark);
+}
+.edition-cover__art, .edition-seam, .edition-colophon__art {
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  min-inline-size: 0;
+}
+.edition-sheet .edition-cover__art {
+  position: absolute;
+  inset: 0 0 0 51%;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.edition-cover__art > svg, .edition-seam > svg, .edition-colophon__art > svg {
+  display: block;
+  max-inline-size: none;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.edition-sheet .edition-cover__art > svg {
+  inline-size: 111%;
+  inline-size: max(111%, min(149%, 164cqh));
+  justify-self: center;
+}
+.hope-brand .edition-sheet .edition-cover > .article-opening {
+  width: 100%;
+  max-width: none;
+  min-inline-size: 0;
+  padding: clamp(.7rem, 2vw, 1.85rem) var(--edition-margin) clamp(1.4rem, 3.6vw, 3.75rem);
+}
+.edition-sheet .edition-cover .article-opening__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .93fr);
+  align-items: center;
+  gap: clamp(1rem, 3.1vw, 3.75rem);
+}
+.edition-sheet .edition-cover .article-opening__words::before { content: none; }
+.edition-sheet .edition-cover .journal-back { margin-block-end: clamp(1rem, 4.3vw, 4.7rem); }
+.hope-brand .edition-sheet .edition-cover .article-opening h1 {
+  max-width: 17ch;
+  margin-block: .24em .31em;
+  font-size: clamp(3.1rem, 5.5vw, 6rem);
+  line-height: 1.01;
+  letter-spacing: -.036em;
+  color: var(--edition-ink);
+}
+.edition-sheet .edition-cover .article-deck { max-width: 43ch; color: var(--edition-ink); line-height: 1.5; }
+.edition-cover__source { margin-block: .65rem .3rem; }
+.edition-cover__source a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  line-height: 1.45;
+  font-weight: 650;
+  color: var(--edition-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--edition-mark);
+  text-underline-offset: .23em;
+}
+.edition-sheet .edition-cover :focus-visible { outline-color: var(--edition-ink); }
+.edition-sheet .edition-cover ::selection { color: var(--edition-paper); background: var(--edition-ink); }
+/* This comparison is functional, not part of the background engraving.
+   Keep it in the reader's measure, as an opaque sheet in both themes. */
+.hope-brand .edition-sheet .article-reading > .ash-plate--essay {
+  --plate-bg: var(--edition-paper); --plate-ink: var(--edition-ink);
+  width: var(--article-measure);
+  max-inline-size: none;
+  margin: 0 auto clamp(1.8rem, 4vw, 3.4rem);
+  border-block: 2px solid var(--plate-ink);
+  border-radius: 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.edition-sheet .edition-section { position: relative; }
+.edition-sheet .edition-seam {
+  inline-size: 100%;
+  block-size: clamp(3.75rem, 8.5vw, 8rem);
+  margin-block-end: clamp(1rem, 2.2vw, 2rem);
+  border-block-end: 1px solid var(--edition-ray);
+  background-color: var(--edition-paper);
+  view-timeline-name: --edition-seam-turn;
+}
+.edition-sheet .edition-seam > svg { inline-size: 100%; }
+/* The diagrams retain their native reading keys, intrinsic size, and chapter
+   scroll geometry. No full-width viewer surround separates them from the copy. */
+.hope-brand .edition-sheet[data-story-layout="inline"] .edition-section .article-story {
+  background: transparent;
+  border-block: 0;
+}
+.edition-sheet .edition-section :is(.article-story__lead-in,.article-story__caption) {
+  --hope-carbon: var(--edition-ink);
+  --hope-ink-muted: var(--edition-ink);
+  --hope-hairline: var(--edition-ray);
+  --journal-accent: var(--edition-mark);
+  color: var(--edition-ink);
+}
+.edition-sheet .edition-section .article-story__caption :is(a,summary) { color: var(--edition-ink); }
+.edition-sheet .edition-section .article-story__caption :is(a,summary):focus-visible { outline-color: var(--edition-ink); }
+.edition-sheet .edition-colophon {
+  position: relative;
+  isolation: isolate;
+  padding-block-end: clamp(1.3rem, 3vw, 3rem);
+  border-block: 1px solid var(--edition-ray);
+  color: var(--hope-carbon);
+}
+.edition-sheet .edition-colophon__art {
+  inline-size: 100%;
+  block-size: clamp(5rem, 10vw, 9rem);
+  background: var(--edition-press);
+  view-timeline-name: --edition-imprint-turn;
+}
+.edition-sheet .edition-colophon .article-reference-layout { margin-block-start: clamp(1.5rem, 3.2vw, 3.5rem); }
+.edition-sheet .edition-colophon .article-sources { padding-block-start: 0; border-block-start: 0; }
+
+/* First scroll works independently of the lazy article player. A reader who
+   jumps to a chapter gets its composed state; there is no elapsed play time. */
+.edition-sheet :is(.edition-ink-near,.edition-ink-far) { transform-box: fill-box; transform-origin: var(--edition-hinge); }
+@keyframes edition-pull-near {
+  from { transform: none; }
+  to { transform: translate(var(--edition-shift-x), var(--edition-shift-y)) rotate(var(--edition-turn)); }
+}
+@keyframes edition-pull-far {
+  from { transform: none; }
+  to { transform: translate(calc(var(--edition-shift-x) * -.38), calc(var(--edition-shift-y) * -.48)) rotate(var(--edition-far-turn)); }
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) {
+    .edition-sheet :is(.edition-cover__art,.edition-seam,.edition-colophon__art) { --ink-timeline: --edition-cover-turn; --ink-range: entry 72% exit 92%; }
+    .edition-sheet .edition-seam { --ink-timeline: --edition-seam-turn; --ink-range: entry 0% cover 58%; }
+    .edition-sheet .edition-colophon__art { --ink-timeline: --edition-imprint-turn; --ink-range: entry 0% cover 58%; }
+    .edition-sheet :is(.edition-ink-near,.edition-ink-far) {
+      animation: edition-pull-near auto cubic-bezier(.24,.69,.27,1) both;
+      animation-timeline: var(--ink-timeline);
+      animation-range: var(--ink-range);
+    }
+    .edition-sheet .edition-ink-far { animation-name: edition-pull-far; animation-timing-function: cubic-bezier(.36,.1,.31,.98); }
+    .edition-sheet :is(.edition-seam,.edition-colophon__art) :is(.edition-ink-near,.edition-ink-far) { animation-direction: reverse; }
+    .edition-sheet:has([data-story-global-control][aria-pressed="true"]) :is(.edition-ink-near,.edition-ink-far),
+    .edition-sheet:has([data-story-global-control][aria-pressed][hidden]) :is(.edition-ink-near,.edition-ink-far) { animation: none; }
+  }
+}
+.edition-sheet:has([data-story-global-control][aria-pressed="true"]) :is(.ash-route__ink,.ash-band-marks path) { transition: none; }
+
+@media (max-width: 760px) {
+  .edition-sheet .edition-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--edition-paper);
+  }
+  .edition-sheet .edition-cover__art {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    block-size: clamp(8rem, 33vw, 15rem);
+    background: var(--edition-stock), var(--edition-paper);
+    border-block-end: 1px solid var(--edition-ray);
+  }
+  .edition-sheet .edition-cover__art > svg { justify-self: center; inline-size: 100%; block-size: 174%; margin: 0; }
+  .hope-brand .edition-sheet .edition-cover > .article-opening { padding: .4rem var(--edition-margin) 1.35rem; }
+  .edition-sheet .edition-cover .article-opening__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .edition-sheet .edition-cover .journal-back { margin-block-end: .3rem; }
+  .hope-brand .edition-sheet .edition-cover .article-opening h1 { max-width: 21ch; font-size: clamp(2.4rem, 8.9vw, 4.75rem); line-height: 1.045; }
+  .edition-sheet .edition-cover .article-deck { max-width: 49ch; font-size: clamp(1.05rem, 3vw, 1.24rem); }
+  .edition-sheet[data-art="receipts"] .edition-cover__art { block-size: clamp(4.25rem, 17vw, 7rem); }
+  .hope-brand .edition-sheet .article-reading > .ash-plate--essay {
+    padding: .95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .edition-sheet :is(.edition-ink-near,.edition-ink-far) { animation: none; transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .edition-sheet .edition-cover { background: Canvas; color: CanvasText; }
+  .edition-sheet :is(.edition-cover__art,.edition-seam,.edition-colophon__art) { display: none; }
+  .edition-sheet .edition-cover .article-opening h1 { color: CanvasText; }
+}
+@media print {
+  html[data-theme="dark"] .edition-sheet {
+    --edition-dark-paper: var(--art-paper); --edition-dark-ink: var(--art-ink);
+    --edition-dark-material: var(--art-light); --edition-dark-accent: var(--art-pop);
+  }
+  .edition-sheet .edition-cover { color: black; background: white; border-block: 1px solid; }
+  .hope-brand .edition-sheet .edition-cover > .article-opening { min-height: 0; padding: .3in 0; }
+  .edition-sheet .edition-cover .article-opening__grid { grid-template-columns: minmax(0,1fr); }
+  .edition-sheet .edition-cover__art { display: none; }
+  .edition-sheet :is(.edition-seam,.edition-colophon__art) { block-size: .36in; print-color-adjust: exact; }
+  .edition-sheet .ash-plate--essay { break-inside: avoid; }
+}

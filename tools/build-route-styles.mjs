@@ -17,7 +17,7 @@ export const routeFamilies = {
   home: [...sharedFamilies, "ash-", "landing-", "opening-proof", "architecture-", "atlas-mark", "contribution-scene", "lineage-", "source-", "article-art"],
   models: [...sharedFamilies, "proof-models", "model-reading-cue", "attribution-"],
   method: [...sharedFamilies, "philosophy-", "method-", "motion-film"],
-  blog: [...sharedFamilies, "ash-", "journal", "article-", "story-reading-cue"],
+  blog: [...sharedFamilies, "ash-", "edition-", "journal", "article-", "story-reading-cue"],
   credentials: [...sharedFamilies, "credential-"],
   work: [...sharedFamilies, "button", "work-", "contribution-scene", "lineage-", "source-", "status-stamp"],
   "case-study": [...sharedFamilies, "ash-", "case-", "work-notes", "atlas-mark", "contribution-scene", "claim-ledger", "lineage-", "source-", "status-stamp"],

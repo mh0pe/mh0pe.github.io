@@ -69,7 +69,8 @@ test("caption relationships reject nested, orphan, middle and duplicate captions
 test("every exported figure gives captions a valid figure relationship", async () => {
   for (const article of blogArticles) {
     const result = captionRelationships(await read("pages-dist/blog/" + article.slug + "/index.html"));
-    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + 1, article.slug + " retains its compact cover and every paragraph-adjacent beat.");
+    const scanComparison = article.slug === "zero-findings" ? 1 : 0;
+    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + scanComparison, article.slug + " captions every chapter still and the separate explanatory scan comparison, not decorative page ink.");
   }
   const collection = captionRelationships(await read("pages-dist/blog/index.html"));
   assert.equal(collection.captions.length, 2, "Both collection figure captions remain present.");
@@ -120,7 +121,8 @@ for (const article of blogArticles) {
     const direction = artFor(article.slug);
     const chapters = motionStories[article.slug].chapters;
     assert.equal((html.match(/data-story-stage=/g) ?? []).length, chapters.length);
-    assert.equal((html.match(/class="article-story__drawing"|class="ash-plate ash-plate--essay"/g) ?? []).length, chapters.length + 1);
+    assert.equal((html.match(/class="article-story__drawing"/g) ?? []).length, chapters.length, "chapter stills stay independent of the new edition cover");
+    assert.equal((html.match(/class="edition-cover__art"/g) ?? []).length, 1, "one authored cover per essay");
     for (const { moment } of chapters) assert.ok(html.includes(`data-story-stage="${moment}"`));
     assert.doesNotMatch(html, /data-story-stage="rail"/);
     assert.ok(html.includes(`data-art="${direction.family}"`));
@@ -130,12 +132,13 @@ for (const article of blogArticles) {
       assert.ok(html.includes(scene.description.replaceAll("'", "&#x27;")) || html.includes(scene.description));
     }
     assert.ok(html.includes('/editorial-art.css?'));
-    assert.match(html, /class="article-opening-band"><header class="shell article-opening">/);
+    assert.doesNotMatch(html, /class="(?:article-opening-band|article-opening__vignette)"/);
     assert.equal((html.match(/class="article-story__lead-in"/g) ?? []).length, chapters.length);
     assert.equal((html.match(/class="article-story__guide-disclosure"/g) ?? []).length, chapters.length);
     assert.doesNotMatch(html, /<canvas|<video|<iframe|type="module"|vite-rsc|__next_f/);
     assert.doesNotMatch(html, /<details open=""/);
-    assert.ok(html.indexOf('data-story-stage="opening"') > html.indexOf('class="shell article-layout"'));
+    const overview = html.indexOf('id="overview"');
+    assert.ok(overview > html.indexOf('class="edition-cover__art"') && html.indexOf('data-story-stage="opening"') > overview);
   });
 }
 

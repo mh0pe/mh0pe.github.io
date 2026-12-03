@@ -5,7 +5,7 @@ import { RouteFrame } from "../v2/RouteFrame";
 import { artFor, artStyle } from "../../data/article-art";
 import { StoryStage } from "@/app/components/blog/StoryStage";
 import { isMotionStory, motionStories } from "@/app/data/article-motion";
-import { StoryScene } from "@/app/components/blog/motion/StoryScene";
+import { EditionPaper, editionColors } from "./EditionPaper";
 import { socialImageData } from "@/app/data/social";
 import { articleDates, formatDay, formatWorkRange, modifiedDate, workCoverage } from "@/app/data/article-dates";
 import ArticleSourceTrail from "./ArticleSourceTrail";
@@ -24,6 +24,13 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
   if (!isMotionStory(article.slug)) throw new Error("Missing motion story: " + article.slug);
   const story = article.slug;
   const chapters = motionStories[story].chapters;
+  const coverSource = article.sources.find(source => source.id === chapters[0].sourceIds[0]);
+  // A prose-only section holds the preceding chapter's composition. Section
+  // permalinks therefore land on the correct print even on a first, static read.
+  const sectionPoses = article.sections.reduce<number[]>((poses, section) => {
+    const firstChapter = chapters.findIndex(chapter => chapter.section === section.id);
+    return [...poses, firstChapter < 0 ? (poses[poses.length - 1] ?? 0) : firstChapter];
+  }, []);
   const url = site + articlePath(article);
   const dates = articleDates(article.slug);
   const coverage = workCoverage(dates.work);
@@ -57,11 +64,14 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
       <link rel="stylesheet" href="/living-feature.css?v=20261202-linkedin-threads" precedence="living-feature" />
       <link rel="stylesheet" href="/article-mobile-labels.css" precedence="article-mobile-labels" />
       {story === "zero-findings" ? <ReaderStyles /> : null}
+      <link rel="stylesheet" href="/edition-paper.css" precedence="edition-paper" />
       <script data-static-runtime="article-scroll" src="/article-scroll.js?v=20261007-living-feature" defer />
-      <article className="journal article-page" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
+      <article className="journal article-page edition-sheet" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
         data-story-focus={direction.beats[0].section} data-story-resolve={direction.beats[1].section}
-        data-topic={article.topic} data-art={direction.family} style={artStyle(direction)}>
-        <div className="article-opening-band">
+        data-topic={article.topic} data-art={direction.family} data-edition-motif={direction.family}
+        style={{ ...artStyle(direction), ...editionColors }}>
+        <div className="article-opening-band edition-cover">
+        <EditionPaper slug={story} phase="cover" />
         <header className="shell article-opening">
           <a className="journal-back" href="/blog/">← All writing</a>
           <div className="article-opening__grid">
@@ -69,7 +79,11 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               <p className="journal-eyebrow">{topic.label} <span aria-hidden="true">/</span> {article.project}</p>
               <h1>{article.title}</h1>
               <p className="article-deck">{article.deck}</p>
-              {story === "zero-findings" ? <ArticleProofLinks /> : null}
+              {story === "zero-findings" ? <ArticleProofLinks /> : coverSource ? (
+                <p className="edition-cover__source">
+                  <a href={coverSource.href}>Source: {coverSource.label}</a>
+                </p>
+              ) : null}
               <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
               <p className="article-dates">
                 Covers work from {formatWorkRange(dates.work)}
@@ -102,10 +116,6 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
               </ul>
             </div>
-            {story === "zero-findings" ? <ScanPair essay /> : <figure className="article-opening__vignette">
-              <StoryScene story={story} frame={chapters[0].frame} id={story + "-cover"} accessible />
-              <figcaption>{motionStories[story].name}</figcaption>
-            </figure>}
           </div>
         </header>
         </div>
@@ -114,6 +124,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
           <aside className="article-contents">
             <details>
               <summary>In this article</summary>
+              <p className="edition-contents__theme">{motionStories[story].name}</p>
               <nav aria-label="Article contents">
                 <a href="#overview">At a glance</a>
                 {article.sections.map((section) => <a key={section.id} href={"#" + section.id}>{section.title}</a>)}
@@ -123,16 +134,20 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             </details>
             <button id="illustration-settings" type="button" className="article-story__quiet" data-story-quiet data-story-global-control hidden>Still view for all illustrations</button>
           </aside>
+            {story === "zero-findings" ? <ScanPair essay /> : null}
             <div className="article-overview" id="overview">
               <p className="journal-eyebrow">At a glance</p>
               <p>{article.overview}</p>
             </div>
             <div className="article-introduction">{article.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            {article.sections.map((section) => {
+            {article.sections.map((section, sectionIndex) => {
               const visualBeats = chapters.filter(chapter => chapter.section === section.id);
               const otherSources = section.sources?.filter(id => !visualBeats.some(chapter => chapter.sourceIds.includes(id)));
+              const pose = sectionPoses[sectionIndex];
               return (
-              <section className="article-section" id={section.id} key={section.id} aria-labelledby={section.id + "-title"}>
+              <section className="article-section edition-section" id={section.id} key={section.id} aria-labelledby={section.id + "-title"}
+                data-edition-chapter={section.id} data-edition-index={pose} data-edition-moment={chapters[pose].moment}>
+                <EditionPaper slug={story} phase="seam" index={pose} />
                 <h2 id={section.id + "-title"}>{section.title}</h2>
                 {section.paragraphs.map((paragraph, index) => <div className="article-section__beat" key={paragraph}>
                   <p>{paragraph}</p>
@@ -165,7 +180,9 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             </section>
           </div>
         </div>
-        <div className="shell article-reference-layout">
+        <div className="edition-colophon">
+          <EditionPaper slug={story} phase="source" index={chapters.length - 1} />
+          <div className="shell article-reference-layout">
             <section className="article-sources article-reading" id="sources" aria-labelledby="sources-title">
               <h2 id="sources-title">Code and further reading</h2>
               <ul>{article.sources.map((source) => (
@@ -178,6 +195,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               {article.linkedinPost ? <a className="article-discussion" href={article.linkedinPost.href} target="_blank" rel="noopener">{article.linkedinPost.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a> : null}
               {article.relatedCase ? <a className="article-case-link" href={article.relatedCase.href}>{article.relatedCase.label} <span aria-hidden="true">→</span></a> : null}
             </section>
+          </div>
         </div>
         <section className="shell journal-related" aria-labelledby="related-writing-title">
           <h2 id="related-writing-title">Read next.</h2>

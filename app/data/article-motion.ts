@@ -1,3 +1,4 @@
+import { pressRun } from "./wada-press";
 export const motionStorySlugs = [
   "workspace-security", "one-definition-many-agent-tools", "reproducible-security-checks",
   "security-feedback-where-you-work", "handoffs-that-carry-the-work",
@@ -34,13 +35,13 @@ export const motionStories: Record<MotionStory, {
   chapters: readonly StoryChapter[];
 }> = {
   "where-the-proof-stops": {
-    name: "Follow the program to the edge of the proof", ink: "#253946", paper: "#f0e8dc", material: "#b9ded9", accent: "#edbd80",
+    name: "Follow the program to the edge of the proof", ...pressRun("where-the-proof-stops"),
     chapters: [
       { ...beat("opening", "one-path", ["single-lowering", "shared-evaluator"], [70, 0, 220]), reverseFloor: 0,
         readingCue: "Follow the program across the one translation the theorem talks about.",
         title: "One path for the code and the proof.",
         caption: "The compiler caller and the theorem refer to the same lowering from LCNF to LNIR.",
-        description: "An amber marker travels above a single path from LCNF input through the lowerer to LNIR output. The bracket marks the translation being discussed." },
+        description: "An outlined marker travels above a single path from LCNF input through the lowerer to LNIR output. The bracket marks the translation being discussed." },
       { ...beat("middle", "follow-the-calls", ["local-call-count"], [320, 225, 445]), reverseFloor: 225,
         readingCue: "Both examples start with a caller and a helper. Look at what happens at the far end of each chain.",
         title: "The proof follows the calls.",
@@ -59,7 +60,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "workspace-security": {
-    name: "Projects, scope and ownership", ink: "#153e38", paper: "#edf3dc", material: "#b9e6d4", accent: "#ef9569",
+    name: "Projects, scope and ownership", ...pressRun("workspace-security"),
     chapters: [
       { ...beat("opening", "plan-first", ["ash-plan"]), reverseFloor: 0, title: "A shared view. Distinct projects.", caption: "Application, service and infrastructure keep their own boundaries inside the wider workspace.", description: "Three project territories sit apart. One amber application finding carries its project and src/api.py address." },
       { ...beat("middle", "local-meaning", ["ash-execution"]), reverseFloor: 300, title: "Scope before action.", caption: "A selected scope does not erase the project a finding belongs to.", description: "A scope frame gathers separate project territories. The amber finding stays attached to Application and src/api.py." },
@@ -67,7 +68,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "one-definition-many-agent-tools": {
-    name: "One definition, fifteen integrations", ink: "#382654", paper: "#efe8f7", material: "#d8c4f1", accent: "#edc15c",
+    name: "One definition, fifteen integrations", ...pressRun("one-definition-many-agent-tools"),
     chapters: [
       { ...beat("opening", "shared-contract", ["ash-integrations"]), reverseFloor: 0, title: "One meaning. Fifteen native forms.", caption: "A shared definition becomes fifteen platform integrations, each with its own packaging.", description: "One large diamond-shaped definition is surrounded by fifteen folded editions. Each carries the same diamond mark." },
       { ...beat("middle", "shared-contract", ["ash-agent-guide"]), reverseFloor: 360, title: "Change the wrapper, not the meaning.", caption: "Documents, folders and plugins can carry the same guidance in different forms.", description: "Three editions open into different document, folder and plugin silhouettes. Their central meaning stays visibly unchanged." },
@@ -75,7 +76,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "reproducible-security-checks": {
-    name: "Known tools, independent inputs", ink: "#164c61", paper: "#e9f4f1", material: "#9fdee1", accent: "#ebbb59",
+    name: "Known tools, independent inputs", ...pressRun("reproducible-security-checks"),
     chapters: [
       { ...beat("opening", "pin-tools", ["ash-nix"]), reverseFloor: 0, title: "Give the tools a fixed reference.", caption: "A pinned environment makes the executable tools an explicit part of the scan.", description: "A stationary indexed tool plate sits beneath separate Code, Rules and External data inputs." },
       { ...beat("middle", "boundaries", ["ash-nix"]), reverseFloor: 300, title: "Different inputs. Different boundaries.", caption: "Code, rules and external data remain separate from the pinned tool environment.", description: "Code, Rules and External data move independently while the tool plate stays in the same position." },
@@ -83,7 +84,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "security-feedback-where-you-work": {
-    name: "Security feedback beside the work", ink: "#603821", paper: "#f7ecda", material: "#b4cbdc", accent: "#efba7d",
+    name: "Security feedback beside the work", ...pressRun("security-feedback-where-you-work"),
     chapters: [
       { ...beat("opening", "installation", ["ash-packaging"]), reverseFloor: 0, title: "A clear package boundary.", caption: "The installed artifact and its surrounding dependencies are different things to inspect.", description: "A solid package card shows the installed ASH wheel and its contents. A separate dashed box shows the external dependencies." },
       { ...beat("middle", "editor", ["ash-vscode"]), reverseFloor: 360, title: "Bring the finding to the work.", caption: "The same finding docks beside its source line. This is an illustration, not an editor screenshot.", description: "An amber finding moves into the margin beside a marked source line, retaining its file and line address." },
@@ -91,7 +92,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "handoffs-that-carry-the-work": {
-    name: "Decisions that survive a handoff", ink: "#482c58", paper: "#f1e7ec", material: "#d3b5d8", accent: "#9ed1be",
+    name: "Decisions that survive a handoff", ...pressRun("handoffs-that-carry-the-work"),
     chapters: [
       { ...beat("opening", "decisions", ["carl-decisions"]), reverseFloor: 0, title: "Carry the reason, the state, the next step.", caption: "Why, Now and Next make a handoff useful beyond the conversation that produced it.", description: "A folded packet carries Why, Now and Next across a visible session boundary, with a decision and its reason attached." },
       { ...beat("middle", "state", ["base-state", "carl-startup"]), reverseFloor: 300, title: "Recall what lets the work continue.", caption: "A selected decision keeps its reason attached, without carrying the entire transcript.", description: "The packet folds to bring the current state into view. The decision and its reason remain attached." },
@@ -99,7 +100,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "integrity-bound-yarn-pnp-for-bazel": {
-    name: "Verify inputs before loading", ink: "#3f302f", paper: "#f3e9de", material: "#c8d3cb", accent: "#ecae89",
+    name: "Verify inputs before loading", ...pressRun("integrity-bound-yarn-pnp-for-bazel"),
     chapters: [
       { ...beat("opening", "respect-state", ["pnp-review"]), reverseFloor: 0, title: "Relationships meet exact inputs.", caption: "The dependency map and the files it describes approach the same verification boundary.", description: "One file specimen is attached to five numbered checks: content, type, mode, path and membership." },
       { ...beat("middle", "files", ["pnp-review"]), reverseFloor: 300, title: "Identity is more than a filename.", caption: "Content, type, mode, canonical path and membership all belong in the check.", description: "The five numbered inspection rings spread into a cutaway around the same file specimen before loading." },
@@ -107,7 +108,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "typed-svg-dom": {
-    name: "Seven layers of the SVG model", ink: "#243956", paper: "#e9eff5", material: "#b5d9e8", accent: "#edbc85",
+    name: "Seven layers of the SVG model", ...pressRun("typed-svg-dom"),
     chapters: [
       { ...beat("opening", "foundation", ["svg-types", "svg-values", "svg-collections"]), reverseFloor: 0, title: "Build beneath the picture.", caption: "Seven layers of SVG document-model work. This is an anatomy, not a rendering demonstration.", description: "Seven named strata assemble in dependency order. The foundation layers are highlighted beneath the same letterform." },
       { ...beat("middle", "geometry", ["svg-geometry", "svg-structure", "svg-resources", "svg-text"]), reverseFloor: 360, title: "A value belongs to a living model.", caption: "Geometry and text build on typed values, attributes and collections with specific limits.", description: "The strata spread apart. A value remains connected to its source attribute, while geometry and text metrics stay separate." },
@@ -115,7 +116,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "aws-labs-mcp": {
-    name: "Four independent agent capabilities", ink: "#254757", paper: "#edf2e7", material: "#b8d8ca", accent: "#eabd7d",
+    name: "Four independent agent capabilities", ...pressRun("aws-labs-mcp"),
     chapters: [
       { ...beat("opening", "documents", ["mcp-documents"], [70, 0, 220]), reverseFloor: 0, title: "Keep the useful parts of a document.", caption: "Document content and slide images belong to the same input, with an explicit size limit.", description: "The Documents window is highlighted. Images, Connection and Session remain distinct, unconnected windows. A separate plate represents operator-managed browser infrastructure." },
       { ...beat("middle", "images", ["mcp-assets"], [320, 225, 445]), reverseFloor: 225, title: "Inspect before extracting.", caption: "Discover an image, choose it, then create bounded output. Inspection alone does not write a file.", description: "Only the Images window is highlighted. A selected image stays inside its own inspection and extraction frame." },
@@ -124,7 +125,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "cloud-runtime": {
-    name: "Preview, iterate, learn, execute", ink: "#273953", paper: "#e9eff3", material: "#b9cee7", accent: "#edbd7c",
+    name: "Preview, iterate, learn, execute", ...pressRun("cloud-runtime"),
     chapters: [
       { ...beat("opening", "preview", ["cdk-diff"], [70, 0, 220]), reverseFloor: 0, title: "Preview the intent, not an invented result.", caption: "A readable diff describes template changes. Unresolved values stay unresolved; a preview is not a deployment.", description: "A template specimen becomes a readable change preview. A question mark preserves an unresolved collection." },
       { ...beat("middle", "iterate", ["cdk-hotswap"], [320, 225, 445]), reverseFloor: 225, title: "Use the shared development path.", caption: "QuickSight hotswap uses the shared Cloud Control handler for supported development updates, not the full deployment contract.", description: "The Iterate window shows a QuickSight development change inside a shared handler boundary. It is not marked as a deployed result." },
@@ -133,7 +134,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "zero-findings": {
-    name: "Two zeroes, two scan records", ink: "#223d39", paper: "#f2ecdc", material: "#b9d8c9", accent: "#edbd88",
+    name: "Two zeroes, two scan records", ...pressRun("zero-findings"),
     chapters: [
       { ...beat("opening", "same-count", ["ash-coverage"], [70, 0, 220]), reverseFloor: 0, title: "The same number.", caption: "These are illustrative records. Both scans report zero findings.", description: "Scan A and Scan B each show 0 findings. The count alone does not say what either scan covered." },
       { ...beat("middle", "coverage", ["ash-coverage"], [320, 225, 445]), reverseFloor: 225, title: "Read the coverage.", caption: "A ran all three planned checks. B ran two; the infrastructure check never ran.", description: "The two receipts open beneath the unchanged zeroes. A shows 3 of 3 checks ran. B shows 2 of 3, with infrastructure marked Not run." },
@@ -142,7 +143,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "slowest-shard": {
-    name: "The last worker", ink: "#243943", paper: "#e9f1ed", material: "#b8d6ce", accent: "#efbc73",
+    name: "The last worker", ...pressRun("slowest-shard"),
     chapters: [
       { ...beat("opening", "counting", ["ash-balanced-tests"]), reverseFloor: 0, title: "Equal counts, uneven work.", caption: "Each lane gets three test blocks. One lane still has much more work.", description: "The three longest blocks are on the first worker, so the outlined finish line sits much farther away." },
       { ...beat("middle", "placement", ["ash-balanced-tests"]), reverseFloor: 300, title: "Place the long tests first.", caption: "The same blocks move into gentler loads across three workers.", description: "Each worker gets one of the long blocks. Short blocks fill the gaps." },
@@ -150,7 +151,7 @@ export const motionStories: Record<MotionStory, {
     ],
   },
   "support-is-a-matrix": {
-    name: "A compatibility matrix", ink: "#3c304a", paper: "#f0eaf3", material: "#d4c7e1", accent: "#ebbb82",
+    name: "A compatibility matrix", ...pressRun("support-is-a-matrix"),
     chapters: [
       { ...beat("opening", "versions", ["esp-bindings-matrix"]), reverseFloor: 0, title: "SDK version is one column.", caption: "The SDK version describes the headers available to the build, not every capability of its target.", description: "The first column separates older and newer versions. Two targets in the newer version can still differ." },
       { ...beat("middle", "targets", ["esp-bindings-matrix"]), reverseFloor: 300, title: "The component and the chip both matter.", caption: "The camera component can be on even when the chip doesn't have the CSI peripheral.", description: "The middle columns show the camera component turned on and the CSI capability present on only one illustrated target." },

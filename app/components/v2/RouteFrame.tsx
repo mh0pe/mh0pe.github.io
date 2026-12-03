@@ -6,6 +6,8 @@ import {
   type RouteMotifKey,
 } from "../v3/RouteMotif";
 import { CollectionPageData } from "./StructuredData";
+import { PressEnd, pressAttributes, RoutePress, RoutePressStyles } from "../RoutePress";
+import { routePress, type RoutePressKey } from "../../data/route-press";
 
 const routeCollections = {
   work: ["/work/", "Selected systems", "Open-source systems that make difficult security, infrastructure, and agent work easier for teams to own."],
@@ -22,11 +24,13 @@ export function RouteFrame({
   current,
   motif,
   nested = false,
+  pressId,
   children,
 }: {
   readonly current?: string;
   readonly motif?: RouteMotifKey;
   readonly nested?: boolean;
+  readonly pressId?: RoutePressKey;
   readonly children: React.ReactNode;
 }) {
   const routeMotif = motif ?? resolveRouteMotif(current);
@@ -37,10 +41,13 @@ export function RouteFrame({
   const sectionOnly = nested || routeMotif === "case-study";
   const primaryCurrent = sectionOnly ? undefined : current;
   const primarySection = sectionOnly ? current : undefined;
+  const id = pressId ?? current ?? "home";
+  const edition = !nested && Object.hasOwn(routePress, id) ? id as RoutePressKey : undefined;
 
   return (
     <>
       <RouteStyles route={routeMotif ?? current ?? "home"} />
+      {edition ? <RoutePressStyles /> : null}
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -50,6 +57,7 @@ export function RouteFrame({
         tabIndex={-1}
         data-route={routeMotif ?? current ?? "home"}
         data-motif={routeMotif}
+        data-route-edition={edition}
       >
         {collection ? (
           <CollectionPageData
@@ -60,6 +68,7 @@ export function RouteFrame({
           />
         ) : null}
         {children}
+        {edition ? <PressEnd id={edition} /> : null}
       </main>
       <SiteFooter compact={Boolean(current)} journeyKey={routeMotif === "case-study" ? undefined : routeMotif} />
     </>
@@ -72,15 +81,18 @@ export function RouteIntro({
   summary,
   children,
   visual,
+  pressId,
 }: {
   readonly code: string;
   readonly title: string;
   readonly summary: string;
   readonly children?: React.ReactNode;
   readonly visual?: React.ReactNode;
+  readonly pressId: RoutePressKey;
 }) {
   return (
-    <section className="route-intro" aria-labelledby="route-title">
+    <section className="route-intro route-press-hero" aria-labelledby="route-title" {...pressAttributes(pressId)}>
+      <RoutePress id={pressId} />
       <div className={`shell route-intro__grid${visual ? " route-intro__grid--with-visual" : ""}`}>
         <div className="route-folio">
           <p className="section-code">{code}</p>

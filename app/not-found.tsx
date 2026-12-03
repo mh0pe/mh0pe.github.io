@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { ThemeToggle } from "./components/v2/SiteHeader";
+import { PressEnd, pressAttributes, RoutePress } from "./components/RoutePress";
 import { socialImageFor } from "./data/social";
 
 const notFoundTitle = "Page not found | Madison Hope Steiner";
@@ -54,7 +55,7 @@ const githubProfiles = [
 
 export default function NotFound() {
   return (
-    <main className="not-found" id="main-content">
+    <main className="not-found" id="main-content" data-route-edition="not-found">
       {/* The framework serializes this recovery UI into every route's fallback.
           Literal, trusted local links avoid preloading its CSS on healthy pages.
           They become ordinary blocking stylesheets only if recovery is rendered. */}
@@ -63,14 +64,16 @@ export default function NotFound() {
         '<link rel="stylesheet" href="/portfolio-v3.css?v=20261003-palette-contrast">' +
         '<link rel="stylesheet" href="/journey-polish.css?v=20261010-journey">' +
         '<link rel="stylesheet" href="/interactions.css?v=20261003-palette">' +
-        '<link rel="stylesheet" href="/editorial-system.css?v=20261022-editorial">',
+        '<link rel="stylesheet" href="/editorial-system.css?v=20261022-editorial">' +
+        '<link rel="stylesheet" href="/route-press.css">',
       }} />
       <div className="not-found__shell">
         <div className="not-found__utility">
           <a href="/">Madison Hope Steiner</a>
           <ThemeToggle />
         </div>
-        <header className="not-found__intro">
+        <header className="not-found__intro route-press-hero" {...pressAttributes("not-found")}>
+          <RoutePress id="not-found" />
           <p className="section-code">404 / Route ended</p>
           <h1>That path ends here. The work continues.</h1>
           <p>
@@ -124,6 +127,7 @@ export default function NotFound() {
           </ul>
         </aside>
       </div>
+      <PressEnd id="not-found" />
     </main>
   );
 }

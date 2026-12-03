@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-css-tags -- This reading path works in the static export without hydration. */
 import { publicSources } from "../data/portfolio-v2";
+import { pressAttributes, RoutePress } from "./RoutePress";
 
 export const ashCasePath = "/work/automated-security-helper/";
 export const scanEssayPath = "/blog/zero-findings/";
@@ -66,7 +67,9 @@ function ProjectRoute({ project }: { project: "A" | "B" }) {
 }
 
 export function AshCaseLead() {
-  return <header id="story" className="ash-lead shell" data-ash-path="case">
+  return <header id="story" className="ash-lead shell route-press-hero route-press-paired"
+    data-ash-path="case" {...pressAttributes("automated-security-helper")}>
+    <RoutePress id="automated-security-helper" />
     <div className="ash-words">
       <nav className="section-code case-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work/">Projects</a></li><li aria-current="page">Automated Security Helper</li></ol></nav>
       <h1>Automated Security Helper</h1>

@@ -2,6 +2,7 @@
 import { ArtDrawing, EditorialBeat } from "../components/blog/EditorialArt";
 import { artFor, artStyle } from "../data/article-art";
 import { RouteFrame } from "../components/v2/RouteFrame";
+import { pressAttributes, RoutePress } from "../components/RoutePress";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../components/v2/StructuredData";
 import { articleBySlug, articlePath, blogArticles, blogTopics, legacyEntryPoints } from "../data/blog";
 import { articleDates, formatDay, modifiedDate, newestByPublished } from "../data/article-dates";
@@ -39,7 +40,8 @@ export default function BlogPage() {
       }} />
       <div className="journal journal-index" data-journal>
         <div className="shell journal-masthead"><span>Ideas in practice</span><span>By Madison Hope Steiner</span></div>
-        <header className="shell journal-opening">
+        <header className="shell journal-opening route-press-hero route-press-paired" {...pressAttributes("blog")}>
+          <RoutePress id="blog" />
           <div>
             <a className="journal-back" href="/">← The portfolio</a>
             <p className="journal-eyebrow">Writing</p>

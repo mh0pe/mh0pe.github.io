@@ -12,6 +12,7 @@ import { caseStudyLinkedInThreads } from "../../data/linkedin-writing";
 import { LinkedInThreadText, linkedinMentions } from "../LinkedInThreadText";
 import { articleBySlug, articlePath } from "../../data/blog";
 import { AshCaseLead, ReaderStyles, scanEssayPath } from "../AshReaderPath";
+import { pressAttributes, RoutePress } from "../RoutePress";
 
 const caseDecisions = {
   "automated-security-helper": ["Keep the evidence attached to the result, so a combined report still tells you what ran and what it missed.", "ashPr640", "Review how the report records scan coverage"],
@@ -58,7 +59,7 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
   const ContextElement = caseStudy.id === "automated-security-helper" ? "section" : "header";
 
   return (
-    <RouteFrame current="work" motif="case-study">
+    <RouteFrame current="work" motif="case-study" pressId={caseStudy.id}>
       <CaseStudyData
         path={`/work/${caseStudy.id}/`}
         title={caseStudy.title}
@@ -72,7 +73,10 @@ export default function CaseStudyPage({ caseStudy }: { readonly caseStudy: CaseS
           <link rel="stylesheet" href="/living-architecture.css" />
         </> : null}
         {caseStudy.id === "automated-security-helper" ? <><ReaderStyles /><AshCaseLead /></> : null}
-        <ContextElement className="case-hero" id={caseStudy.id === "automated-security-helper" ? "project-context" : "story"}>
+        <ContextElement className={caseStudy.id === "automated-security-helper" ? "case-hero" : "case-hero route-press-hero"}
+          {...(caseStudy.id === "automated-security-helper" ? {} : pressAttributes(caseStudy.id))}
+          id={caseStudy.id === "automated-security-helper" ? "project-context" : "story"}>
+          {caseStudy.id !== "automated-security-helper" ? <RoutePress id={caseStudy.id} /> : null}
           <div className="shell case-hero__grid">
             <div className="case-hero__rail" aria-hidden="true">
               <span>RESULT</span>

@@ -72,7 +72,7 @@ test("security editorial relocation preserves accepted prose, sources and all mo
   assert.equal(fingerprint(article.sections.find(section => section.id === "trust")), "242c75ff6195ae4ad6f843729016f949554dc41fbd9a807c8ac8463d50c0d843");
   const story = motionStories[article.slug];
   assert.equal(story.chapters.at(-1).section, "outcomes");
-  assert.equal(fingerprint({ ...story, chapters: story.chapters.map(chapter => chapter.moment === "ending" ? { ...chapter, section: "trust" } : chapter) }), "1564322f99129477340158fa5889a04767468a55b39ecd9b0b8d64fbdc185152", "Only the ending prose anchor changes; timing, palette, caption and source IDs are preserved.");
+  assert.equal(fingerprint({ ...story, chapters: story.chapters.map(chapter => chapter.moment === "ending" ? { ...chapter, section: "trust" } : chapter) }), "e4d49406e543debf3b36ce8e6ce4cdbe146b7175ae5c60bdd30d04fefb0ab827", "The Wada press recipe, timing, captions and source IDs remain exact with the earlier section anchor.");
 });
 
 test("reverse floors are explicit validated same-chapter metadata, never inferred from an absent or malformed value", () => {

@@ -39,8 +39,8 @@ test("fixed dark source panels retain bright link and keyboard-focus colors", as
 
 test("the credential chamber uses a bright focus ring independent of page theme", async () => {
   const css = await read("public/credentials.css");
-  assert.match(css, /\.hope-brand \.credential-overview \.hope-text-link:focus-visible\s*\{\s*outline-color: #f7f5f0;/);
-  assert.ok(contrast("#f7f5f0", "#101828") >= 3);
+  assert.match(css, /\.hope-brand \.credential-overview \.hope-text-link:focus-visible\s*\{\s*outline-color: #f9f1e1;/);
+  assert.ok(contrast("#f9f1e1", "#111314") >= 3);
 });
 
 test("changed contrast styles have new export cache identifiers", async () => {

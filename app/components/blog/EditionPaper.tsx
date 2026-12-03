@@ -26,5 +26,5 @@ export const editionColors = {
   "--edition-ink": "var(--edition-dark-ink, var(--art-ink))",
   "--edition-paper": "var(--edition-dark-paper, var(--art-paper))",
   "--edition-material": "var(--edition-dark-material, var(--art-light))",
-  "--edition-accent": "var(--edition-dark-accent, var(--art-pop))",
+  "--edition-accent": "var(--edition-dark-accent, var(--edition-spot, var(--art-pop)))",
 } as CSSProperties;

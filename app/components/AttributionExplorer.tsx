@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  type CSSProperties,
   type ChangeEvent,
   useEffect,
   useMemo,
@@ -643,9 +642,6 @@ export default function AttributionExplorer({
                     {rows.map((row) => {
                       const isSelected = filters.agent === row.agent.id;
                       const descriptionId = `${chartId}-${row.agent.id}-description`;
-                      const traceStyle = {
-                        "--agent-accent": row.agent.tone,
-                      } as CSSProperties;
 
                       return (
                         <li
@@ -659,7 +655,6 @@ export default function AttributionExplorer({
                               isSelected ? " is-selected" : ""
                             }`}
                             disabled={!interactive}
-                            style={traceStyle}
                             aria-pressed={isSelected}
                             aria-controls={evidenceId}
                             onClick={() => focusAgent(row.agent.id)}

@@ -13,6 +13,7 @@ export default function CapabilitiesPage() {
   return (
     <RouteFrame current="capabilities">
       <RouteIntro
+        pressId="capabilities"
         code={`How I help / ${String(capabilityIndexRows.length).padStart(2, "0")} systems`}
         title="Tools other teams can use."
         summary="Find capabilities for security, agent coordination, infrastructure, and browsers, with links to the code and documentation."

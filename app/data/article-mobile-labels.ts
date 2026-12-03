@@ -300,7 +300,7 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
       { label: "Workers 2 and 3", location: "Lower lanes", meaning: "Their three tests each are shorter." },
     ] },
     { orientation: "The tiles keep their letters as they change which worker runs them.", parts: [
-      { label: "Long blocks", location: "Amber tiles", meaning: "One moves into each of the three lanes." },
+      { label: "Long blocks", location: "Long labeled tiles", meaning: "One moves into each of the three lanes." },
       { label: "Last worker", location: "Dashed line", meaning: "The finish moves earlier in this example." },
     ] },
     { orientation: "The new layout holds the same nine test blocks as the opening layout.", parts: [
@@ -324,7 +324,7 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
   ],
   "where-the-proof-stops": [
     {
-      orientation: "The amber marker follows the single translation discussed in the proof, from left to right.",
+      orientation: "The outlined marker follows the single translation discussed in the proof, from left to right.",
       parts: [
         { label: "LCNF input", location: "Left", meaning: "The Lean representation the source evaluator describes." },
         { label: "LNIR output", location: "Right", meaning: "The lower-level representation the target evaluator describes." },
@@ -347,8 +347,8 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
     {
       orientation: "The bars show fractions of each named input set, with the proved count and its denominator printed above.",
       parts: [
-        { label: "Proved", location: "Solid teal segment", meaning: "The receipt counts the declaration as covered by the modeled proof." },
-        { label: "Translated without proof", location: "Solid amber segment", meaning: "The measured path produced a translation outside the proof count." },
+        { label: "Proved", location: "First solid segment", meaning: "The receipt counts the declaration as covered by the modeled proof." },
+        { label: "Translated without proof", location: "Vertical stripes", meaning: "The measured path produced a translation outside the proof count." },
         { label: "Rejected", location: "Striped segment", meaning: "The measured path rejected it. This is not a judgment about stock Lean." },
       ],
     },

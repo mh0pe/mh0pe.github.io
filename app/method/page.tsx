@@ -14,6 +14,7 @@ export default function MethodPage() {
   return (
     <RouteFrame current="method">
       <RouteIntro
+        pressId="method"
         code="Development & AI"
         title="Build capability. Keep responsibility."
         summary="I use AI to explore more options. I keep responsibility for choosing what to build, checking what it does, and leaving enough context for the next person to change it."

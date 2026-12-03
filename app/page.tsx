@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { ashCasePath, ReaderStyles, ScanPair } from "./components/AshReaderPath";
+import { pressAttributes, RoutePress } from "./components/RoutePress";
 import { CredentialBadge } from "./components/v2/CredentialBadge";
 import { SourceLink } from "./components/v2/Evidence";
 import { RouteFrame } from "./components/v2/RouteFrame";
@@ -65,7 +66,9 @@ export default function HomePage() {
       <ReaderStyles />
       <div className="landing-story">
         <span className="anchor-alias" id="top" aria-hidden="true" />
-        <section className="ash-lead shell" data-ash-path="home" data-home-section="opening" aria-labelledby="home-title">
+        <section className="ash-lead shell route-press-hero route-press-paired" {...pressAttributes("home")}
+          data-ash-path="home" data-home-section="opening" aria-labelledby="home-title">
+          <RoutePress id="home" />
           <div className="ash-words">
             <h1 id="home-title">I made missing checks <em>visible.</em></h1>
             <p className="ash-deck">I changed Automated Security Helper to flag checks that never ran, and to tell an operator when supported scanner data is too old.</p>

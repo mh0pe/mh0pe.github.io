@@ -41,6 +41,7 @@ export default function CredentialsPage() {
     <RouteFrame current="credentials">
       <CredentialListData credentials={publicCredentials} />
       <RouteIntro
+        pressId="credentials"
         code={`Credentials / ${publicCredentials.length} earned`}
         title="Learning is part of the architecture."
         summary="Browse the credentials I’ve earned and open each issuer’s record to see what it covered."

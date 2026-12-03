@@ -9,6 +9,9 @@
   const colors = matchMedia("(forced-colors: active)");
   const connection = navigator.connection;
   let quiet = false, failed = false, imported = false, loading = false, pageActive = true;
+  const preferenceKey = "portfolio:still-illustrations";
+  function readPreference() { try { return localStorage.getItem(preferenceKey) === "1"; } catch { return false; } }
+  quiet = readPreference();
   let active = null, handle = null, scheduled = 0, lastFrame = -1;
   let stageReady = false, readingScroll = false, originY = 0, originFrame = 70, framePerPixel = 0, scrollPosition = scrollY, positioning = 0;
   let focusOrigin = null;
@@ -258,10 +261,10 @@
   addEventListener("scroll", () => { if (scrollY !== scrollPosition) { scrollPosition = scrollY; readingScroll = true; schedule(); } }, { passive: true });
   addEventListener("resize", fitRail, { passive: true });
   addEventListener("hashchange", schedule);
-  addEventListener("pageshow", () => { pageActive = true; document.addEventListener("focusin", focusChanged); rememberFocus(document.activeElement); stages.forEach(stage => observer.observe(stage)); resizer?.observe(article); schedule(); });
+  addEventListener("pageshow", () => { pageActive = true; quiet = readPreference(); syncButtons(); document.addEventListener("focusin", focusChanged); rememberFocus(document.activeElement); stages.forEach(stage => observer.observe(stage)); resizer?.observe(article); schedule(); });
   article.addEventListener("toggle", schedule, true);
   for (const button of quietControls) button.addEventListener("click", () => {
-    preserveReadingPosition(() => { quiet = !quiet; stop(); fitRail(); });
+    preserveReadingPosition(() => { quiet = !quiet; try { localStorage.setItem(preferenceKey, quiet ? "1" : "0"); } catch { /* This page still honors the choice. */ } stop(); fitRail(); });
   });
   const preferenceChanged = () => preserveReadingPosition(() => { if (!allowed()) stop(); fitRail(); });
   reduced.addEventListener("change", preferenceChanged);

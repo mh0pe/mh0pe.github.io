@@ -338,8 +338,9 @@ function normalizeNotFoundMetadata(html) {
     return "";
   });
   const recoveryLinks = htmlTags(recoveryStyles, "link");
-  invariant(recoveryLinks.length === sharedStylesheets.length && recoveryLinks.every((tag, index) => (
-    attribute(tag, "rel") === "stylesheet" && attribute(tag, "href")?.split("?")[0] === `/${sharedStylesheets[index]}`
+  const recoverySheets = [...sharedStylesheets, "route-press.css"];
+  invariant(recoveryLinks.length === recoverySheets.length && recoveryLinks.every((tag, index) => (
+    attribute(tag, "rel") === "stylesheet" && attribute(tag, "href")?.split("?")[0] === `/${recoverySheets[index]}`
   )), "Recovery styles are missing or out of order.");
 
   return normalized.replace(

@@ -1,3 +1,4 @@
+import { pressRun } from "../../data/wada-press";
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-css-tags -- Native links and stylesheet preserve the non-hydrated static article export. */
 import { articlePath, relatedArticles, topicFor, type BlogArticle } from "../../data/blog";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../v2/StructuredData";
@@ -69,11 +70,14 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
       <article className="journal article-page edition-sheet" data-motion-story={story} data-story-runtime="/article-motion.js" data-story-layout="inline"
         data-story-focus={direction.beats[0].section} data-story-resolve={direction.beats[1].section}
         data-topic={article.topic} data-art={direction.family} data-edition-motif={direction.family}
-        style={{ ...artStyle(direction), ...editionColors }}>
+        style={{ ...artStyle(direction), ...editionColors, ...{ "--edition-spot":pressRun(story).spot, "--edition-night-spot":pressRun(story).nightSpot } }}>
         <div className="article-opening-band edition-cover">
+        <div className="edition-utility">
+          <a className="journal-back" href="/blog/">← All writing</a>
+            <button id="illustration-settings" type="button" className="article-story__quiet" data-story-quiet data-story-global-control hidden>Still view for all illustrations</button>
+        </div>
         <EditionPaper slug={story} phase="cover" />
         <header className="shell article-opening">
-          <a className="journal-back" href="/blog/">← All writing</a>
           <div className="article-opening__grid">
             <div className="article-opening__words">
               <p className="journal-eyebrow">{topic.label} <span aria-hidden="true">/</span> {article.project}</p>
@@ -81,40 +85,11 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
               <p className="article-deck">{article.deck}</p>
               {story === "zero-findings" ? <ArticleProofLinks /> : coverSource ? (
                 <p className="edition-cover__source">
-                  <a href={coverSource.href}>Source: {coverSource.label}</a>
+                  <a href={coverSource.href}>{coverSource.label}</a>
                 </p>
               ) : null}
               <p className="article-byline">By <a href="/#experience">Madison Hope Steiner</a></p>
-              <p className="article-dates">
-                Covers work from {formatWorkRange(dates.work)}
-                <span aria-hidden="true"> · </span>Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
-                {dates.updated ? <><span aria-hidden="true"> · </span>Updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
-              </p>
-              {copies.length ? (
-                <div className="article-syndication">
-                  <span className="article-syndication__label" id="article-syndication-label">Also on</span>
-                  <ul aria-labelledby="article-syndication-label">
-                    {copies.map((copy) => (
-                      <li key={copy.platform}>
-                        {copy.status === "live" && copy.href ? (
-                          <a href={copy.href} target="_blank" rel="noopener syndication" title={"Read on " + copy.name}>
-                            <SocialIcon id={copy.platform} />
-                            <span className="visually-hidden">{copy.name}, opens in a new tab</span>
-                          </a>
-                        ) : (
-                          <span className="article-syndication__pending" title={pendingCopyLabel(copy)} data-live-from={copy.liveFrom ?? undefined}>
-                            <SocialIcon id={copy.platform} />
-                            <span className="visually-hidden">{pendingCopyLabel(copy)}</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              <ul className="journal-tags" aria-label="Article topics">
-                {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
-              </ul>
+
             </div>
           </div>
         </header>
@@ -132,7 +107,6 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 <a href="#sources">Code and further reading</a>
               </nav>
             </details>
-            <button id="illustration-settings" type="button" className="article-story__quiet" data-story-quiet data-story-global-control hidden>Still view for all illustrations</button>
           </aside>
             {story === "zero-findings" ? <ScanPair essay /> : null}
             <div className="article-overview" id="overview">
@@ -193,6 +167,38 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
                 </li>
               ))}</ul>
               {article.linkedinPost ? <a className="article-discussion" href={article.linkedinPost.href} target="_blank" rel="noopener">{article.linkedinPost.label} <span aria-hidden="true">↗</span><span className="visually-hidden">, opens in a new tab</span></a> : null}
+              <div className="edition-publication">
+              <p className="article-dates">
+                Covers work from {formatWorkRange(dates.work)}
+                <span aria-hidden="true"> · </span>Posted <time dateTime={dates.published}>{formatDay(dates.published)}</time>
+                {dates.updated ? <><span aria-hidden="true"> · </span>Updated <time dateTime={dates.updated}>{formatDay(dates.updated)}</time></> : null}
+              </p>
+              {copies.length ? (
+                <div className="article-syndication">
+                  <span className="article-syndication__label" id="article-syndication-label">Also on</span>
+                  <ul aria-labelledby="article-syndication-label">
+                    {copies.map((copy) => (
+                      <li key={copy.platform}>
+                        {copy.status === "live" && copy.href ? (
+                          <a href={copy.href} target="_blank" rel="noopener syndication" title={"Read on " + copy.name}>
+                            <SocialIcon id={copy.platform} />
+                            <span>{copy.name}</span><span className="visually-hidden">, opens in a new tab</span>
+                          </a>
+                        ) : (
+                          <span className="article-syndication__pending" title={pendingCopyLabel(copy)} data-live-from={copy.liveFrom ?? undefined}>
+                            <SocialIcon id={copy.platform} />
+                            <span>{pendingCopyLabel(copy)}</span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <ul className="journal-tags" aria-label="Article topics">
+                {article.tags.map((tag) => <li key={tag}><a href={"/blog/?tag=" + encodeURIComponent(tag) + "#topic-" + article.topic}>{tag}</a></li>)}
+              </ul>
+              </div>
               {article.relatedCase ? <a className="article-case-link" href={article.relatedCase.href}>{article.relatedCase.label} <span aria-hidden="true">→</span></a> : null}
             </section>
           </div>

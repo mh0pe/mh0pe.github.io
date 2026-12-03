@@ -73,7 +73,7 @@ export function TurboLeanWorld({ p, frame, id }: { p: Ink; frame: number; id: st
       <path d="M801 395H877" stroke={p.ink} strokeOpacity=".55" strokeWidth="2" strokeDasharray="7 7" />
     </g> : null}
     {phase === 3 ? <g data-proof-boundary="measured-receipt">
-      <defs><pattern id={id + "-excluded"} patternUnits="userSpaceOnUse" width="15" height="15"><path d="M0 15 15 0" stroke={p.ink} strokeWidth="3" opacity=".26" /></pattern></defs>
+      <defs><pattern id={id + "-no-proof"} patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill={p.accent}/><path d="M2 0V12" stroke={p.ink} strokeWidth="2"/></pattern><pattern id={id + "-excluded"} patternUnits="userSpaceOnUse" width="15" height="15"><path d="M0 15 15 0" stroke={p.ink} strokeWidth="3" opacity=".26" /></pattern></defs>
       {turboLeanReceipt.rows.map((row, i) => {
         const y = 244 + i * 143;
         const proved = 1084 * row.proved / row.total;
@@ -86,13 +86,13 @@ export function TurboLeanWorld({ p, frame, id }: { p: Ink; frame: number; id: st
           <g transform={`translate(98 ${y}) scale(1 ${reveal})`}>
             <rect width="1084" height="62" fill={p.paper} stroke={p.ink} strokeWidth="3" />
             <rect data-turbo-category="proved" width={proved} height="62" fill={p.material} />
-            <rect data-turbo-category="translated-without-proof" x={proved} width={unproved} height="62" fill={p.accent} />
+            <rect data-turbo-category="translated-without-proof" x={proved} width={unproved} height="62" fill={`url(#${id}-no-proof)`} />
             <rect data-turbo-category="rejected" x={proved + unproved} width={excluded} height="62" fill={`url(#${id}-excluded)`} />
             <rect width="1084" height="62" fill="none" stroke={p.ink} strokeWidth="3" />
           </g>
         </g>;
       })}
-      {[["Proved", p.material, 98], ["No proof", p.accent, 466], ["Rejected", `url(#${id}-excluded)`, 850]].map(([text, fill, at]) =>
+      {[["Proved", p.material, 98], ["No proof", `url(#${id}-no-proof)`, 466], ["Rejected", `url(#${id}-excluded)`, 850]].map(([text, fill, at]) =>
         <g key={text}><rect x={at} y="678" width="46" height="40" fill={String(fill)} stroke={p.ink} strokeWidth="2" /><Label x={Number(at) + 62} y={711} text={text} p={p} /></g>)}
       <Label x={98} y={761} text="Batteries count corrected: 59 to 53" p={p} size={30} />
     </g> : null}

@@ -33,6 +33,7 @@ export default function AboutPage() {
   return (
     <RouteFrame current="about">
       <RouteIntro
+        pressId="about"
         code="Experience / Organizational range"
         title="Experience across industries."
         summary="My work spans security, financial systems, automotive data and cloud platforms."

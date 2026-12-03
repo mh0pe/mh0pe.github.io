@@ -72,7 +72,7 @@ html[data-theme="dark"] .edition-sheet {
   --edition-dark-paper: color-mix(in srgb, var(--art-ink) 62%, #101722);
   --edition-dark-ink: color-mix(in srgb, var(--art-paper) 93%, white);
   --edition-dark-material: color-mix(in srgb, var(--art-ink) 83%, var(--art-light));
-  --edition-dark-accent: var(--art-pop);
+  --edition-dark-accent: var(--edition-night-spot, var(--art-pop));
 }
 .edition-sheet .edition-cover {
   position: relative;
@@ -85,7 +85,7 @@ html[data-theme="dark"] .edition-sheet {
   --hope-carbon: var(--edition-ink);
   --hope-ink-muted: color-mix(in srgb, var(--edition-ink) 83%, var(--edition-paper));
   --hope-blue: var(--edition-ink);
-  --journal-accent: var(--edition-mark);
+  --journal-accent: var(--edition-ink);
 }
 .edition-cover__art, .edition-seam, .edition-colophon__art {
   display: block;
@@ -244,17 +244,17 @@ html[data-theme="dark"] .edition-sheet {
     position: relative;
     inset: auto;
     z-index: 0;
-    block-size: clamp(8rem, 33vw, 15rem);
-    background: var(--edition-stock), var(--edition-paper);
-    border-block-end: 1px solid var(--edition-ray);
+    /* Give the object an actual opening spread, not a cropped masthead strip. */
+    block-size: clamp(9rem, 53vw, 18rem);
+    background: transparent;
   }
-  .edition-sheet .edition-cover__art > svg { justify-self: center; inline-size: 100%; block-size: 174%; margin: 0; }
+  .edition-sheet .edition-cover__art > svg { justify-self: center; inline-size: 108%; block-size: 110%; margin: 0; }
   .hope-brand .edition-sheet .edition-cover > .article-opening { padding: .4rem var(--edition-margin) 1.35rem; }
   .edition-sheet .edition-cover .article-opening__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .edition-sheet .edition-cover .journal-back { margin-block-end: .3rem; }
   .hope-brand .edition-sheet .edition-cover .article-opening h1 { max-width: 21ch; font-size: clamp(2.4rem, 8.9vw, 4.75rem); line-height: 1.045; }
   .edition-sheet .edition-cover .article-deck { max-width: 49ch; font-size: clamp(1.05rem, 3vw, 1.24rem); }
-  .edition-sheet[data-art="receipts"] .edition-cover__art { block-size: clamp(4.25rem, 17vw, 7rem); }
+  .edition-sheet[data-art="receipts"] .edition-cover__art { block-size: clamp(9rem, 53vw, 18rem); }
   .hope-brand .edition-sheet .article-reading > .ash-plate--essay {
     padding: .95rem;
   }
@@ -279,3 +279,29 @@ html[data-theme="dark"] .edition-sheet {
   .edition-sheet :is(.edition-seam,.edition-colophon__art) { block-size: .36in; print-color-adjust: exact; }
   .edition-sheet .ash-plate--essay { break-inside: avoid; }
 }
+.edition-utility {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 1rem;
+  padding: .25rem var(--edition-margin); background: var(--edition-paper); color: var(--edition-ink);
+}
+.edition-sheet .edition-utility .journal-back, .edition-sheet .edition-utility .article-story__quiet {
+  display:inline-flex; align-items:center; min-height:44px; margin:0; padding:0;
+  background:transparent; border:0; color:inherit; font:500 .9rem/1.35 var(--hope-sans);
+  text-decoration:underline; text-underline-offset:.2em;
+}
+.edition-sheet .edition-utility .article-story__quiet[hidden] { display:none !important; }
+.edition-sheet .edition-utility .article-story__quiet[aria-pressed="true"] { font-weight:700; text-decoration-style:double; }
+.edition-sheet .edition-cover :is(.journal-eyebrow,.article-byline,.article-byline a) { color: var(--edition-ink); }
+.edition-publication { margin-block:2rem; border-block-start:1px solid currentColor; padding-block-start:1rem; }
+.edition-publication .article-syndication { display:block; color:inherit; margin: .5rem 0; }
+.edition-publication .article-syndication ul { gap:0 1rem; }
+.edition-publication .article-syndication :is(a,.article-syndication__pending) {
+  width:auto; height:auto; min-height:44px; gap:.45rem; color:inherit; border-radius:0;
+}
+.edition-publication .article-syndication__pending { cursor:auto; opacity:1; font-size:.875rem; }
+.edition-publication .article-syndication svg { flex:none; width:1rem; }
+.edition-sheet .article-introduction > p, .edition-sheet .article-section__beat > p { max-width:60ch; }
+@media (max-width:32rem) {
+  .edition-utility { gap:0 .55rem; }
+  .edition-sheet .edition-utility .article-story__quiet { font-size:.82rem; }
+}
+@media print { .edition-sheet .edition-utility { display:none; } }

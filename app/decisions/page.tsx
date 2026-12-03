@@ -12,7 +12,7 @@ export const metadata = routeMetadata(
 export default function DecisionsPage() {
   return (
     <RouteFrame current="decisions" motif="decisions">
-      <RouteIntro code="Architecture decisions" title="The trade-off is part of the architecture." summary="A policy test can fail for the wrong reason. I chose to test the rule that produced the failure, not just the exit code. It takes more work to maintain those tests, but they protect the meaning of the result.">
+      <RouteIntro pressId="decisions" code="Architecture decisions" title="The trade-off is part of the architecture." summary="A policy test can fail for the wrong reason. I chose to test the rule that produced the failure, not just the exit code. It takes more work to maintain those tests, but they protect the meaning of the result.">
         <a className="hope-text-link" href="#guard-fail-closed">Read the policy testing decision</a>
       </RouteIntro>
       <section className="route-section" aria-labelledby="decision-register-title">

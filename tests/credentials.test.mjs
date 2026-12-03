@@ -127,8 +127,8 @@ test("credential verification names retain their visible label for voice control
 
 test("keeps credential metadata readable and the smallest accent AA-safe", async () => {
   const css = await readFile(new URL("public/credentials.css", root), "utf8");
-  assert.match(css, /--credential-accent:\s*#6b5518/);
-  assert.match(css, /data-theme="dark"[\s\S]*?--credential-accent:\s*#d7b866/);
+  assert.match(css, /--credential-accent:\s*#635a3a/);
+  assert.match(css, /data-theme="dark"[\s\S]*?--credential-accent:\s*#ebd3a2/);
   assert.match(css, /\.credential-card__record code\s*\{[\s\S]*?font-size:\s*0\.7rem/);
   assert.match(css, /\.credential-card__verify\s*\{[\s\S]*?font-size:\s*0\.78rem/);
 });

@@ -1,13 +1,13 @@
 /* Primitive palette -> semantic roles -> editorial components. */
 :root {
-  --edition-paper-50: #faf7f0;
-  --edition-paper-100: #eee8dd;
-  --edition-ink-900: #182239;
-  --edition-ink-700: #536078;
-  --edition-blue-600: #3549bf;
-  --edition-apricot-300: #f4b87b;
+  --edition-paper-50: #fbf5eb;
+  --edition-paper-100: #f6ebd5;
+  --edition-ink-900: #34454c;
+  --edition-ink-700: #635a3a;
+  --edition-blue-600: #064f6e;
+  --edition-apricot-300: #ebd3a2;
   --edition-surface: var(--edition-paper-50);
-  --edition-surface-raised: #fffdf8;
+  --edition-surface-raised: #fdfbf6;
   --edition-surface-soft: var(--edition-paper-100);
   --edition-text: var(--edition-ink-900);
   --edition-muted: var(--edition-ink-700);
@@ -20,19 +20,38 @@
   --edition-duration-enter: 540ms;
   --edition-ease: cubic-bezier(.16,1,.3,1);
   --edition-cover-radius: .35rem;
-  --edition-footer-muted: #b6c2d8;
+  --edition-footer-muted: #c5b185;
+  --edition-visited: #884320;
+  --edition-control: #827652;
+  --edition-night-paper: #111314;
+  --edition-night-type: #f9f1e1;
 }
+/* Model names and distinct markers identify rows; lengths encode the measure.
+   A single comparison ink avoids awarding the warmest hue to any vendor. */
+.hope-brand .attribution-traces { --agent-accent:#aac3ce; }
+.hope-brand .attribution-traces [aria-pressed="true"] { --agent-accent:#ebd3a2; }
+.hope-brand { --hope-layer-foundations:#064f6e; --hope-layer-security:#394d38; --hope-layer-tools:#884320; --hope-layer-ai:#594567; }
+html[data-theme="dark"] .hope-brand { --hope-layer-foundations:#aac3ce; --hope-layer-security:#b5decc; --hope-layer-tools:#d9ac7c; --hope-layer-ai:#c0a9b3; }
+
 html[data-theme="dark"] {
-  --edition-surface: #111827;
-  --edition-surface-raised: #1b263b;
-  --edition-surface-soft: #202d44;
-  --edition-text: #f7f5f0;
-  --edition-muted: #b5c0d4;
-  --edition-action: #b8c5ff;
+  --edition-surface: #111314;
+  --edition-surface-raised: #1e2528;
+  --edition-surface-soft: #273338;
+  --edition-text: #f9f1e1;
+  --edition-muted: #c5b185;
+  --edition-action: #aac3ce;
+  --edition-visited: #d9ac7c;
+  --edition-control: #af9e74;
 }
 .hope-brand {
   --hope-porcelain: var(--edition-surface);
   --hope-carbon: var(--edition-text);
+  --hope-porcelain-deep: var(--edition-surface-soft);
+  --hope-blue: var(--edition-action);
+  --hope-copper: var(--edition-visited);
+  --hope-green-dark: var(--edition-muted);
+  --hope-green: var(--edition-highlight);
+  --hope-hairline: var(--edition-line);
   --hope-ink-muted: var(--edition-muted);
   background: var(--edition-surface);
 }
@@ -552,3 +571,27 @@ html[data-theme="dark"] .hope-brand {
 .case-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .5ch; margin: 0; padding: 0; list-style: none; }
 .case-breadcrumb li + li::before { content: "/"; margin-right: .5ch; }
 .hope-brand .journal-entry__date { margin: .5rem 0 0; font-size: .86rem; color: var(--hope-ink-muted); }
+/* Common reading and interaction inks, Wada combination 343. Spot colors
+   belong to diagrams. A link or keyboard focus never borrows a chart meaning. */
+.hope-brand :is(.article-section__sources,.source-list,.article-sources,.article-introduction,.article-overview) a {
+  text-decoration: underline; text-underline-offset: .19em;
+}
+.hope-brand :is(.source-list,.article-introduction,.article-overview) a:visited { color: var(--edition-visited); }
+.hope-brand :where(a, button, summary, input, select):focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+.hope-brand :where(input, select) { accent-color: var(--edition-action); }
+.hope-brand ::selection { background: var(--edition-action); color: var(--edition-surface-raised); }
+html .hope-brand :is(.site-footer,.proof-models,.attribution-section) {
+  --hope-carbon: #111314; --hope-carbon-soft: #1e2528; --hope-porcelain: #f9f1e1;
+  --hope-ink-muted: #c5b185; --hope-blue: #aac3ce; --hope-blue-on-dark: #aac3ce;
+  --hope-green: #ebd3a2; --hope-green-dark: #ebd3a2; --hope-copper-on-dark: #d9ac7c;
+  --edition-control: #af9e74; --edition-visited: #d9ac7c; --edition-action: #aac3ce;
+}
+.hope-brand .site-header .primary-nav a[aria-current="page"] {
+  text-decoration: underline; text-underline-offset: .5em; text-decoration-thickness: 2px;
+}
+@media (forced-colors:active) {
+  .hope-brand :where(a, button, summary, input, select):focus-visible { outline: 2px solid Highlight; }
+  .hope-brand :is(.source-list,.article-introduction,.article-overview) a:visited { color: VisitedText; }
+}

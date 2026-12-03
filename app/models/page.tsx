@@ -12,6 +12,7 @@ export default function ModelsPage() {
   return (
     <RouteFrame current="models" motif="models">
       <RouteIntro
+        pressId="models"
         code="Models / Collaboration"
         title="The models I work with."
         summary="See which AI models are associated with my public work, how those associations are established, and which code changes they point to."

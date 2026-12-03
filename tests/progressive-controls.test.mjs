@@ -96,7 +96,7 @@ test("a failed theme save keeps the current choice through observers and page re
     assert.equal(rootElement.dataset.theme, chosen);
     assert.equal(rootElement.style.colorScheme, chosen);
     assert.equal(attributes.get("aria-label"), `Theme: switch to ${initial} mode`);
-    assert.equal(meta.content, chosen === "dark" ? "#111827" : "#f7f5f0");
+    assert.equal(meta.content, chosen === "dark" ? "#111314" : "#fbf5eb");
     stored = initial;
     events.get("storage")({ key: "mhs-color-theme" });
     assert.equal(rootElement.dataset.theme, initial, "an explicit update in another tab still synchronizes");

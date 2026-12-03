@@ -21,7 +21,7 @@ const html = (await read("pages-dist/index.html")).replaceAll("<!-- -->", "");
 
 test("route-only art direction follows the existing theme in delivered CSS order", () => {
   const styles = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1].split("?")[0]);
-  assert.deepEqual(styles, ["/route-styles/home.css", "/ash-reader.css", "/living-architecture.css", "/landing-story.css", "/editorial-art.css"]);
+  assert.deepEqual(styles, ["/route-styles/home.css", "/route-press.css", "/ash-reader.css", "/living-architecture.css", "/landing-story.css", "/editorial-art.css"]);
 });
 
 test("the homepage has no remaining dependency on legacy living-system styles", async () => {
@@ -44,7 +44,7 @@ test("the homepage has no remaining dependency on legacy living-system styles", 
     }
   });
   const remaining = (await Promise.all([
-    "public/route-styles/home.css", "public/living-architecture.css", "public/landing-story.css", "public/editorial-art.css",
+    "public/route-styles/home.css", "public/route-press.css", "public/ash-reader.css", "public/living-architecture.css", "public/landing-story.css", "public/editorial-art.css",
     "public/theme.js", "public/interactions.js",
   ].map(read))).join("\n") + html;
   for (const name of keyframes) assert.ok(!remaining.includes(name), `Legacy keyframe still used: ${name}`);

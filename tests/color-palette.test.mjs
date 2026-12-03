@@ -93,9 +93,9 @@ test("legacy dark visualizations use coordinated light-on-ink colors", () => {
 
 test("theme metadata and runtime use the actual page surface colors", () => {
   const layout = read("app/layout.tsx"), runtime = read("public/theme.js");
-  for (const tokens of [light, dark]) {
-    assert.ok(layout.includes(`color: "${tokens["--hope-porcelain"]}"`));
-    assert.ok(runtime.includes(`"${tokens["--hope-porcelain"]}"`));
+  const sheet = read("public/editorial-system.css");
+  for (const shade of ["#fbf5eb","#111314"]) {
+    assert.ok(sheet.includes(shade)); assert.ok(layout.includes(`color: "${shade}"`)); assert.ok(runtime.includes(`"${shade}"`));
   }
   assert.match(read("app/components/v2/RouteStyles.tsx"), /portfolio-v3\.css\?v=20261003-palette-contrast/);
   assert.match(layout, /theme\.js\?v=20261003-palette/);

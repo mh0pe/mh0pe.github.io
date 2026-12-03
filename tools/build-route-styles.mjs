@@ -10,7 +10,7 @@ import { compactStylesheet, sharedStylesheets } from "./export-stylesheets.mjs";
 // included even when a filter, disclosure or motion control has not opened yet.
 const sharedFamilies = [
   "hope-brand", "hope-button", "hope-text-link", "shell", "visually-hidden", "skip-link", "anchor-alias",
-  "site-", "primary-nav", "mobile-nav", "theme-", "section", "route-",
+  "site-", "primary-nav", "mobile-nav", "theme-", "section", "route-", "press-",
   "button-row", "text-action", "micro-label", "is-", "has-", "js-",
 ];
 export const routeFamilies = {
@@ -35,11 +35,14 @@ export function includesRouteClass(route, className) {
 export function includesRouteSelector(route, selector) {
   try {
     const parsed = selectorParser().astSync(selector);
-    // Keep the entire selector list if any branch could apply. Classes nested
-    // in :not(), :is(), :has(), etc. are deliberately not used to exclude rules.
-    return parsed.nodes.some((branch) => !branch.nodes.some((node) => (
-      node.type === "class" && !includesRouteClass(route, node.value)
-    )));
+    // Only exclude positive requirements. A :where/:is alternative containing
+    // any possible branch keeps the original whole rule. Negations, relational
+    // queries, unknown syntax, cascade layers and ordering are untouched.
+    const impossible = branch => branch.nodes.some(node =>
+      (node.type === "class" && !includesRouteClass(route, node.value))
+      || (node.type === "pseudo" && [":is",":where"].includes(node.value)
+        && node.nodes?.length && node.nodes.every(impossible)));
+    return parsed.nodes.some(branch => !impossible(branch));
   } catch {
     // Future syntax must cost extra bytes, never silently lose its styling.
     return true;
@@ -55,10 +58,17 @@ export function routeStylesheet(source, route, filename) {
       if (ancestor.type === "atrule" && /keyframes$/i.test(ancestor.name)) return;
       ancestor = ancestor.parent;
     }
-    if (!includesRouteSelector(route, rule.selector)) rule.remove();
+    // An explicit different page in a selector cannot match this page. Never
+    // rewrite negations or complex alternatives containing a data-route test.
+    const choices = rule.selectors.filter(s => {
+      const exact = /^[^:[]*\[data-route=["']([\w-]+)["']\]/.exec(s);
+      return !exact || exact[1] === route;
+    });
+    if (!choices.length || !includesRouteSelector(route, choices.join(","))) { rule.remove(); return; }
+    rule.selector = choices.join(",");
   });
-  // Keep every at-rule wrapper, keyframe, font, property and layer declaration.
-  // Empty wrappers are harmless and retain the exact cascade/layer ordering.
+  root.walkAtRules(/^(media|supports|container)$/, node => { if (!node.nodes?.length) node.remove(); });
+  // Even empty cascade layers have meaning; only empty conditional groups go.
   return compactStylesheet(root.toString(), filename);
 }
 

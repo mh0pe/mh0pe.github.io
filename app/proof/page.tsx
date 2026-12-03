@@ -19,6 +19,7 @@ export default function ProofPage() {
   return (
     <RouteFrame current="proof">
       <RouteIntro
+        pressId="proof"
         code="Evidence / Public work"
         title="Follow each result back to the work."
         summary="Start with a result, then open the supporting releases, reviews, code changes, tests, and documentation."

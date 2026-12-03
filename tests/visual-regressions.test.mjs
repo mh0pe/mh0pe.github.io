@@ -192,7 +192,7 @@ test("fixed dark chambers keep readable foregrounds and mobile-safe lineage link
 
   assert.match(
     credentialCss,
-    /\.hope-brand \.credential-overview\s*\{[\s\S]*?background:\s*#101828;[\s\S]*?color:\s*#f7f5f0;[\s\S]*?color-scheme:\s*dark;/,
+    /\.hope-brand \.credential-overview\s*\{[\s\S]*?background:\s*#111314;[\s\S]*?color:\s*#f9f1e1;[\s\S]*?color-scheme:\s*dark;/,
   );
   assert.match(
     brandCss,

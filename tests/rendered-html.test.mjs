@@ -96,7 +96,7 @@ test("renders one visual landing journey with four distinct contribution stories
     /bring security checks across multiple projects into one report without losing where each finding came from/i,
   );
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /<main id="main-content" tabindex="-1" data-route="home">/i);
+  assert.match(html, /<main id="main-content" tabindex="-1" data-route="home" data-route-edition="home">/i);
   assert.doesNotMatch(html, /data-visualization="hope-line"/i);
   assert.match(html, /<h2 id="work-title">Selected work<\/h2>/);
   assert.deepEqual(

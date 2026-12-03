@@ -19,6 +19,7 @@ export default function WorkPage() {
       {/* eslint-disable-next-line @next/next/no-css-tags -- Static export stylesheet. */}
       <link rel="stylesheet" href="/living-architecture.css?v=20261022-catalog" />
       <RouteIntro
+        pressId="work"
         code="Work / 04 systems"
         title="Four systems, built for the next team."
         summary="Four open-source projects that make systems easier to secure, extend, or hand off."

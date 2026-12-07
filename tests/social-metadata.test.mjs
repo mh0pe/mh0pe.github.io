@@ -89,8 +89,8 @@ test("all indexed documents have complete page-specific social metadata", async 
       assert.ok(article.citation.length);
       // Articles carry their recorded dates. Case studies stay undated.
       const dates = entry.path.startsWith("/blog/") ? articleDates.articles[entry.path.split("/")[2]] : undefined;
-      assert.equal(article.datePublished, dates?.published);
-      assert.equal(article.dateModified, dates ? dates.updated ?? dates.published : undefined);
+      assert.equal(article.datePublished, dates ? `${dates.published}T12:00:00Z` : undefined);
+      assert.equal(article.dateModified, dates ? `${dates.updated ?? dates.published}T12:00:00Z` : undefined);
     }
   }
 });

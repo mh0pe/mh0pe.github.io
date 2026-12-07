@@ -9,7 +9,7 @@ import { isMotionStory, motionStories } from "@/app/data/article-motion";
 import { EditionPaper, editionColors } from "./EditionPaper";
 import { ExplainerHero } from "./ExplainerHero";
 import { socialImageData } from "@/app/data/social";
-import { articleDates, formatDay, formatWorkRange, modifiedDate, workCoverage } from "@/app/data/article-dates";
+import { articleDates, formatDay, formatWorkRange, modifiedDate, schemaDateTime, workCoverage } from "@/app/data/article-dates";
 import ArticleSourceTrail from "./ArticleSourceTrail";
 import { ArtDrawing } from "./EditorialArt";
 import { articleLinkedInThreads } from "@/app/data/linkedin-writing";
@@ -54,7 +54,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
           {
             "@type": "BlogPosting", "@id": url + "#article", url, headline: article.title,
             description: article.deck, author: { "@id": site + "/#madison-hope-steiner" },
-            datePublished: dates.published, dateModified: modifiedDate(dates), temporalCoverage: coverage,
+            datePublished: schemaDateTime(dates.published), dateModified: schemaDateTime(modifiedDate(dates)), temporalCoverage: coverage,
             image: socialImageData(articlePath(article)), mainEntityOfPage: url,
             isPartOf: { "@id": site + "/blog/#journal" }, articleSection: topic.label,
             keywords: article.tags, citation: article.sources.map((source) => source.href),

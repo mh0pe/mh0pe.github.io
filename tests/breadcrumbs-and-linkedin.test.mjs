@@ -9,7 +9,7 @@ const origin = "https://mh0pe.github.io";
 const { blogArticles, articlePath } = await tsImport(new URL("app/data/blog.ts", root).href, import.meta.url);
 const { linkedinWriting, articleLinkedInThreads, caseStudyLinkedInThreads, linkedinHrefs } =
   await tsImport(new URL("app/data/linkedin-writing.ts", root).href, import.meta.url);
-const { articleDates, formatDay } = await tsImport(new URL("app/data/article-dates.ts", root).href, import.meta.url);
+const { articleDates, formatDay, schemaDateTime } = await tsImport(new URL("app/data/article-dates.ts", root).href, import.meta.url);
 
 const schema = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .flatMap(([, json]) => { const parsed = JSON.parse(json); return parsed["@graph"] ?? [parsed]; });
@@ -129,7 +129,7 @@ test("indexable pages allow full snippets and large previews; the blog index dat
     const { published } = articleDates(article.slug);
     assert.ok(blog.includes(`Posted <time dateTime="${published}">${formatDay(published)}</time>`), article.slug);
     const record = posts.find((post) => post.url === origin + articlePath(article));
-    assert.equal(record.datePublished, published, article.slug);
+    assert.equal(record.datePublished, schemaDateTime(published), article.slug);
     assert.equal(record.description, article.deck, article.slug);
   }
 });

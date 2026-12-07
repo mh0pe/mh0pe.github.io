@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { schemaDateTime } from "../data/article-dates";
 import { linkedinWriting, type LinkedInThread } from "../data/linkedin-writing";
 
 const personId = "https://mh0pe.github.io/#madison-hope-steiner";
@@ -39,7 +40,7 @@ export function linkedinMentions(threads: readonly LinkedInThread[] | undefined)
       "@type": writing.kind === "article" ? "Article" : "SocialMediaPosting",
       headline: writing.title,
       url: writing.href,
-      datePublished: writing.published,
+      datePublished: schemaDateTime(writing.published),
       author: { "@id": personId },
       publisher: { "@type": "Organization", name: "LinkedIn" },
     }];

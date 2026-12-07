@@ -63,6 +63,15 @@ export function formatWorkRange(work: ArticleDates["work"]) {
   return `${months[from.month - 1]} ${from.year} to ${months[to.month - 1]} ${to.year}`;
 }
 
+// schema.org reads datePublished and dateModified as DateTime values, and
+// Search Console flags a bare calendar day there as missing a timezone. The
+// records hold calendar days only, so each is stamped at noon UTC, an instant
+// that falls on the same calendar day from UTC-11 to UTC+11.
+export function schemaDateTime(day: string) {
+  parts(day);
+  return `${day}T12:00:00Z`;
+}
+
 // ISO 8601 month or month interval for schema.org temporalCoverage.
 export function workCoverage(work: ArticleDates["work"]) {
   const from = work.from.slice(0, 7);

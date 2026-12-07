@@ -8,7 +8,7 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 const origin = "https://mh0pe.github.io";
 const record = JSON.parse(await read("app/data/article-dates.json"));
 const { blogArticles, articlePath } = await tsImport(new URL("app/data/blog.ts", root).href, import.meta.url);
-const { articleDates, datedArticleSlugs, formatDay, formatWorkRange, modifiedDate, siteLaunched, workCoverage } =
+const { articleDates, datedArticleSlugs, formatDay, formatWorkRange, modifiedDate, schemaDateTime, siteLaunched, workCoverage } =
   await tsImport(new URL("app/data/article-dates.ts", root).href, import.meta.url);
 const { sitemapDates, stampSitemap } = await tsImport(new URL("tools/stamp-sitemap.mjs", root).href, import.meta.url);
 
@@ -80,8 +80,8 @@ for (const article of blogArticles) {
     const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? [])
       .find((entry) => entry["@type"] === "BlogPosting");
-    assert.equal(schema.datePublished, dates.published);
-    assert.equal(schema.dateModified, modifiedDate(dates));
+    assert.equal(schema.datePublished, schemaDateTime(dates.published));
+    assert.equal(schema.dateModified, schemaDateTime(modifiedDate(dates)));
     assert.equal(schema.temporalCoverage, workCoverage(dates.work));
   });
 }
@@ -100,4 +100,36 @@ test("the committed sitemap carries each article's modification date and no inve
   assert.ok(sitemap.includes(`<loc>${origin}/blog/</loc><lastmod>${latest}</lastmod>`));
   assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, dates.size, "only pages with a recorded date carry lastmod");
   assert.throws(() => stampSitemap("<urlset></urlset>"), /missing from the sitemap/);
+});
+
+test("schemaDateTime stamps a calendar day at noon UTC and refuses anything else", () => {
+  assert.equal(schemaDateTime("2026-10-08"), "2026-10-08T12:00:00Z");
+  assert.throws(() => schemaDateTime("2026-10"), /YYYY-MM-DD/);
+  assert.throws(() => schemaDateTime("October 8, 2026"), /YYYY-MM-DD/);
+});
+
+test("every structured-data datePublished and dateModified carries a time and a timezone", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const pages = (await readdir(new URL("pages-dist/", root), { recursive: true }))
+    .filter((file) => file.endsWith("index.html"));
+  assert.ok(pages.length > 20, "the exported site is present");
+  const dateTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+  let checked = 0;
+  const walk = (value, page) => {
+    if (Array.isArray(value)) return value.forEach((item) => walk(item, page));
+    if (!value || typeof value !== "object") return;
+    for (const [key, item] of Object.entries(value)) {
+      if (key === "datePublished" || key === "dateModified") {
+        checked += 1;
+        assert.match(String(item), dateTime, `${page}: ${key} ${item}`);
+      } else walk(item, page);
+    }
+  };
+  for (const page of pages) {
+    const html = await read(`pages-dist/${page}`);
+    for (const [, json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      walk(JSON.parse(json), page);
+    }
+  }
+  assert.ok(checked > 0, "some pages carry dated structured data");
 });

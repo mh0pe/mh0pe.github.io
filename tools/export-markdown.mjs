@@ -44,9 +44,10 @@ function articleDates(html) {
     if (!value || typeof value !== "object" || found.published) return;
     if (Array.isArray(value)) return value.forEach(visit);
     // Only the page's own record: cited LinkedIn pieces (mentions) carry dates too.
+    // Structured data stamps each day at noon UTC; the Markdown keeps the calendar day.
     if (typeof value.datePublished === "string" && /Article|Posting/.test(String(value["@type"])) && value.mainEntityOfPage) {
-      found.published = value.datePublished;
-      found.modified = typeof value.dateModified === "string" ? value.dateModified : undefined;
+      found.published = value.datePublished.slice(0, 10);
+      found.modified = typeof value.dateModified === "string" ? value.dateModified.slice(0, 10) : undefined;
       return;
     }
     Object.values(value).forEach(visit);

@@ -99,8 +99,8 @@ for (const article of blogArticles) {
     assert.equal(schema.author["@id"], "https://mh0pe.github.io/#madison-hope-steiner");
     assert.deepEqual(schema.citation, article.sources.map((source) => source.href));
     const dates = articleDates.articles[article.slug];
-    assert.equal(schema.datePublished, dates.published);
-    assert.equal(schema.dateModified, dates.updated ?? dates.published);
+    assert.equal(schema.datePublished, `${dates.published}T12:00:00Z`);
+    assert.equal(schema.dateModified, `${dates.updated ?? dates.published}T12:00:00Z`);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, "all SVG and article IDs are unique");
     for (const match of html.matchAll(/class="([^"]*)"/g)) {

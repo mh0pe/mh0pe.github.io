@@ -5,7 +5,7 @@ import { RouteFrame } from "../components/v2/RouteFrame";
 import { pressAttributes, RoutePress } from "../components/RoutePress";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../components/v2/StructuredData";
 import { articleBySlug, articlePath, blogArticles, blogTopics, legacyEntryPoints } from "../data/blog";
-import { articleDates, formatDay, modifiedDate, newestByPublished } from "../data/article-dates";
+import { articleDates, formatDay, modifiedDate, newestByPublished, schemaDateTime } from "../data/article-dates";
 import { routeMetadata } from "../data/route-metadata";
 import { socialImageData } from "../data/social";
 import { ashEngineeringNotes } from "../data/recent-public-notes";
@@ -31,7 +31,7 @@ export default function BlogPage() {
             blogPost: blogArticles.map((article) => ({
               "@type": "BlogPosting", headline: article.title, description: article.deck,
               url: "https://mh0pe.github.io" + articlePath(article),
-              datePublished: articleDates(article.slug).published, dateModified: modifiedDate(articleDates(article.slug)),
+              datePublished: schemaDateTime(articleDates(article.slug).published), dateModified: schemaDateTime(modifiedDate(articleDates(article.slug))),
               author: { "@id": "https://mh0pe.github.io/#madison-hope-steiner" },
             })),
           },

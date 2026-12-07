@@ -21,6 +21,7 @@ interface Window {
     readonly flag: string;
     readonly automated: boolean;
     readonly preview: boolean;
+    readonly human: boolean;
     readonly enrolled: boolean;
     readonly applied: boolean;
   };

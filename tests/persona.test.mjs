@@ -6,17 +6,26 @@ import { tsImport } from "tsx/esm/api";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const { personaBootstrap, personaHomeOrder, personaLayoutFlag, personaNames, personaNextStep, personaStorageKey } =
+const { personaBootstrap, personaEssay, personaHomeOrder, personaHumanSignals, personaLayoutFlag, personaNames, personaNextStep, personaStorageKey } =
   await tsImport(new URL("app/data/persona-bootstrap.ts", root).href, import.meta.url);
 
 const homeSections = ["work", "experience", "credentials", "philosophy", "writing"];
 
 class Node {
-  constructor(tagName, id = "") {
-    this.tagName = tagName.toUpperCase(); this.id = id; this.className = ""; this.textContent = "";
-    this.dataset = {}; this.attributes = {}; this.children = []; this.href = "";
+  constructor(tagName, id = "", { top = 5000, bottom = top + 400, text = "", href = null } = {}) {
+    this.tagName = tagName.toUpperCase(); this.id = id; this.className = ""; this.textContent = text;
+    this.dataset = {}; this.attributes = {}; this.children = []; this.style = {}; this.found = {};
+    this.rect = { top, bottom }; this.open = false;
+    if (href !== null) this.attributes.href = href;
+    if (text) this.firstChild = { textContent: text };
   }
+  set href(value) { this.attributes.href = value; }
+  get href() { return this.attributes.href; }
   setAttribute(name, value) { this.attributes[name] = value; }
+  getAttribute(name) { return this.attributes[name] ?? null; }
+  getBoundingClientRect() { return this.rect; }
+  querySelector(selector) { const hit = this.found[selector]; return (Array.isArray(hit) ? hit[0] : hit) ?? null; }
+  querySelectorAll(selector) { const hit = this.found[selector]; return Array.isArray(hit) ? hit : hit ? [hit] : []; }
   append(...nodes) { this.children.push(...nodes); }
   prepend(node) { this.children.unshift(node); }
   insertBefore(node, reference) {
@@ -27,10 +36,10 @@ class Node {
 }
 
 /** The home page's top-level children: alias spans travel with the section after them. */
-function homeStory() {
+function homeStory({ heroBottom = 1100 } = {}) {
   const story = new Node("div");
   story.children = [
-    new Node("span", "top"), new Node("section"),
+    new Node("span", "top"), new Node("section", "", { top: 60, bottom: heroBottom }),
     new Node("span", "range"), new Node("span", "outcomes"), new Node("span", "atlas"), new Node("section", "work"),
     new Node("span", "record"), new Node("span", "trust"), new Node("section", "experience"),
     new Node("section", "credentials"),
@@ -41,34 +50,78 @@ function homeStory() {
   return story;
 }
 
+/** An essay with the parts the script arranges. */
+function essayPage({ overviewBottom = 1400 } = {}) {
+  const essay = new Node("article");
+  const overview = new Node("div", "overview", { top: overviewBottom - 200, bottom: overviewBottom });
+  const intro = new Node("div");
+  const closer = new Node("details");
+  const reading = new Node("div");
+  const colophon = new Node("div", "colophon");
+  const related = new Node("section", "related");
+  const sources = [
+    new Node("a", "", { text: "ASH #640: make incomplete scanner coverage explicit ", href: "https://github.com/awslabs/automated-security-helper/pull/640" }),
+    new Node("a", "", { text: "ASH #696: check the age of supported scanner data ", href: "https://github.com/awslabs/automated-security-helper/pull/696" }),
+  ];
+  const caseLink = new Node("a", "", { text: "How these checks fit into the wider ASH work ", href: "/work/automated-security-helper/" });
+  essay.children = [new Node("div", "cover"), reading, colophon, related];
+  essay.found = {
+    ".article-overview": overview, ".article-introduction": intro,
+    ".article-reading > details.article-implementation": closer,
+    ".journal-related": related, ".edition-colophon": colophon,
+    "#sources > ul > li": [new Node("li"), new Node("li")], "#sources > ul > li > a": sources, ".article-case-link": caseLink,
+  };
+  return { essay, intro, closer, colophon, related };
+}
+
 /** Runs the inline script for one page load and returns what it left behind. */
 function load({
   url = "https://mh0pe.github.io/", referrer = "", storage = new Map(), random = 0.9, now = 1_800_000_000_000,
   webdriver = false, agent = "Mozilla/5.0 (Macintosh) Chrome/140 Safari/537.36", languages = ["en-US"],
-  story = null, footer = null,
+  story = null, essay = null, footer = null, person = true,
 } = {}) {
   const location = new URL(url);
+  const listeners = new Map();
+  const announced = [];
   const document = {
     documentElement: { dataset: {} }, referrer, readyState: "complete",
-    querySelector: (selector) => (selector === ".landing-story" ? story : selector === "footer.site-footer" ? footer : null),
+    querySelector: (selector) => ({ ".landing-story": story, "article.article-page": essay, "footer.site-footer": footer })[selector] ?? null,
     createElement: (tag) => new Node(tag),
     addEventListener() {},
+    dispatchEvent: (event) => announced.push(event.type),
   };
-  const window = {};
+  const window = {
+    innerHeight: 900,
+    addEventListener: (name, handler) => listeners.set(name, handler),
+    removeEventListener: (name) => listeners.delete(name),
+  };
   const sandbox = {
     document, window, location, URL, URLSearchParams, JSON, Object, Array, Number, Boolean,
+    CustomEvent: class { constructor(type) { this.type = type; } },
     navigator: { webdriver, userAgent: agent, languages },
     localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     Date: { now: () => now }, Math: { random: () => random, max: Math.max, min: Math.min },
   };
   vm.runInNewContext(personaBootstrap, sandbox);
-  return { visitor: window.mhsPersona, dataset: document.documentElement.dataset, storage };
+  /** Fires one event the way a browser would. Returns whether anything was listening. */
+  const fire = (name = "pointermove", isTrusted = true) => {
+    const handler = listeners.get(name);
+    if (handler) handler({ isTrusted });
+    return Boolean(handler);
+  };
+  const waiting = () => [...listeners.keys()];
+  if (person) fire();
+  return { visitor: window.mhsPersona, dataset: document.documentElement.dataset, storage, fire, waiting, announced };
 }
+
+const stored = (storage) => JSON.parse(storage.get(personaStorageKey));
 
 test("the bootstrap is a self-contained inline script", () => {
   assert.doesNotMatch(personaBootstrap, /<\/script|\$\{|\bCONFIG\b/);
   assert.match(personaBootstrap, /^\(\(\) => \{/);
   assert.deepEqual([...personaNames].sort(), Object.keys(personaHomeOrder).sort());
+  assert.deepEqual([...personaNames].sort(), Object.keys(personaEssay).sort());
+  assert.ok(!personaHumanSignals.includes("scroll"), "scripts scroll, so a scroll is not a sign of a person");
   for (const name of personaNames) {
     assert.deepEqual([...personaHomeOrder[name]].sort(), [...homeSections].sort(), name);
     // Credentials read as the continuation of experience in every layout.
@@ -119,18 +172,55 @@ test("a visit with no signal stays unknown, keeps the standard layout and is not
   assert.equal(load({ url: "https://mh0pe.github.io/?utm_source=linkedin" }).visitor.source, "campaign");
 });
 
-test("the layout arm is assigned once and kept for later visits", () => {
+test("a visitor who never shows a sign of a person keeps the base page, even in a normal-looking browser", () => {
   const storage = new Map();
-  const first = load({ referrer: "https://kagi.com/", url: "https://mh0pe.github.io/blog/zero-findings/", storage, random: 0.9 });
+  const story = homeStory();
+  const { essay, intro, closer } = essayPage();
+  const footer = new Node("footer");
+  const before = story.children.map((node) => node.id);
+  const page = load({ referrer: "https://kagi.com/", url: "https://mh0pe.github.io/blog/zero-findings/", storage, story, essay, footer, person: false });
+  assert.equal(page.visitor.persona, "reader", "the visit is still classified");
+  assert.equal(page.visitor.automated, false);
+  assert.equal(page.visitor.human, false);
+  assert.equal(page.visitor.variant, null);
+  assert.equal(page.visitor.enrolled, false);
+  assert.equal(page.dataset.layout, "control");
+  assert.equal(stored(storage).variant, null, "no arm is assigned");
+  assert.deepEqual(page.waiting().sort(), [...personaHumanSignals].sort());
+
+  // Events a script makes, and scrolling, do not count.
+  assert.equal(page.fire("scroll"), false);
+  page.fire("pointermove", false);
+  page.fire("keydown", false);
+  assert.equal(page.visitor.human, false);
+  assert.deepEqual(story.children.map((node) => node.id), before);
+  assert.equal(intro.children.length + footer.children.length, 0);
+  assert.equal(closer.open, false);
+  assert.deepEqual(page.announced, []);
+});
+
+test("the layout arm is assigned when a person first shows up, once, and kept for later visits", () => {
+  const storage = new Map();
+  const first = load({ referrer: "https://kagi.com/", url: "https://mh0pe.github.io/blog/zero-findings/", storage, random: 0.9, person: false });
+  assert.equal(first.dataset.layout, "control");
+  first.fire("touchstart");
   assert.equal(first.visitor.variant, "personalized");
+  assert.equal(first.visitor.human, true);
+  assert.equal(first.visitor.enrolled, true);
   assert.equal(first.dataset.layout, "personalized");
-  const later = load({ url: "https://mh0pe.github.io/", storage, random: 0.1, now: 1_800_000_000_000 + 60_000 });
+  assert.deepEqual(first.announced, ["mhs:persona"], "the analytics runtime is told so it can report the exposure");
+  assert.deepEqual(first.waiting(), [], "it stops listening after the first sign");
+  assert.equal(stored(storage).human, 1);
+
+  // The next page is arranged before the first paint: nothing waits for a pointer.
+  const later = load({ url: "https://mh0pe.github.io/", storage, random: 0.1, now: 1_800_000_000_000 + 60_000, person: false });
   assert.equal(later.visitor.variant, "personalized");
+  assert.equal(later.visitor.applied, true);
   assert.equal(later.visitor.persona, "reader");
   assert.equal(later.visitor.visitor, "new", "a page a minute later is the same visit");
+  assert.deepEqual(later.waiting(), []);
   assert.equal(load({ referrer: "https://kagi.com/", random: 0.1 }).visitor.variant, "control");
   assert.equal(load({ referrer: "https://kagi.com/", random: 0.1 }).dataset.layout, "control");
-  assert.equal(JSON.parse(storage.get(personaStorageKey)).variant, "personalized");
 });
 
 test("a returning visitor is recognised and reclassified as their visits change", () => {
@@ -152,21 +242,25 @@ test("a returning visitor is recognised and reclassified as their visits change"
   assert.equal(fourth.visitor.visits, 3);
 });
 
-test("automated visitors are never enrolled, personalized or stored", () => {
+test("declared crawlers and automation never get a layout, an arm or stored state", () => {
   for (const options of [{ webdriver: true }, { agent: "Mozilla/5.0 (compatible; Googlebot/2.1)" }, { agent: "HeadlessChrome/140" }, { languages: [] }]) {
     const storage = new Map();
-    const { visitor, dataset } = load({ referrer: "https://kagi.com/", url: "https://mh0pe.github.io/blog/zero-findings/", storage, ...options });
-    assert.equal(visitor.automated, true);
-    assert.equal(visitor.enrolled, false);
-    assert.equal(visitor.variant, null);
-    assert.equal(dataset.layout, "control");
+    const story = homeStory();
+    const before = story.children.map((node) => node.id);
+    const page = load({ referrer: "https://kagi.com/", storage, story, person: false, ...options });
+    assert.deepEqual(page.waiting(), [], "they are not even listened for");
+    assert.equal(page.visitor.automated, true);
+    assert.equal(page.visitor.enrolled, false);
+    assert.equal(page.visitor.variant, null);
+    assert.equal(page.dataset.layout, "control");
+    assert.deepEqual(story.children.map((node) => node.id), before);
     assert.equal(storage.size, 0);
   }
 });
 
 test("a preview link shows one layout without storing or enrolling", () => {
   const storage = new Map();
-  const { visitor, dataset } = load({ url: "https://mh0pe.github.io/?persona=evaluator&layout=personalized", storage, webdriver: true });
+  const { visitor, dataset } = load({ url: "https://mh0pe.github.io/?persona=evaluator&layout=personalized", storage, webdriver: true, person: false });
   assert.equal(visitor.persona, "evaluator");
   assert.equal(visitor.source, "preview");
   assert.equal(visitor.applied, true);
@@ -198,10 +292,66 @@ test("the personalized arm orders the home sections for each persona and leaves 
   assert.deepEqual(linked.children.map((node) => node.id), before, "a link to one section keeps the page as linked");
 });
 
+test("a person who shows up after the page is drawn only sees changes below the window", () => {
+  // The opening still fills the window: the sections under it can be reordered unseen.
+  const below = homeStory({ heroBottom: 1100 });
+  load({ referrer: "https://kagi.com/", story: below });
+  assert.deepEqual(below.children.map((node) => node.id).filter((id) => homeSections.includes(id)), personaHomeOrder.reader);
+  // The next section is already in view: it stays put for this page view.
+  const inView = homeStory({ heroBottom: 700 });
+  const before = inView.children.map((node) => node.id);
+  const page = load({ referrer: "https://kagi.com/", story: inView });
+  assert.equal(page.visitor.applied, true);
+  assert.deepEqual(inView.children.map((node) => node.id), before);
+
+  const seen = essayPage({ overviewBottom: 600 });
+  load({ referrer: "https://www.google.com/", url: "https://mh0pe.github.io/blog/zero-findings/", essay: seen.essay });
+  assert.equal(seen.intro.children.length, 0, "no line appears beside text the visitor is reading");
+  assert.equal(seen.closer.open, true, "the disclosure further down still opens");
+});
+
+test("the personalized arm arranges an essay for each persona", () => {
+  const arranged = Object.fromEntries(personaNames.map((name) => {
+    const page = essayPage();
+    load({ url: `https://mh0pe.github.io/blog/zero-findings/?persona=${name}`, essay: page.essay });
+    return [name, page];
+  }));
+  const linksOf = (line) => line.children.filter((child) => child.tagName === "A").map((link) => [link.textContent, link.href]);
+
+  assert.equal(arranged.reader.intro.children.length, 0);
+  assert.deepEqual(arranged.reader.essay.children.map((node) => node.id), ["cover", "", "related", "colophon"], "Read next comes before the sources");
+  assert.equal(arranged.reader.closer.open, false);
+
+  for (const name of ["practitioner", "evaluator", "developer"]) {
+    const { essay, intro, closer } = arranged[name];
+    assert.deepEqual(essay.children.map((node) => node.id), ["cover", "", "colophon", "related"], name);
+    assert.equal(intro.children.length, 1, name);
+    assert.equal(intro.children[0].dataset.personaLead, name);
+    assert.equal(intro.children[0].children[0].textContent, personaEssay[name].lead[0]);
+    assert.equal(closer.open, personaEssay[name].open, name);
+  }
+  assert.deepEqual(linksOf(arranged.practitioner.intro.children[0]), [
+    ["How these checks fit into the wider ASH work", "/work/automated-security-helper/"],
+    ["All 2 sources for this essay", "#sources"],
+  ]);
+  const [first, all] = linksOf(arranged.developer.intro.children[0]);
+  assert.deepEqual(first, ["ASH #640: make incomplete scanner coverage explicit", "https://github.com/awslabs/automated-security-helper/pull/640"]);
+  assert.deepEqual(all, ["All 2 sources for this essay", "#sources"]);
+  const outside = arranged.developer.intro.children[0].children.find((child) => child.tagName === "A");
+  assert.equal(outside.target, "_blank");
+  assert.equal(outside.rel, "noopener");
+  assert.deepEqual(linksOf(arranged.evaluator.intro.children[0]).map(([, href]) => href),
+    ["/about/", "/credentials/", "https://www.linkedin.com/in/madisonhsteiner"]);
+
+  const control = essayPage();
+  load({ url: "https://mh0pe.github.io/blog/zero-findings/?persona=practitioner&layout=control", essay: control.essay });
+  assert.equal(control.intro.children.length, 0);
+  assert.equal(control.closer.open, false);
+});
+
 test("the personalized arm adds one next link to a footer that has none", () => {
   for (const name of personaNames) {
     const footer = new Node("footer");
-    footer.querySelector = () => null;
     load({ url: `https://mh0pe.github.io/blog/zero-findings/?persona=${name}`, footer });
     assert.equal(footer.children.length, 1, name);
     const [section] = footer.children;
@@ -212,11 +362,10 @@ test("the personalized arm adds one next link to a footer that has none", () => 
     assert.equal(link.children[0].children[0].textContent, personaNextStep[name][0][2], name);
   }
   const onBlog = new Node("footer");
-  onBlog.querySelector = () => null;
   load({ url: "https://mh0pe.github.io/blog/?persona=reader", footer: onBlog });
   assert.equal(onBlog.children[0].children[0].children[1].href, "/feed.xml", "a page never links to itself");
   const existing = new Node("footer");
-  existing.querySelector = () => new Node("section");
+  existing.found = { ".site-footer__journey": new Node("section") };
   load({ url: "https://mh0pe.github.io/about/?persona=reader", footer: existing });
   assert.equal(existing.children.length, 0, "a page with its own next chapter keeps it");
 });
@@ -232,5 +381,7 @@ test("every exported page carries the bootstrap once, and the analytics runtime 
   const entry = await read("app/components/analytics-entry.ts");
   assert.match(entry, /\$feature_flag_called/);
   assert.match(entry, /persona_next_clicked/);
+  assert.match(entry, /persona_shortcut_clicked/);
+  assert.match(entry, /addEventListener\("mhs:persona"/);
   assert.equal(personaLayoutFlag, "persona-layout");
 });

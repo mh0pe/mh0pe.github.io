@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { preload } from "react-dom";
+import { personaBootstrap } from "./data/persona-bootstrap";
 import { syndicationProfiles } from "./data/portfolio-v2";
 import { socialImageFor } from "./data/social";
 
@@ -205,6 +206,11 @@ export default function RootLayout({
         <script
           data-static-runtime="theme-bootstrap"
           dangerouslySetInnerHTML={{ __html: themeBootstrap }}
+        />
+        {/* Classifies the visit and picks the layout before the first paint. */}
+        <script
+          data-static-runtime="persona-bootstrap"
+          dangerouslySetInnerHTML={{ __html: personaBootstrap }}
         />
         <script
           type="application/ld+json"

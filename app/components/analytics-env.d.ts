@@ -9,3 +9,19 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+// Set by the inline persona bootstrap (app/data/persona-bootstrap.ts) before any other script runs.
+interface Window {
+  readonly mhsPersona?: {
+    readonly persona: string;
+    readonly source: string | null;
+    readonly variant: "control" | "personalized" | null;
+    readonly visitor: "new" | "returning";
+    readonly visits: number;
+    readonly flag: string;
+    readonly automated: boolean;
+    readonly preview: boolean;
+    readonly enrolled: boolean;
+    readonly applied: boolean;
+  };
+}

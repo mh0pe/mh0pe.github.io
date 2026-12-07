@@ -55,6 +55,26 @@ function elementFrom(event: Event): Element | null {
   return event.target instanceof Element ? event.target : null;
 }
 
+/**
+ * The persona and layout arm the inline bootstrap chose for this visit. Every
+ * event carries them. A visitor counts toward the layout test only once a
+ * persona is known, because until then both arms show the same page.
+ */
+function personaProperties(): Properties {
+  const visitor = window.mhsPersona;
+  if (!visitor) return {};
+  return {
+    persona: visitor.persona,
+    persona_source: visitor.source,
+    layout_variant: visitor.variant,
+    layout_applied: visitor.applied,
+    visitor_type: visitor.visitor,
+    visit_number: visitor.visits,
+    ...(visitor.preview ? { persona_preview: true } : {}),
+    ...(visitor.enrolled ? { [`$feature/${visitor.flag}`]: visitor.variant } : {}),
+  };
+}
+
 let client: PostHog | null = null;
 const pending: [string, Properties, CaptureOptions][] = [];
 
@@ -85,6 +105,9 @@ function onLinkActivate(event: MouseEvent) {
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return;
   if (url.origin === location.origin) {
+    const next = anchor.closest<HTMLElement>("[data-persona-next]");
+    // The page unloads on this click, so hand the event to the beacon now.
+    if (next) track("persona_next_clicked", { ...base, link_path: url.pathname }, { transport: "sendBeacon" });
     if (url.pathname === "/feed.xml") track("feed_link_clicked", base);
     else if (/\.(md|txt)$/.test(url.pathname)) track("agent_file_link_clicked", { ...base, link_path: url.pathname });
     return;
@@ -216,6 +239,7 @@ function start() {
   // Local previews and copies of the export never report to the production project.
   if (!token || !apiHost || !sdkSource || location.origin !== siteOrigin) return;
   const context = pageContext(location.pathname, document.querySelector(".not-found__shell") !== null);
+  const persona = personaProperties();
 
   document.addEventListener("click", onLinkActivate, true);
   document.addEventListener("auxclick", onLinkActivate, true);
@@ -240,11 +264,17 @@ function start() {
       secure_cookie: true,
       autocapture: { capture_copied_text: true },
       before_send: (event) => {
-        if (event) event.properties = { ...context, ...event.properties };
+        if (event) event.properties = { ...context, ...persona, ...event.properties };
         return event;
       },
     });
     client = posthog;
+    // The arm is assigned on the page, not by PostHog's flag service, so the
+    // page reports the exposure PostHog's experiment reads.
+    const visitor = window.mhsPersona;
+    if (visitor?.enrolled) {
+      posthog.capture("$feature_flag_called", { $feature_flag: visitor.flag, $feature_flag_response: visitor.variant });
+    }
     for (const [event, properties, options] of pending.splice(0)) posthog.capture(event, properties, options);
   });
 }

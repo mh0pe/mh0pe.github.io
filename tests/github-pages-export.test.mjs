@@ -34,7 +34,7 @@ const routes = [
 ];
 
 const staticRuntimePattern =
-  /data-static-runtime="(?:theme-bootstrap|theme|interactions|analytics)"/i;
+  /data-static-runtime="(?:theme-bootstrap|persona-bootstrap|theme|interactions|analytics)"/i;
 const criticalFontPreloads = [
   "/fonts/instrument-sans-variable.woff2",
   "/fonts/newsreader-reading.woff2",

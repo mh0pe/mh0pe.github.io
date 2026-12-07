@@ -252,6 +252,7 @@ function stripVinextRuntime(html) {
       const src = attribute(tag, "src");
       const isStaticRuntime =
         (runtime === "theme-bootstrap" && src === null) ||
+        (runtime === "persona-bootstrap" && src === null) ||
         (runtime === "theme" && src?.startsWith("/theme.js?") === true) ||
         (runtime === "interactions" && src?.startsWith("/interactions.js?") === true) ||
         (runtime === "journal" && src?.startsWith("/journal.js?") === true) ||

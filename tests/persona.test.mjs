@@ -51,7 +51,7 @@ function homeStory({ heroBottom = 1100 } = {}) {
 }
 
 /** An essay with the parts the script arranges. */
-function essayPage({ overviewBottom = 1400 } = {}) {
+function essayPage({ overviewBottom = 1400, sourceCount = 2 } = {}) {
   const essay = new Node("article");
   const overview = new Node("div", "overview", { top: overviewBottom - 200, bottom: overviewBottom });
   const intro = new Node("div");
@@ -69,7 +69,7 @@ function essayPage({ overviewBottom = 1400 } = {}) {
     ".article-overview": overview, ".article-introduction": intro,
     ".article-reading > details.article-implementation": closer,
     ".journal-related": related, ".edition-colophon": colophon,
-    "#sources > ul > li": [new Node("li"), new Node("li")], "#sources > ul > li > a": sources, ".article-case-link": caseLink,
+    "#sources > ul > li": sources.slice(0, sourceCount).map(() => new Node("li")), "#sources > ul > li > a": sources.slice(0, sourceCount), ".article-case-link": caseLink,
   };
   return { essay, intro, closer, colophon, related };
 }
@@ -342,6 +342,15 @@ test("the personalized arm arranges an essay for each persona", () => {
   assert.equal(outside.rel, "noopener");
   assert.deepEqual(linksOf(arranged.evaluator.intro.children[0]).map(([, href]) => href),
     ["/about/", "/credentials/", "https://www.linkedin.com/in/madisonhsteiner"]);
+
+  // An essay with one source names it once.
+  const single = Object.fromEntries(["practitioner", "developer"].map((name) => {
+    const page = essayPage({ sourceCount: 1 });
+    load({ url: `https://mh0pe.github.io/blog/support-is-a-matrix/?persona=${name}`, essay: page.essay });
+    return [name, linksOf(page.intro.children[0]).map(([text]) => text)];
+  }));
+  assert.deepEqual(single.practitioner, ["How these checks fit into the wider ASH work", "The source for this essay"]);
+  assert.deepEqual(single.developer, ["ASH #640: make incomplete scanner coverage explicit"]);
 
   const control = essayPage();
   load({ url: "https://mh0pe.github.io/blog/zero-findings/?persona=practitioner&layout=control", essay: control.essay });

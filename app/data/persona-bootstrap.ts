@@ -230,7 +230,10 @@ export const personaBootstrap = String.raw`(() => {
           let text = null, href = null, outside = false;
           if (spec === "@sources") {
             const count = essay.querySelectorAll("#sources > ul > li").length;
-            if (count) { text = "All " + count + " sources for this essay"; href = "#sources"; }
+            // With one source, "@first" already links it.
+            if (count > 1) text = "All " + count + " sources for this essay";
+            else if (count === 1 && !plan.lead[2].includes("@first")) text = "The source for this essay";
+            href = "#sources";
           } else if (spec === "@first" || spec === "@case") {
             const from = essay.querySelector(spec === "@first" ? "#sources > ul > li > a" : ".article-case-link");
             if (from && from.firstChild) {

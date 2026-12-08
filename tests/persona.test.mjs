@@ -394,3 +394,27 @@ test("every exported page carries the bootstrap once, and the analytics runtime 
   assert.match(entry, /addEventListener\("mhs:persona"/);
   assert.equal(personaLayoutFlag, "persona-layout");
 });
+
+test("the layout arm on an event is the page's, not the one PostHog's flag service evaluated", async () => {
+  const { withPageArm } = await tsImport("../app/components/analytics-model.ts", import.meta.url);
+  const key = "$feature/" + personaLayoutFlag;
+  const fromSdk = { $pathname: "/", [key]: "personalized", "$feature/other": "on" };
+
+  assert.deepEqual(
+    withPageArm(fromSdk, personaLayoutFlag, "control"),
+    { $pathname: "/", [key]: "control", "$feature/other": "on" },
+    "an enrolled visitor carries the arm the page assigned",
+  );
+  assert.equal(withPageArm({ $pathname: "/" }, personaLayoutFlag, "personalized")[key], "personalized");
+
+  const outside = withPageArm(fromSdk, personaLayoutFlag, null);
+  assert.equal(key in outside, false, "a visitor who is not in the test carries no arm");
+  assert.equal(outside["$feature/other"], "on", "other flags are left alone");
+  assert.equal(fromSdk[key], "personalized", "the captured properties are not changed in place");
+
+  // The runtime applies it to every event, after the SDK's own properties.
+  const entry = await read("app/components/analytics-entry.ts");
+  assert.match(entry, /withPageArm\(properties, visitor\.flag, visitor\.enrolled \? visitor\.variant : null\)/);
+  assert.match(entry, /event\.properties = \{ \.\.\.context, \.\.\.describe\(event\.properties\) \}/);
+  assert.doesNotMatch(entry, /\.\.\.personaProperties\(\), \.\.\.event\.properties/);
+});

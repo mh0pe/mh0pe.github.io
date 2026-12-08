@@ -104,3 +104,21 @@ export function eventText(value: string | null | undefined, limit = 120): string
   const normalized = (value ?? "").replace(/\s+/g, " ").trim();
   return normalized ? normalized.slice(0, limit) : null;
 }
+
+/**
+ * Sets the layout arm on a captured event. The page assigns the arm, but the
+ * SDK also asks PostHog's flag service about the same key and writes that
+ * answer into the event. The page's arm replaces it, and a visitor who is not
+ * in the test (arm is null) carries none.
+ */
+export function withPageArm(
+  properties: Record<string, unknown>,
+  flag: string,
+  arm: string | null,
+): Record<string, unknown> {
+  const key = `$feature/${flag}`;
+  const next = { ...properties };
+  if (arm) next[key] = arm;
+  else delete next[key];
+  return next;
+}

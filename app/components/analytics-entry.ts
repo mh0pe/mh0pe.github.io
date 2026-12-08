@@ -3,7 +3,7 @@
 // small script loads first; the PostHog SDK follows as a separate, hashed
 // same-origin script so the page's own scripts never wait for it.
 import type { CaptureOptions, PostHog, Properties } from "posthog-js";
-import { eventText, linkDestination, linkKind, pageContext, type PageContext } from "./analytics-model";
+import { eventText, linkDestination, linkKind, pageContext, withPageArm, type PageContext } from "./analytics-model";
 
 const token = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN;
 const apiHost = import.meta.env.VITE_POSTHOG_HOST;
@@ -74,8 +74,18 @@ function personaProperties(): Properties {
     visitor_type: visitor.visitor,
     visit_number: visitor.visits,
     ...(visitor.preview ? { persona_preview: true } : {}),
-    ...(visitor.enrolled ? { [`$feature/${visitor.flag}`]: visitor.variant } : {}),
   };
+}
+
+/**
+ * Adds the page and the persona to an event the SDK is about to send. The
+ * event's own properties win, except the layout arm, which is the page's.
+ */
+function describe(captured: Properties): Properties {
+  const visitor = window.mhsPersona;
+  const properties = { ...personaProperties(), ...captured };
+  if (!visitor) return properties;
+  return withPageArm(properties, visitor.flag, visitor.enrolled ? visitor.variant : null);
 }
 
 let client: PostHog | null = null;
@@ -270,7 +280,7 @@ function start() {
       autocapture: { capture_copied_text: true },
       before_send: (event) => {
         // Read on every event: the arm is assigned when a person first shows up.
-        if (event) event.properties = { ...context, ...personaProperties(), ...event.properties };
+        if (event) event.properties = { ...context, ...describe(event.properties) };
         return event;
       },
     });

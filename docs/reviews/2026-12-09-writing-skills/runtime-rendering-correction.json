@@ -1,0 +1,2610 @@
+{
+  "reviewed_commit": "b9277cb9e89ffd72cfbe33151bfbea0a916ef9bd",
+  "failed_release_commit": "13ecd57bbc88d0b2df0c01142035d197e96f524e",
+  "failed_run": "https://github.com/mh0pe/mh0pe.github.io/actions/runs/48449443444",
+  "cause": "Last-bit floating-point differences in exponentiation by 3 between Node22 and Node24; earlier stale-fixture classification withdrawn.",
+  "old_runtime_difference": {
+    "node22_v8": "12.4.254.21-node.57",
+    "node24_v8": "13.6.233.17-node.63",
+    "different_hashes": {
+      "workspace-security/middle": {
+        "node22": "32d9ea14496048318824f47d3b5c6d865b91a582c2e7ad842c17649bf25b99c6",
+        "node24": "87b192a9a353466e5022b5ba6add70bc9a018d76c122a52ee972f5409d54fdfc"
+      },
+      "handoffs-that-carry-the-work/middle": {
+        "node22": "a6788306f3e70ce422115209b1d74ad3385c01043657ab95442a284da89ee1d4",
+        "node24": "f2cda1c3fc329547a26ba487fff557ab65268788ef07221b1019a0c298b46416"
+      }
+    },
+    "frames": [
+      {
+        "key": "workspace-security/middle",
+        "frame": 430,
+        "differences": [
+          {
+            "element": 42,
+            "tag": "rect",
+            "attribute": "opacity",
+            "node22": "0.3254814814814815",
+            "node24": "0.32548148148148154"
+          }
+        ]
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 432,
+        "differences": [
+          {
+            "element": 42,
+            "tag": "rect",
+            "attribute": "opacity",
+            "node22": "0.34073600000000004",
+            "node24": "0.340736"
+          }
+        ]
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 465,
+        "differences": [
+          {
+            "element": 42,
+            "tag": "rect",
+            "attribute": "opacity",
+            "node22": "0.6355000000000001",
+            "node24": "0.6355000000000002"
+          }
+        ]
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 491,
+        "differences": [
+          {
+            "element": 42,
+            "tag": "rect",
+            "attribute": "opacity",
+            "node22": "0.808143851851852",
+            "node24": "0.8081438518518519"
+          }
+        ]
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 491,
+        "differences": [
+          {
+            "element": 21,
+            "tag": "g",
+            "attribute": "transform",
+            "node22": "translate(-48.48863111111112 -24.24431555555556)",
+            "node24": "translate(-48.48863111111111 -24.244315555555556)"
+          },
+          {
+            "element": 74,
+            "tag": "g",
+            "attribute": "opacity",
+            "node22": "0.9424431555555556",
+            "node24": "0.9424431555555555"
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_runtimes": [
+    {
+      "node": "22.23.3",
+      "v8": "12.4.254.21-node.57"
+    },
+    {
+      "node": "24.22.3",
+      "v8": "13.6.233.17-node.63"
+    }
+  ],
+  "fixed_hashes_identical": true,
+  "accepted_ranges": 29,
+  "unchanged_ranges_from_review": 21,
+  "updated_expected_hashes": {
+    "workspace-security/middle": {
+      "reviewed_node24": "87b192a9a353466e5022b5ba6add70bc9a018d76c122a52ee972f5409d54fdfc",
+      "deterministic": "df692f16088923af47783acb7ab8063dfe6e015374f49c0cdecacacea203fca1"
+    },
+    "workspace-security/ending": {
+      "reviewed_node24": "d8ec5d8a2aded2b66b773f1de55b28b2f0c366d337adf34e18ecabe73f8191d4",
+      "deterministic": "52a94fd5a4523df02668d8d2791358517cd47d2a7c869ffbed955d839819626d"
+    },
+    "one-definition-many-agent-tools/ending": {
+      "reviewed_node24": "fd3e4ff1f2441fd7a754aa81e4f4dbd562a63cf64df1b98db97b683cd8a9bda7",
+      "deterministic": "a77795edea2c73c54c4799a3ff16b90976cc37a122e07a6b4060e3b0308f3dd2"
+    },
+    "security-feedback-where-you-work/ending": {
+      "reviewed_node24": "d5e8cedae9d77c1042b1267d3bc11ca3d4be1af3a03df64f1dff6c24f113a6cb",
+      "deterministic": "09c98297be79e32a7493dc7e08ddf37c91804aa0d6281d0d4adeaed77d29b20a"
+    },
+    "handoffs-that-carry-the-work/middle": {
+      "reviewed_node24": "f2cda1c3fc329547a26ba487fff557ab65268788ef07221b1019a0c298b46416",
+      "deterministic": "7744ca25920eb180f285a043ad93b4dadbb9ef6ed04c9091fb3685e59295161e"
+    },
+    "handoffs-that-carry-the-work/ending": {
+      "reviewed_node24": "8edf3b81197b2bcd41d24a549740fc8b53d2278c471c889b7a6b85b94938ec6f",
+      "deterministic": "42f49b340fa0ae2ae7ae6a5f271cdcb5da09784ac672035dffc84b37ddc1cd45"
+    },
+    "integrity-bound-yarn-pnp-for-bazel/ending": {
+      "reviewed_node24": "66c056683273d37259c3c050cb33e09716ffc1dd328150803a2f247ed2bb2ef6",
+      "deterministic": "8de88fb325043b9d0f2f03b2556dcdae33531f8883bc08a9e59f6ebf7484b685"
+    },
+    "typed-svg-dom/ending": {
+      "reviewed_node24": "8848f7fe9ffd75b922563cc9b54f32076b27b62860dd496505e1a1fcfeba057e",
+      "deterministic": "f947660ac97c4191e1e15ef41089196e45813c8fb5aa460267f67addd28d5929"
+    }
+  },
+  "fixed_hashes": {
+    "workspace-security/opening": "78b91dd8a681e0f47508eb08df7e8ed282b1c0b74304f16618d7f65f413baea5",
+    "workspace-security/middle": "df692f16088923af47783acb7ab8063dfe6e015374f49c0cdecacacea203fca1",
+    "workspace-security/ending": "52a94fd5a4523df02668d8d2791358517cd47d2a7c869ffbed955d839819626d",
+    "one-definition-many-agent-tools/opening": "e40e2e2b10f9ccc49c42e50412594603a9e90aedb0252f8fce3b3d855a27c45a",
+    "one-definition-many-agent-tools/middle": "cd75f1949a90f21848eff834a572259186754ab36f912734c26d55ba86885522",
+    "one-definition-many-agent-tools/ending": "a77795edea2c73c54c4799a3ff16b90976cc37a122e07a6b4060e3b0308f3dd2",
+    "reproducible-security-checks/opening": "00b2a7bbe06156c4c4e6d7d1639c8d41ec42f8bcd4cac7ed4339d6e76ed013f1",
+    "reproducible-security-checks/middle": "3c94364f4b5ec516019a3240ec554c318cf547e0f8dbf7e7e6135d5cf2a1230d",
+    "reproducible-security-checks/ending": "36c04fca4f9fde679cdff34121e9cdbc6f7982815c2fa035c36b7610557eb03a",
+    "security-feedback-where-you-work/opening": "09a253a4c80bb43f4d5f2316321e50f9a0348b37872538d5ef9db96a2437e457",
+    "security-feedback-where-you-work/middle": "9e87cfe277a8d76f48a0fce556f482a19ff6dbd1e8ff45e6b2b95cd6772351f9",
+    "security-feedback-where-you-work/ending": "09c98297be79e32a7493dc7e08ddf37c91804aa0d6281d0d4adeaed77d29b20a",
+    "handoffs-that-carry-the-work/opening": "3dd53a66f9bef2e0cd053eafe5bf1a8599bc08a01db3d4cdb4bdcd82ac60192d",
+    "handoffs-that-carry-the-work/middle": "7744ca25920eb180f285a043ad93b4dadbb9ef6ed04c9091fb3685e59295161e",
+    "handoffs-that-carry-the-work/ending": "42f49b340fa0ae2ae7ae6a5f271cdcb5da09784ac672035dffc84b37ddc1cd45",
+    "integrity-bound-yarn-pnp-for-bazel/opening": "d1f987fadc8e27c9546ef838aa11ec7142a7b393f4f121bc4ee76b4ba91edb85",
+    "integrity-bound-yarn-pnp-for-bazel/middle": "9e17c2c2f5398023c9df5ad0c2e0466df6517e88b6f430f4c1962a32bfdd5eb5",
+    "integrity-bound-yarn-pnp-for-bazel/ending": "8de88fb325043b9d0f2f03b2556dcdae33531f8883bc08a9e59f6ebf7484b685",
+    "typed-svg-dom/opening": "d81aade36303bcf8ff4c570e20ca168c71b2e490fe41c595b73beb138aaae442",
+    "typed-svg-dom/middle": "5f913f0e9d722cda443eca4778f391ac5155c4b8fb3c7c22def2b72636c5e97a",
+    "typed-svg-dom/ending": "f947660ac97c4191e1e15ef41089196e45813c8fb5aa460267f67addd28d5929",
+    "aws-labs-mcp/opening": "7c22ad976eff330426a3d6e3274dc85b24ae3fc666bf0da893e2683461683ab8",
+    "aws-labs-mcp/middle": "eb588db36befffb28aaf261847b0f380807c685c564b90e2409bd82bfe83478f",
+    "aws-labs-mcp/later": "817bbad7ecdc8aaec5f4f008637d766c44e58a96155e026e7ce32be22ea2481c",
+    "aws-labs-mcp/ending": "92ac5cd292c2b84c669966fdcce9d1b5afef1b49f934961994f639ae7e6a465b",
+    "cloud-runtime/opening": "d3d8d13e85e6cc21df41977965dcfa92997620b2ae8f8421ec535873fe5ded5f",
+    "cloud-runtime/middle": "60464d540a2c466a2c045a786c6a1e3e0722c591d10936e2e902a4bfb6ad6ff2",
+    "cloud-runtime/later": "b81840339c2fbd5785f922478d4ba5d9e7f7ef5f56f5ad8385ba85bab254938e",
+    "cloud-runtime/ending": "5f958a6ff2d188be861cc52b32b28fea4620872247cafac9663c5183f0f8949c"
+  },
+  "comparison": {
+    "compared_frames": 3969,
+    "canonical_differing_frames": 22,
+    "raw_differing_frames": 65,
+    "changed_attributes": {
+      "transform": 73,
+      "opacity": 48,
+      "points": 148
+    },
+    "max_numeric_difference": 2.2737367544323206e-13,
+    "details": [
+      {
+        "key": "workspace-security/opening",
+        "frame": 150,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(59.42798353909465 165)",
+        "fixed": "translate(59.427983539094654 165)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "workspace-security/opening",
+        "frame": 170,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(66.57201646090536 165)",
+        "fixed": "translate(66.57201646090535 165)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 434,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(64.65310222222223 65) scale(1)",
+        "fixed": "translate(64.65310222222222 65) scale(1)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 434,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.3564598518518518",
+        "fixed": "0.35645985185185186",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 437,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.38094118518518516",
+        "fixed": "0.3809411851851852",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 443,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(63.50176222222222 65) scale(1)",
+        "fixed": "translate(63.501762222222226 65) scale(1)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 443,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.4332158518518519",
+        "fixed": "0.43321585185185185",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 444,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.44236799999999993",
+        "fixed": "0.442368",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 448,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.4802654814814815",
+        "fixed": "0.48026548148148157",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 452,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.5197345185185187",
+        "fixed": "0.5197345185185186",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 456,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.5576320000000001",
+        "fixed": "0.557632",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 476,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(59.236942222222225 65) scale(1)",
+        "fixed": "translate(59.23694222222222 65) scale(1)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 476,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.7175371851851852",
+        "fixed": "0.7175371851851853",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/middle",
+        "frame": 503,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.8647891851851852",
+        "fixed": "0.8647891851851851",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 24,
+        "attribute": "opacity",
+        "reviewed": "0.12148531200000012",
+        "fixed": "0.12148531200000001",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 32,
+        "attribute": "opacity",
+        "reviewed": "0.12148531200000012",
+        "fixed": "0.12148531200000001",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 40,
+        "attribute": "opacity",
+        "reviewed": "0.12148531200000012",
+        "fixed": "0.12148531200000001",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.4289654528000001",
+        "fixed": "0.4289654528",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 43,
+        "attribute": "opacity",
+        "reviewed": "0.6149602815999998",
+        "fixed": "0.6149602815999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 44,
+        "attribute": "opacity",
+        "reviewed": "0.6149602815999998",
+        "fixed": "0.6149602815999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 45,
+        "attribute": "opacity",
+        "reviewed": "0.6149602815999998",
+        "fixed": "0.6149602815999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 46,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 49,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 822,
+        "element": 53,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 24,
+        "attribute": "opacity",
+        "reviewed": "0.06401203199999994",
+        "fixed": "0.06401203200000005",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 32,
+        "attribute": "opacity",
+        "reviewed": "0.06401203199999994",
+        "fixed": "0.06401203200000005",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 40,
+        "attribute": "opacity",
+        "reviewed": "0.06401203199999994",
+        "fixed": "0.06401203200000005",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 42,
+        "attribute": "opacity",
+        "reviewed": "0.3916078207999999",
+        "fixed": "0.3916078208",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 43,
+        "attribute": "opacity",
+        "reviewed": "0.6551915776",
+        "fixed": "0.6551915775999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 44,
+        "attribute": "opacity",
+        "reviewed": "0.6551915776",
+        "fixed": "0.6551915775999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 45,
+        "attribute": "opacity",
+        "reviewed": "0.6551915776",
+        "fixed": "0.6551915775999999",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 46,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 49,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "workspace-security/ending",
+        "frame": 837,
+        "element": 53,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 71,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.000003429355281207134) scale(1)",
+        "fixed": "translate(640 420) rotate(0.000003429355281207133) scale(1)",
+        "max_numeric_difference": 8.470329472543003e-22
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 72,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.00002743484224965707) scale(1)",
+        "fixed": "translate(640 420) rotate(0.000027434842249657064) scale(1)",
+        "max_numeric_difference": 6.776263578034403e-21
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 74,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.00021947873799725657) scale(1)",
+        "fixed": "translate(640 420) rotate(0.00021947873799725651) scale(1)",
+        "max_numeric_difference": 5.421010862427522e-20
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 75,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.00042866941015089156) scale(1)",
+        "fixed": "translate(640 420) rotate(0.0004286694101508916) scale(1)",
+        "max_numeric_difference": 5.421010862427522e-20
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 78,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.0017558299039780526) scale(1)",
+        "fixed": "translate(640 420) rotate(0.0017558299039780521) scale(1)",
+        "max_numeric_difference": 4.336808689942018e-19
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 80,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.0034293552812071325) scale(1)",
+        "fixed": "translate(640 420) rotate(0.003429355281207133) scale(1)",
+        "max_numeric_difference": 4.336808689942018e-19
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 85,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.011574074074074072) scale(1)",
+        "fixed": "translate(640 420) rotate(0.011574074074074073) scale(1)",
+        "max_numeric_difference": 1.734723475976807e-18
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 86,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.01404663923182442) scale(1)",
+        "fixed": "translate(640 420) rotate(0.014046639231824417) scale(1)",
+        "max_numeric_difference": 3.469446951953614e-18
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 90,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.02743484224965706) scale(1)",
+        "fixed": "translate(640 420) rotate(0.027434842249657063) scale(1)",
+        "max_numeric_difference": 3.469446951953614e-18
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 97,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.06749999999999999) scale(1)",
+        "fixed": "translate(640 420) rotate(0.0675) scale(1)",
+        "max_numeric_difference": 1.3877787807814457e-17
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 100,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.09259259259259257) scale(1)",
+        "fixed": "translate(640 420) rotate(0.09259259259259259) scale(1)",
+        "max_numeric_difference": 1.3877787807814457e-17
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 102,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.11237311385459536) scale(1)",
+        "fixed": "translate(640 420) rotate(0.11237311385459534) scale(1)",
+        "max_numeric_difference": 2.7755575615628914e-17
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 110,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.21947873799725648) scale(1)",
+        "fixed": "translate(640 420) rotate(0.2194787379972565) scale(1)",
+        "max_numeric_difference": 2.7755575615628914e-17
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 117,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.3560459533607682) scale(1)",
+        "fixed": "translate(640 420) rotate(0.3560459533607683) scale(1)",
+        "max_numeric_difference": 5.551115123125783e-17
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 124,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.5399999999999999) scale(1)",
+        "fixed": "translate(640 420) rotate(0.54) scale(1)",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 130,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.7407407407407406) scale(1)",
+        "fixed": "translate(640 420) rotate(0.7407407407407407) scale(1)",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 134,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(0.8989849108367629) scale(1)",
+        "fixed": "translate(640 420) rotate(0.8989849108367627) scale(1)",
+        "max_numeric_difference": 2.220446049250313e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 150,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(1.7558299039780518) scale(1)",
+        "fixed": "translate(640 420) rotate(1.755829903978052) scale(1)",
+        "max_numeric_difference": 2.220446049250313e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 162,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(2.662990397805212) scale(1)",
+        "fixed": "translate(640 420) rotate(2.6629903978052116) scale(1)",
+        "max_numeric_difference": 4.440892098500626e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/opening",
+        "frame": 170,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 420) rotate(3.244170096021948) scale(1)",
+        "fixed": "translate(640 420) rotate(3.2441700960219477) scale(1)",
+        "max_numeric_difference": 4.440892098500626e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 444,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 170) rotate(8.538943999999999) scale(0.38)",
+        "fixed": "translate(640 170) rotate(8.538944) scale(0.38)",
+        "max_numeric_difference": 1.7763568394002505e-15
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 444,
+        "element": 67,
+        "attribute": "transform",
+        "reviewed": "rotate(-4.461056000000001)",
+        "fixed": "rotate(-4.461056)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 444,
+        "element": 85,
+        "attribute": "transform",
+        "reviewed": "rotate(4.461056000000001)",
+        "fixed": "rotate(4.461056)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 452,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 170) rotate(9.15787614814815) scale(0.38)",
+        "fixed": "translate(640 170) rotate(9.157876148148148) scale(0.38)",
+        "max_numeric_difference": 1.7763568394002505e-15
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 452,
+        "element": 67,
+        "attribute": "transform",
+        "reviewed": "rotate(-3.8421238518518503)",
+        "fixed": "rotate(-3.8421238518518512)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 452,
+        "element": 85,
+        "attribute": "transform",
+        "reviewed": "rotate(3.8421238518518503)",
+        "fixed": "rotate(3.8421238518518512)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 456,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 170) rotate(9.461056000000001) scale(0.38)",
+        "fixed": "translate(640 170) rotate(9.461056) scale(0.38)",
+        "max_numeric_difference": 1.7763568394002505e-15
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 456,
+        "element": 67,
+        "attribute": "transform",
+        "reviewed": "rotate(-3.538943999999999)",
+        "fixed": "rotate(-3.538944)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 456,
+        "element": 85,
+        "attribute": "transform",
+        "reviewed": "rotate(3.538943999999999)",
+        "fixed": "rotate(3.538944)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 476,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 170) rotate(10.74029748148148) scale(0.38)",
+        "fixed": "translate(640 170) rotate(10.740297481481482) scale(0.38)",
+        "max_numeric_difference": 1.7763568394002505e-15
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 476,
+        "element": 67,
+        "attribute": "transform",
+        "reviewed": "rotate(-2.2597025185185187)",
+        "fixed": "rotate(-2.2597025185185178)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 476,
+        "element": 85,
+        "attribute": "transform",
+        "reviewed": "rotate(2.2597025185185187)",
+        "fixed": "rotate(2.2597025185185178)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 503,
+        "element": 18,
+        "attribute": "transform",
+        "reviewed": "translate(640 170) rotate(11.918313481481482) scale(0.38)",
+        "fixed": "translate(640 170) rotate(11.91831348148148) scale(0.38)",
+        "max_numeric_difference": 1.7763568394002505e-15
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 503,
+        "element": 67,
+        "attribute": "transform",
+        "reviewed": "rotate(-1.0816865185185183)",
+        "fixed": "rotate(-1.0816865185185192)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/middle",
+        "frame": 503,
+        "element": 85,
+        "attribute": "transform",
+        "reviewed": "rotate(1.0816865185185183)",
+        "fixed": "rotate(1.0816865185185192)",
+        "max_numeric_difference": 8.881784197001252e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 822,
+        "element": 71,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 822,
+        "element": 80,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 822,
+        "element": 89,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 837,
+        "element": 71,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 837,
+        "element": 80,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "one-definition-many-agent-tools/ending",
+        "frame": 837,
+        "element": 89,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "reproducible-security-checks/ending",
+        "frame": 822,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(89.25198592000001 100)",
+        "fixed": "translate(89.25198592 100)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "security-feedback-where-you-work/ending",
+        "frame": 822,
+        "element": 62,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "security-feedback-where-you-work/ending",
+        "frame": 837,
+        "element": 62,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 23,
+        "attribute": "points",
+        "reviewed": "336.1302784937074,232.98305787029102 442.2605569874148,250.54821739660156 512.9304641179509,306.77514395396156 406.80018562424357,289.209984427651",
+        "fixed": "336.1302784937074,232.98305787029102 442.2605569874148,250.54821739660156 512.930464117951,306.77514395396156 406.80018562424357,289.209984427651",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 24,
+        "attribute": "points",
+        "reviewed": "442.2605569874148,250.54821739660156 548.3908354811222,218.53127526689255 619.0607426116584,274.7582018242526 512.9304641179509,306.77514395396156",
+        "fixed": "442.2605569874148,250.54821739660156 548.3908354811222,218.53127526689255 619.0607426116584,274.7582018242526 512.930464117951,306.77514395396156",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 29,
+        "attribute": "points",
+        "reviewed": "972.9119494559518,189.62771006009564 1079.0422279496593,207.19286958640618 1149.7121350801951,263.4197961437662 1043.581856586488,245.85463661745564",
+        "fixed": "972.9119494559518,189.62771006009564 1079.0422279496593,207.19286958640618 1149.7121350801954,263.4197961437662 1043.581856586488,245.85463661745564",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 30,
+        "attribute": "points",
+        "reviewed": "300.6699071305362,321.22692655736 406.80018562424357,289.209984427651 385.59250695945974,351.6924061880966 279.46222846575233,383.70934831780556",
+        "fixed": "300.6699071305362,321.22692655736 406.80018562424357,289.209984427651 385.59250695945974,351.69240618809664 279.46222846575233,383.7093483178056",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 31,
+        "attribute": "points",
+        "reviewed": "406.80018562424357,289.209984427651 512.9304641179509,306.77514395396156 491.72278545316715,369.2575657144071 385.59250695945974,351.6924061880966",
+        "fixed": "406.80018562424357,289.209984427651 512.930464117951,306.77514395396156 491.72278545316715,369.2575657144072 385.59250695945974,351.69240618809664",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 32,
+        "attribute": "points",
+        "reviewed": "512.9304641179509,306.77514395396156 619.0607426116584,274.7582018242526 597.8530639468745,337.24062358469814 491.72278545316715,369.2575657144071",
+        "fixed": "512.930464117951,306.77514395396156 619.0607426116584,274.7582018242526 597.8530639468745,337.2406235846982 491.72278545316715,369.2575657144072",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 33,
+        "attribute": "points",
+        "reviewed": "619.0607426116584,274.7582018242526 725.1910211053658,292.3233613505631 703.983342440582,354.8057831110087 597.8530639468745,337.24062358469814",
+        "fixed": "619.0607426116584,274.7582018242526 725.1910211053658,292.3233613505631 703.983342440582,354.80578311100874 597.8530639468745,337.2406235846982",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 34,
+        "attribute": "points",
+        "reviewed": "725.1910211053658,292.3233613505631 831.3212995990731,260.3064192208541 810.1136209342893,322.7888409812997 703.983342440582,354.8057831110087",
+        "fixed": "725.1910211053658,292.3233613505631 831.3212995990731,260.3064192208541 810.1136209342893,322.7888409812997 703.983342440582,354.80578311100874",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 35,
+        "attribute": "points",
+        "reviewed": "831.3212995990731,260.3064192208541 937.4515780927806,277.8715787471646 916.2438994279967,340.3540005076102 810.1136209342893,322.7888409812997",
+        "fixed": "831.3212995990731,260.3064192208541 937.4515780927806,277.8715787471646 916.2438994279967,340.35400050761024 810.1136209342893,322.7888409812997",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 36,
+        "attribute": "points",
+        "reviewed": "937.4515780927806,277.8715787471646 1043.581856586488,245.85463661745564 1022.3741779217041,308.3370583779012 916.2438994279967,340.3540005076102",
+        "fixed": "937.4515780927806,277.8715787471646 1043.581856586488,245.85463661745564 1022.3741779217041,308.33705837790126 916.2438994279967,340.35400050761024",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 37,
+        "attribute": "points",
+        "reviewed": "1043.581856586488,245.85463661745564 1149.7121350801951,263.4197961437662 1128.5044564154116,325.90221790421174 1022.3741779217041,308.3370583779012",
+        "fixed": "1043.581856586488,245.85463661745564 1149.7121350801954,263.4197961437662 1128.5044564154116,325.9022179042118 1022.3741779217041,308.33705837790126",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 38,
+        "attribute": "points",
+        "reviewed": "279.46222846575233,383.70934831780556 385.59250695945974,351.6924061880966 456.2624140899959,407.9193327454566 350.13213559628855,439.93627487516557",
+        "fixed": "279.46222846575233,383.7093483178056 385.59250695945974,351.69240618809664 456.2624140899959,407.9193327454566 350.13213559628855,439.93627487516557",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 39,
+        "attribute": "points",
+        "reviewed": "385.59250695945974,351.6924061880966 491.72278545316715,369.2575657144071 562.3926925837033,425.4844922717671 456.2624140899959,407.9193327454566",
+        "fixed": "385.59250695945974,351.69240618809664 491.72278545316715,369.2575657144072 562.3926925837034,425.4844922717671 456.2624140899959,407.9193327454566",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 40,
+        "attribute": "points",
+        "reviewed": "491.72278545316715,369.2575657144071 597.8530639468745,337.24062358469814 668.5229710774107,393.46755014205814 562.3926925837033,425.4844922717671",
+        "fixed": "491.72278545316715,369.2575657144072 597.8530639468745,337.2406235846982 668.5229710774107,393.46755014205814 562.3926925837034,425.4844922717671",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 41,
+        "attribute": "points",
+        "reviewed": "597.8530639468745,337.24062358469814 703.983342440582,354.8057831110087 774.6532495711182,411.0327096683686 668.5229710774107,393.46755014205814",
+        "fixed": "597.8530639468745,337.2406235846982 703.983342440582,354.80578311100874 774.6532495711182,411.0327096683686 668.5229710774107,393.46755014205814",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 42,
+        "attribute": "points",
+        "reviewed": "703.983342440582,354.8057831110087 810.1136209342893,322.7888409812997 880.7835280648254,379.0157675386597 774.6532495711182,411.0327096683686",
+        "fixed": "703.983342440582,354.80578311100874 810.1136209342893,322.7888409812997 880.7835280648254,379.0157675386597 774.6532495711182,411.0327096683686",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 43,
+        "attribute": "points",
+        "reviewed": "810.1136209342893,322.7888409812997 916.2438994279967,340.3540005076102 986.9138065585329,396.5809270649702 880.7835280648254,379.0157675386597",
+        "fixed": "810.1136209342893,322.7888409812997 916.2438994279967,340.35400050761024 986.9138065585329,396.5809270649702 880.7835280648254,379.0157675386597",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 44,
+        "attribute": "points",
+        "reviewed": "916.2438994279967,340.3540005076102 1022.3741779217041,308.3370583779012 1093.0440850522402,364.5639849352612 986.9138065585329,396.5809270649702",
+        "fixed": "916.2438994279967,340.35400050761024 1022.3741779217041,308.33705837790126 1093.0440850522402,364.5639849352612 986.9138065585329,396.5809270649702",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 45,
+        "attribute": "points",
+        "reviewed": "1022.3741779217041,308.3370583779012 1128.5044564154116,325.90221790421174 1199.1743635459475,382.12914446157174 1093.0440850522402,364.5639849352612",
+        "fixed": "1022.3741779217041,308.33705837790126 1128.5044564154116,325.9022179042118 1199.1743635459475,382.12914446157174 1093.0440850522402,364.5639849352612",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 46,
+        "attribute": "points",
+        "reviewed": "350.13213559628855,439.93627487516557 456.2624140899959,407.9193327454566 435.0547354252121,470.40175450590215 328.92445693150466,502.4186966356111",
+        "fixed": "350.13213559628855,439.93627487516557 456.2624140899959,407.9193327454566 435.0547354252121,470.4017545059022 328.92445693150466,502.4186966356112",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 47,
+        "attribute": "points",
+        "reviewed": "456.2624140899959,407.9193327454566 562.3926925837033,425.4844922717671 541.1850139189195,487.9669140322127 435.0547354252121,470.40175450590215",
+        "fixed": "456.2624140899959,407.9193327454566 562.3926925837034,425.4844922717671 541.1850139189195,487.96691403221274 435.0547354252121,470.4017545059022",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 48,
+        "attribute": "points",
+        "reviewed": "562.3926925837033,425.4844922717671 668.5229710774107,393.46755014205814 647.3152924126268,455.9499719025037 541.1850139189195,487.9669140322127",
+        "fixed": "562.3926925837034,425.4844922717671 668.5229710774107,393.46755014205814 647.3152924126268,455.94997190250376 541.1850139189195,487.96691403221274",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 49,
+        "attribute": "points",
+        "reviewed": "668.5229710774107,393.46755014205814 774.6532495711182,411.0327096683686 753.4455709063343,473.51513142881424 647.3152924126268,455.9499719025037",
+        "fixed": "668.5229710774107,393.46755014205814 774.6532495711182,411.0327096683686 753.4455709063343,473.5151314288143 647.3152924126268,455.94997190250376",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 50,
+        "attribute": "points",
+        "reviewed": "774.6532495711182,411.0327096683686 880.7835280648254,379.0157675386597 859.5758494000416,441.4981892991052 753.4455709063343,473.51513142881424",
+        "fixed": "774.6532495711182,411.0327096683686 880.7835280648254,379.0157675386597 859.5758494000416,441.4981892991053 753.4455709063343,473.5151314288143",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 51,
+        "attribute": "points",
+        "reviewed": "880.7835280648254,379.0157675386597 986.9138065585329,396.5809270649702 965.706127893749,459.06334882541574 859.5758494000416,441.4981892991052",
+        "fixed": "880.7835280648254,379.0157675386597 986.9138065585329,396.5809270649702 965.706127893749,459.0633488254158 859.5758494000416,441.4981892991053",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 52,
+        "attribute": "points",
+        "reviewed": "986.9138065585329,396.5809270649702 1093.0440850522402,364.5639849352612 1071.8364063874565,427.04640669570676 965.706127893749,459.06334882541574",
+        "fixed": "986.9138065585329,396.5809270649702 1093.0440850522402,364.5639849352612 1071.8364063874565,427.0464066957068 965.706127893749,459.0633488254158",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 53,
+        "attribute": "points",
+        "reviewed": "1093.0440850522402,364.5639849352612 1199.1743635459475,382.12914446157174 1177.966684881164,444.6115662220173 1071.8364063874565,427.04640669570676",
+        "fixed": "1093.0440850522402,364.5639849352612 1199.1743635459475,382.12914446157174 1177.966684881164,444.61156622201736 1071.8364063874565,427.0464066957068",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 54,
+        "attribute": "points",
+        "reviewed": "328.92445693150466,502.4186966356111 435.0547354252121,470.40175450590215 505.72464255574823,526.6286810632622 399.5943640620409,558.6456231929711",
+        "fixed": "328.92445693150466,502.4186966356112 435.0547354252121,470.4017545059022 505.72464255574823,526.6286810632622 399.5943640620409,558.6456231929711",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 55,
+        "attribute": "points",
+        "reviewed": "435.0547354252121,470.40175450590215 541.1850139189195,487.9669140322127 611.8549210494556,544.1938405895727 505.72464255574823,526.6286810632622",
+        "fixed": "435.0547354252121,470.4017545059022 541.1850139189195,487.96691403221274 611.8549210494556,544.1938405895727 505.72464255574823,526.6286810632622",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 56,
+        "attribute": "points",
+        "reviewed": "541.1850139189195,487.9669140322127 647.3152924126268,455.9499719025037 717.985199543163,512.1768984598638 611.8549210494556,544.1938405895727",
+        "fixed": "541.1850139189195,487.96691403221274 647.3152924126268,455.94997190250376 717.985199543163,512.1768984598638 611.8549210494556,544.1938405895727",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 57,
+        "attribute": "points",
+        "reviewed": "647.3152924126268,455.9499719025037 753.4455709063343,473.51513142881424 824.1154780368705,529.7420579861742 717.985199543163,512.1768984598638",
+        "fixed": "647.3152924126268,455.94997190250376 753.4455709063343,473.5151314288143 824.1154780368705,529.7420579861742 717.985199543163,512.1768984598638",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 58,
+        "attribute": "points",
+        "reviewed": "753.4455709063343,473.51513142881424 859.5758494000416,441.4981892991052 930.2457565305778,497.7251158564653 824.1154780368705,529.7420579861742",
+        "fixed": "753.4455709063343,473.5151314288143 859.5758494000416,441.4981892991053 930.2457565305778,497.7251158564653 824.1154780368705,529.7420579861742",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 59,
+        "attribute": "points",
+        "reviewed": "859.5758494000416,441.4981892991052 965.706127893749,459.06334882541574 1036.376035024285,515.2902753827758 930.2457565305778,497.7251158564653",
+        "fixed": "859.5758494000416,441.4981892991053 965.706127893749,459.0633488254158 1036.376035024285,515.2902753827758 930.2457565305778,497.7251158564653",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 60,
+        "attribute": "points",
+        "reviewed": "965.706127893749,459.06334882541574 1071.8364063874565,427.04640669570676 1142.5063135179926,483.2733332530669 1036.376035024285,515.2902753827758",
+        "fixed": "965.706127893749,459.0633488254158 1071.8364063874565,427.0464066957068 1142.5063135179926,483.2733332530669 1036.376035024285,515.2902753827758",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/opening",
+        "frame": 162,
+        "element": 61,
+        "attribute": "points",
+        "reviewed": "1071.8364063874565,427.04640669570676 1177.966684881164,444.6115662220173 1248.6365920116998,500.83849277937736 1142.5063135179926,483.2733332530669",
+        "fixed": "1071.8364063874565,427.0464066957068 1177.966684881164,444.61156622201736 1248.6365920116998,500.83849277937736 1142.5063135179926,483.2733332530669",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 434,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-21.387591111111107 -10.693795555555553)",
+        "fixed": "translate(-21.38759111111111 -10.693795555555555)",
+        "max_numeric_difference": 3.552713678800501e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-22.85647111111111 -11.428235555555554)",
+        "fixed": "translate(-22.856471111111112 -11.428235555555556)",
+        "max_numeric_difference": 3.552713678800501e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 23,
+        "attribute": "points",
+        "reviewed": "322.10596027342035,212.29281651361194 414.21192054684076,252.45791179255554 490.86698577477097,305.7855236257273 398.76102550135056,265.6204283467837",
+        "fixed": "322.10596027342035,212.29281651361194 414.2119205468407,252.45791179255554 490.8669857747709,305.7855236257273 398.76102550135056,265.6204283467837",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 24,
+        "attribute": "points",
+        "reviewed": "414.21192054684076,252.45791179255554 506.3178808202611,199.75072830616745 582.9729460481914,253.07834013933922 490.86698577477097,305.7855236257273",
+        "fixed": "414.2119205468407,252.45791179255554 506.31788082026105,199.75072830616745 582.9729460481913,253.07834013933922 490.8669857747709,305.7855236257273",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 25,
+        "attribute": "points",
+        "reviewed": "506.3178808202611,199.75072830616745 598.4238410936815,239.91582358511104 675.0789063216117,293.2434354182828 582.9729460481914,253.07834013933922",
+        "fixed": "506.31788082026105,199.75072830616745 598.4238410936814,239.91582358511104 675.0789063216116,293.24343541828284 582.9729460481913,253.07834013933922",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 26,
+        "attribute": "points",
+        "reviewed": "598.4238410936815,239.91582358511104 690.529801367102,187.20864009872298 767.1848665950322,240.53625193189475 675.0789063216117,293.2434354182828",
+        "fixed": "598.4238410936814,239.91582358511104 690.5298013671018,187.20864009872298 767.184866595032,240.53625193189475 675.0789063216116,293.24343541828284",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 27,
+        "attribute": "points",
+        "reviewed": "690.529801367102,187.20864009872298 782.6357616405222,227.37373537766658 859.2908268684524,280.7013472108383 767.1848665950322,240.53625193189475",
+        "fixed": "690.5298013671018,187.20864009872298 782.6357616405221,227.37373537766658 859.2908268684523,280.7013472108383 767.184866595032,240.53625193189475",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 28,
+        "attribute": "points",
+        "reviewed": "782.6357616405222,227.37373537766658 874.7417219139427,174.66655189127852 951.3967871418728,227.99416372445026 859.2908268684524,280.7013472108383",
+        "fixed": "782.6357616405221,227.37373537766658 874.7417219139425,174.66655189127852 951.3967871418727,227.9941637244503 859.2908268684523,280.7013472108383",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 29,
+        "attribute": "points",
+        "reviewed": "874.7417219139427,174.66655189127852 966.847682187363,214.83164717022208 1043.5027474152932,268.15925900339386 951.3967871418728,227.99416372445026",
+        "fixed": "874.7417219139425,174.66655189127852 966.8476821873628,214.8316471702221 1043.502747415293,268.15925900339386 951.3967871418727,227.9941637244503",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 31,
+        "attribute": "points",
+        "reviewed": "398.76102550135056,265.6204283467837 490.86698577477097,305.7855236257273 461.6549199414692,366.32111033966385 369.5489596680488,326.1560150607202",
+        "fixed": "398.76102550135056,265.6204283467837 490.8669857747709,305.7855236257273 461.65491994146913,366.32111033966385 369.5489596680488,326.1560150607202",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 32,
+        "attribute": "points",
+        "reviewed": "490.86698577477097,305.7855236257273 582.9729460481914,253.07834013933922 553.7608802148895,313.61392685327576 461.6549199414692,366.32111033966385",
+        "fixed": "490.8669857747709,305.7855236257273 582.9729460481913,253.07834013933922 553.7608802148895,313.61392685327576 461.65491994146913,366.32111033966385",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 33,
+        "attribute": "points",
+        "reviewed": "582.9729460481914,253.07834013933922 675.0789063216117,293.2434354182828 645.86684048831,353.7790221322194 553.7608802148895,313.61392685327576",
+        "fixed": "582.9729460481913,253.07834013933922 675.0789063216116,293.24343541828284 645.8668404883099,353.7790221322194 553.7608802148895,313.61392685327576",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 34,
+        "attribute": "points",
+        "reviewed": "675.0789063216117,293.2434354182828 767.1848665950322,240.53625193189475 737.9728007617305,301.0718386458313 645.86684048831,353.7790221322194",
+        "fixed": "675.0789063216116,293.24343541828284 767.184866595032,240.53625193189475 737.9728007617302,301.0718386458313 645.8668404883099,353.7790221322194",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 35,
+        "attribute": "points",
+        "reviewed": "767.1848665950322,240.53625193189475 859.2908268684524,280.7013472108383 830.0787610351507,341.23693392477486 737.9728007617305,301.0718386458313",
+        "fixed": "767.184866595032,240.53625193189475 859.2908268684523,280.7013472108383 830.0787610351506,341.2369339247749 737.9728007617302,301.0718386458313",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 36,
+        "attribute": "points",
+        "reviewed": "859.2908268684524,280.7013472108383 951.3967871418728,227.99416372445026 922.1847213085712,288.5297504383868 830.0787610351507,341.23693392477486",
+        "fixed": "859.2908268684523,280.7013472108383 951.3967871418727,227.9941637244503 922.1847213085709,288.5297504383868 830.0787610351506,341.2369339247749",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 37,
+        "attribute": "points",
+        "reviewed": "951.3967871418728,227.99416372445026 1043.5027474152932,268.15925900339386 1014.2906815819915,328.6948457173304 922.1847213085712,288.5297504383868",
+        "fixed": "951.3967871418727,227.9941637244503 1043.502747415293,268.15925900339386 1014.2906815819913,328.6948457173304 922.1847213085709,288.5297504383868",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 39,
+        "attribute": "points",
+        "reviewed": "369.5489596680488,326.1560150607202 461.6549199414692,366.32111033966385 538.3099851693994,419.6487221728356 446.204024895979,379.483626893892",
+        "fixed": "369.5489596680488,326.1560150607202 461.65491994146913,366.32111033966385 538.3099851693994,419.6487221728356 446.204024895979,379.483626893892",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 40,
+        "attribute": "points",
+        "reviewed": "461.6549199414692,366.32111033966385 553.7608802148895,313.61392685327576 630.4159454428199,366.94153868644753 538.3099851693994,419.6487221728356",
+        "fixed": "461.65491994146913,366.32111033966385 553.7608802148895,313.61392685327576 630.4159454428197,366.94153868644753 538.3099851693994,419.6487221728356",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 41,
+        "attribute": "points",
+        "reviewed": "553.7608802148895,313.61392685327576 645.86684048831,353.7790221322194 722.5219057162402,407.1066339653911 630.4159454428199,366.94153868644753",
+        "fixed": "553.7608802148895,313.61392685327576 645.8668404883099,353.7790221322194 722.5219057162401,407.10663396539115 630.4159454428197,366.94153868644753",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 42,
+        "attribute": "points",
+        "reviewed": "645.86684048831,353.7790221322194 737.9728007617305,301.0718386458313 814.6278659896607,354.39945047900306 722.5219057162402,407.1066339653911",
+        "fixed": "645.8668404883099,353.7790221322194 737.9728007617302,301.0718386458313 814.6278659896604,354.39945047900306 722.5219057162401,407.10663396539115",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 43,
+        "attribute": "points",
+        "reviewed": "737.9728007617305,301.0718386458313 830.0787610351507,341.23693392477486 906.7338262630809,394.56454575794663 814.6278659896607,354.39945047900306",
+        "fixed": "737.9728007617302,301.0718386458313 830.0787610351506,341.2369339247749 906.7338262630808,394.56454575794663 814.6278659896604,354.39945047900306",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 44,
+        "attribute": "points",
+        "reviewed": "830.0787610351507,341.23693392477486 922.1847213085712,288.5297504383868 998.8397865365013,341.8573622715586 906.7338262630809,394.56454575794663",
+        "fixed": "830.0787610351506,341.2369339247749 922.1847213085709,288.5297504383868 998.8397865365012,341.8573622715586 906.7338262630808,394.56454575794663",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 45,
+        "attribute": "points",
+        "reviewed": "922.1847213085712,288.5297504383868 1014.2906815819915,328.6948457173304 1090.9457468099217,382.02245755050217 998.8397865365013,341.8573622715586",
+        "fixed": "922.1847213085709,288.5297504383868 1014.2906815819913,328.6948457173304 1090.9457468099215,382.02245755050217 998.8397865365012,341.8573622715586",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 47,
+        "attribute": "points",
+        "reviewed": "446.204024895979,379.483626893892 538.3099851693994,419.6487221728356 509.0979193360977,480.18430888677216 416.99195906267727,440.01921360782853",
+        "fixed": "446.204024895979,379.483626893892 538.3099851693994,419.6487221728356 509.0979193360976,480.18430888677216 416.99195906267727,440.01921360782853",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 48,
+        "attribute": "points",
+        "reviewed": "538.3099851693994,419.6487221728356 630.4159454428199,366.94153868644753 601.203879609518,427.47712540038407 509.0979193360977,480.18430888677216",
+        "fixed": "538.3099851693994,419.6487221728356 630.4159454428197,366.94153868644753 601.2038796095179,427.47712540038407 509.0979193360976,480.18430888677216",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 49,
+        "attribute": "points",
+        "reviewed": "630.4159454428199,366.94153868644753 722.5219057162402,407.1066339653911 693.3098398829384,467.6422206793277 601.203879609518,427.47712540038407",
+        "fixed": "630.4159454428197,366.94153868644753 722.5219057162401,407.10663396539115 693.3098398829383,467.6422206793277 601.2038796095179,427.47712540038407",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 50,
+        "attribute": "points",
+        "reviewed": "722.5219057162402,407.1066339653911 814.6278659896607,354.39945047900306 785.4158001563588,414.9350371929396 693.3098398829384,467.6422206793277",
+        "fixed": "722.5219057162401,407.10663396539115 814.6278659896604,354.39945047900306 785.4158001563586,414.9350371929396 693.3098398829383,467.6422206793277",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 51,
+        "attribute": "points",
+        "reviewed": "814.6278659896607,354.39945047900306 906.7338262630809,394.56454575794663 877.5217604297791,455.10013247188317 785.4158001563588,414.9350371929396",
+        "fixed": "814.6278659896604,354.39945047900306 906.7338262630808,394.56454575794663 877.521760429779,455.10013247188317 785.4158001563586,414.9350371929396",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 52,
+        "attribute": "points",
+        "reviewed": "906.7338262630809,394.56454575794663 998.8397865365013,341.8573622715586 969.6277207031995,402.39294898549514 877.5217604297791,455.10013247188317",
+        "fixed": "906.7338262630808,394.56454575794663 998.8397865365012,341.8573622715586 969.6277207031993,402.39294898549514 877.521760429779,455.10013247188317",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 53,
+        "attribute": "points",
+        "reviewed": "998.8397865365013,341.8573622715586 1090.9457468099217,382.02245755050217 1061.73368097662,442.5580442644387 969.6277207031995,402.39294898549514",
+        "fixed": "998.8397865365012,341.8573622715586 1090.9457468099215,382.02245755050217 1061.7336809766198,442.5580442644387 969.6277207031993,402.39294898549514",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 55,
+        "attribute": "points",
+        "reviewed": "416.99195906267727,440.01921360782853 509.0979193360977,480.18430888677216 585.7529845640279,533.5119207199439 493.6470242906074,493.34682544100025",
+        "fixed": "416.99195906267727,440.01921360782853 509.0979193360976,480.18430888677216 585.7529845640278,533.5119207199439 493.6470242906074,493.34682544100025",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 56,
+        "attribute": "points",
+        "reviewed": "509.0979193360977,480.18430888677216 601.203879609518,427.47712540038407 677.8589448374482,480.8047372335558 585.7529845640279,533.5119207199439",
+        "fixed": "509.0979193360976,480.18430888677216 601.2038796095179,427.47712540038407 677.8589448374481,480.8047372335558 585.7529845640278,533.5119207199439",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 57,
+        "attribute": "points",
+        "reviewed": "601.203879609518,427.47712540038407 693.3098398829384,467.6422206793277 769.9649051108686,520.9698325124994 677.8589448374482,480.8047372335558",
+        "fixed": "601.2038796095179,427.47712540038407 693.3098398829383,467.6422206793277 769.9649051108685,520.9698325124994 677.8589448374481,480.8047372335558",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 58,
+        "attribute": "points",
+        "reviewed": "693.3098398829384,467.6422206793277 785.4158001563588,414.9350371929396 862.070865384289,468.2626490261113 769.9649051108686,520.9698325124994",
+        "fixed": "693.3098398829383,467.6422206793277 785.4158001563586,414.9350371929396 862.0708653842888,468.2626490261113 769.9649051108685,520.9698325124994",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 59,
+        "attribute": "points",
+        "reviewed": "785.4158001563588,414.9350371929396 877.5217604297791,455.10013247188317 954.1768256577093,508.4277443050549 862.070865384289,468.2626490261113",
+        "fixed": "785.4158001563586,414.9350371929396 877.521760429779,455.10013247188317 954.1768256577092,508.4277443050549 862.0708653842888,468.2626490261113",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 60,
+        "attribute": "points",
+        "reviewed": "877.5217604297791,455.10013247188317 969.6277207031995,402.39294898549514 1046.2827859311296,455.72056081866685 954.1768256577093,508.4277443050549",
+        "fixed": "877.521760429779,455.10013247188317 969.6277207031993,402.39294898549514 1046.2827859311296,455.72056081866685 954.1768256577092,508.4277443050549",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 437,
+        "element": 61,
+        "attribute": "points",
+        "reviewed": "969.6277207031995,402.39294898549514 1061.73368097662,442.5580442644387 1138.3887462045502,495.8856560976104 1046.2827859311296,455.72056081866685",
+        "fixed": "969.6277207031993,402.39294898549514 1061.7336809766198,442.5580442644387 1138.38874620455,495.8856560976104 1046.2827859311296,455.72056081866685",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 443,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-25.992951111111115 -12.996475555555557)",
+        "fixed": "translate(-25.99295111111111 -12.996475555555556)",
+        "max_numeric_difference": 3.552713678800501e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 444,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-26.542079999999995 -13.271039999999998)",
+        "fixed": "translate(-26.54208 -13.27104)",
+        "max_numeric_difference": 3.552713678800501e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 448,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-28.81592888888889 -14.407964444444445)",
+        "fixed": "translate(-28.815928888888894 -14.407964444444447)",
+        "max_numeric_difference": 3.552713678800501e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 452,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-31.184071111111123 -15.592035555555562)",
+        "fixed": "translate(-31.184071111111116 -15.592035555555558)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 456,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-33.45792000000001 -16.728960000000004)",
+        "fixed": "translate(-33.45792 -16.72896)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 476,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-43.05223111111111 -21.526115555555556)",
+        "fixed": "translate(-43.05223111111112 -21.52611555555556)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-51.887351111111116 -25.943675555555558)",
+        "fixed": "translate(-51.88735111111111 -25.943675555555554)",
+        "max_numeric_difference": 7.105427357601002e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 22,
+        "attribute": "points",
+        "reviewed": "230,265 304.7590982072236,198.57890119224226 391.42427558431075,245.61643983310483 316.6651773770871,312.0375386408626",
+        "fixed": "230,265 304.75909820722364,198.57890119224228 391.42427558431075,245.61643983310486 316.6651773770871,312.0375386408626",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 23,
+        "attribute": "points",
+        "reviewed": "304.7590982072236,198.57890119224226 379.51819641444723,254.82003769093126 466.18337379153434,301.85757633179384 391.42427558431075,245.61643983310483",
+        "fixed": "304.75909820722364,198.57890119224228 379.5181964144473,254.82003769093126 466.18337379153434,301.85757633179384 391.42427558431075,245.61643983310486",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 24,
+        "attribute": "points",
+        "reviewed": "379.51819641444723,254.82003769093126 454.2772946216708,188.3989388831735 540.9424719987579,235.4364775240361 466.18337379153434,301.85757633179384",
+        "fixed": "379.5181964144473,254.82003769093126 454.2772946216709,188.39893888317354 540.9424719987579,235.43647752403612 466.18337379153434,301.85757633179384",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 25,
+        "attribute": "points",
+        "reviewed": "454.2772946216708,188.3989388831735 529.0363928288945,244.64007538186252 615.7015702059815,291.6776140227251 540.9424719987579,235.4364775240361",
+        "fixed": "454.2772946216709,188.39893888317354 529.0363928288946,244.64007538186252 615.7015702059816,291.6776140227251 540.9424719987579,235.43647752403612",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 26,
+        "attribute": "points",
+        "reviewed": "529.0363928288945,244.64007538186252 603.795491036118,178.21897657410477 690.4606684132051,225.25651521496735 615.7015702059815,291.6776140227251",
+        "fixed": "529.0363928288946,244.64007538186252 603.7954910361182,178.21897657410477 690.4606684132052,225.25651521496735 615.7015702059816,291.6776140227251",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 27,
+        "attribute": "points",
+        "reviewed": "603.795491036118,178.21897657410477 678.5545892433416,234.46011307279377 765.2197666204288,281.49765171365635 690.4606684132051,225.25651521496735",
+        "fixed": "603.7954910361182,178.21897657410477 678.5545892433418,234.46011307279375 765.2197666204289,281.49765171365635 690.4606684132052,225.25651521496735",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 28,
+        "attribute": "points",
+        "reviewed": "678.5545892433416,234.46011307279377 753.3136874505653,168.039014265036 839.9788648276524,215.07655290589858 765.2197666204288,281.49765171365635",
+        "fixed": "678.5545892433418,234.46011307279375 753.3136874505655,168.03901426503603 839.9788648276525,215.0765529058986 765.2197666204289,281.49765171365635",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 29,
+        "attribute": "points",
+        "reviewed": "753.3136874505653,168.039014265036 828.0727856577889,224.280150763725 914.737963034876,271.3176894045876 839.9788648276524,215.07655290589858",
+        "fixed": "753.3136874505655,168.03901426503603 828.072785657789,224.280150763725 914.7379630348761,271.31768940458755 839.9788648276525,215.0765529058986",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 30,
+        "attribute": "points",
+        "reviewed": "316.6651773770871,312.0375386408626 391.42427558431075,245.61643983310483 347.6572513749343,301.5344687947479 272.8981531677107,367.95556760250565",
+        "fixed": "316.6651773770871,312.0375386408626 391.42427558431075,245.61643983310486 347.65725137493433,301.5344687947479 272.8981531677107,367.95556760250565",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 31,
+        "attribute": "points",
+        "reviewed": "391.42427558431075,245.61643983310483 466.18337379153434,301.85757633179384 422.4163495821579,357.7756052934369 347.6572513749343,301.5344687947479",
+        "fixed": "391.42427558431075,245.61643983310486 466.18337379153434,301.85757633179384 422.416349582158,357.7756052934369 347.65725137493433,301.5344687947479",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 32,
+        "attribute": "points",
+        "reviewed": "466.18337379153434,301.85757633179384 540.9424719987579,235.4364775240361 497.1754477893815,291.35450648567917 422.4163495821579,357.7756052934369",
+        "fixed": "466.18337379153434,301.85757633179384 540.9424719987579,235.43647752403612 497.17544778938156,291.35450648567917 422.416349582158,357.7756052934369",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 33,
+        "attribute": "points",
+        "reviewed": "540.9424719987579,235.4364775240361 615.7015702059815,291.6776140227251 571.9345459966052,347.59564298436817 497.1754477893815,291.35450648567917",
+        "fixed": "540.9424719987579,235.43647752403612 615.7015702059816,291.6776140227251 571.9345459966053,347.59564298436817 497.17544778938156,291.35450648567917",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 34,
+        "attribute": "points",
+        "reviewed": "615.7015702059815,291.6776140227251 690.4606684132051,225.25651521496735 646.6936442038287,281.1745441766104 571.9345459966052,347.59564298436817",
+        "fixed": "615.7015702059816,291.6776140227251 690.4606684132052,225.25651521496735 646.6936442038289,281.1745441766104 571.9345459966053,347.59564298436817",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 35,
+        "attribute": "points",
+        "reviewed": "690.4606684132051,225.25651521496735 765.2197666204288,281.49765171365635 721.4527424110523,337.4156806752994 646.6936442038287,281.1745441766104",
+        "fixed": "690.4606684132052,225.25651521496735 765.2197666204289,281.49765171365635 721.4527424110524,337.4156806752994 646.6936442038289,281.1745441766104",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 36,
+        "attribute": "points",
+        "reviewed": "765.2197666204288,281.49765171365635 839.9788648276524,215.07655290589858 796.211840618276,270.9945818675417 721.4527424110523,337.4156806752994",
+        "fixed": "765.2197666204289,281.49765171365635 839.9788648276525,215.0765529058986 796.2118406182761,270.9945818675417 721.4527424110524,337.4156806752994",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 37,
+        "attribute": "points",
+        "reviewed": "839.9788648276524,215.07655290589858 914.737963034876,271.3176894045876 870.9709388254996,327.2357183662307 796.211840618276,270.9945818675417",
+        "fixed": "839.9788648276525,215.0765529058986 914.7379630348761,271.31768940458755 870.9709388254997,327.2357183662307 796.2118406182761,270.9945818675417",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 38,
+        "attribute": "points",
+        "reviewed": "272.8981531677107,367.95556760250565 347.6572513749343,301.5344687947479 434.32242875202144,348.5720074356105 359.5633305447978,414.99310624336823",
+        "fixed": "272.8981531677107,367.95556760250565 347.65725137493433,301.5344687947479 434.32242875202144,348.5720074356105 359.5633305447978,414.99310624336823",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 39,
+        "attribute": "points",
+        "reviewed": "347.6572513749343,301.5344687947479 422.4163495821579,357.7756052934369 509.081526959245,404.8131439342995 434.32242875202144,348.5720074356105",
+        "fixed": "347.65725137493433,301.5344687947479 422.416349582158,357.7756052934369 509.081526959245,404.8131439342995 434.32242875202144,348.5720074356105",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 40,
+        "attribute": "points",
+        "reviewed": "422.4163495821579,357.7756052934369 497.1754477893815,291.35450648567917 583.8406251664686,338.39204512654175 509.081526959245,404.8131439342995",
+        "fixed": "422.416349582158,357.7756052934369 497.17544778938156,291.35450648567917 583.8406251664686,338.39204512654175 509.081526959245,404.8131439342995",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 41,
+        "attribute": "points",
+        "reviewed": "497.1754477893815,291.35450648567917 571.9345459966052,347.59564298436817 658.5997233736922,394.63318162523075 583.8406251664686,338.39204512654175",
+        "fixed": "497.17544778938156,291.35450648567917 571.9345459966053,347.59564298436817 658.5997233736923,394.63318162523075 583.8406251664686,338.39204512654175",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 42,
+        "attribute": "points",
+        "reviewed": "571.9345459966052,347.59564298436817 646.6936442038287,281.1745441766104 733.3588215809158,328.212082817473 658.5997233736922,394.63318162523075",
+        "fixed": "571.9345459966053,347.59564298436817 646.6936442038289,281.1745441766104 733.3588215809159,328.212082817473 658.5997233736923,394.63318162523075",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 43,
+        "attribute": "points",
+        "reviewed": "646.6936442038287,281.1745441766104 721.4527424110523,337.4156806752994 808.1179197881395,384.453219316162 733.3588215809158,328.212082817473",
+        "fixed": "646.6936442038289,281.1745441766104 721.4527424110524,337.4156806752994 808.1179197881396,384.453219316162 733.3588215809159,328.212082817473",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 44,
+        "attribute": "points",
+        "reviewed": "721.4527424110523,337.4156806752994 796.211840618276,270.9945818675417 882.8770179953631,318.03212050840426 808.1179197881395,384.453219316162",
+        "fixed": "721.4527424110524,337.4156806752994 796.2118406182761,270.9945818675417 882.8770179953632,318.0321205084042 808.1179197881396,384.453219316162",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 45,
+        "attribute": "points",
+        "reviewed": "796.211840618276,270.9945818675417 870.9709388254996,327.2357183662307 957.6361162025867,374.27325700709326 882.8770179953631,318.03212050840426",
+        "fixed": "796.2118406182761,270.9945818675417 870.9709388254997,327.2357183662307 957.6361162025868,374.2732570070932 882.8770179953632,318.0321205084042",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 46,
+        "attribute": "points",
+        "reviewed": "359.5633305447978,414.99310624336823 434.32242875202144,348.5720074356105 390.55540454264496,404.49003639725356 315.7963063354214,470.9111352050113",
+        "fixed": "359.5633305447978,414.99310624336823 434.32242875202144,348.5720074356105 390.555404542645,404.49003639725356 315.7963063354214,470.9111352050113",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 47,
+        "attribute": "points",
+        "reviewed": "434.32242875202144,348.5720074356105 509.081526959245,404.8131439342995 465.3145027498686,460.73117289594256 390.55540454264496,404.49003639725356",
+        "fixed": "434.32242875202144,348.5720074356105 509.081526959245,404.8131439342995 465.31450274986867,460.73117289594256 390.555404542645,404.49003639725356",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 48,
+        "attribute": "points",
+        "reviewed": "509.081526959245,404.8131439342995 583.8406251664686,338.39204512654175 540.0736009570921,394.3100740881848 465.3145027498686,460.73117289594256",
+        "fixed": "509.081526959245,404.8131439342995 583.8406251664686,338.39204512654175 540.0736009570923,394.3100740881848 465.31450274986867,460.73117289594256",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 49,
+        "attribute": "points",
+        "reviewed": "583.8406251664686,338.39204512654175 658.5997233736922,394.63318162523075 614.8326991643158,450.5512105868738 540.0736009570921,394.3100740881848",
+        "fixed": "583.8406251664686,338.39204512654175 658.5997233736923,394.63318162523075 614.832699164316,450.5512105868738 540.0736009570923,394.3100740881848",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 50,
+        "attribute": "points",
+        "reviewed": "658.5997233736922,394.63318162523075 733.3588215809158,328.212082817473 689.5917973715394,384.1301117791161 614.8326991643158,450.5512105868738",
+        "fixed": "658.5997233736923,394.63318162523075 733.3588215809159,328.212082817473 689.5917973715395,384.1301117791161 614.832699164316,450.5512105868738",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 51,
+        "attribute": "points",
+        "reviewed": "733.3588215809158,328.212082817473 808.1179197881395,384.453219316162 764.350895578763,440.3712482778051 689.5917973715394,384.1301117791161",
+        "fixed": "733.3588215809159,328.212082817473 808.1179197881396,384.453219316162 764.3508955787631,440.3712482778051 689.5917973715395,384.1301117791161",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 52,
+        "attribute": "points",
+        "reviewed": "808.1179197881395,384.453219316162 882.8770179953631,318.03212050840426 839.1099937859867,373.95014947004734 764.350895578763,440.3712482778051",
+        "fixed": "808.1179197881396,384.453219316162 882.8770179953632,318.0321205084042 839.1099937859868,373.95014947004734 764.3508955787631,440.3712482778051",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 53,
+        "attribute": "points",
+        "reviewed": "882.8770179953631,318.03212050840426 957.6361162025867,374.27325700709326 913.8690919932103,430.19128596873634 839.1099937859867,373.95014947004734",
+        "fixed": "882.8770179953632,318.0321205084042 957.6361162025868,374.2732570070932 913.8690919932104,430.19128596873634 839.1099937859868,373.95014947004734",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 54,
+        "attribute": "points",
+        "reviewed": "315.7963063354214,470.9111352050113 390.55540454264496,404.49003639725356 477.2205819197321,451.52757503811614 402.4614837125084,517.9486738458739",
+        "fixed": "315.7963063354214,470.9111352050113 390.555404542645,404.49003639725356 477.2205819197321,451.52757503811614 402.4614837125085,517.9486738458739",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 55,
+        "attribute": "points",
+        "reviewed": "390.55540454264496,404.49003639725356 465.3145027498686,460.73117289594256 551.9796801269557,507.76871153680514 477.2205819197321,451.52757503811614",
+        "fixed": "390.555404542645,404.49003639725356 465.31450274986867,460.73117289594256 551.9796801269557,507.76871153680514 477.2205819197321,451.52757503811614",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 56,
+        "attribute": "points",
+        "reviewed": "465.3145027498686,460.73117289594256 540.0736009570921,394.3100740881848 626.7387783341793,441.3476127290474 551.9796801269557,507.76871153680514",
+        "fixed": "465.31450274986867,460.73117289594256 540.0736009570923,394.3100740881848 626.7387783341793,441.3476127290474 551.9796801269557,507.76871153680514",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 57,
+        "attribute": "points",
+        "reviewed": "540.0736009570921,394.3100740881848 614.8326991643158,450.5512105868738 701.4978765414029,497.5887492277364 626.7387783341793,441.3476127290474",
+        "fixed": "540.0736009570923,394.3100740881848 614.832699164316,450.5512105868738 701.497876541403,497.5887492277364 626.7387783341793,441.3476127290474",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 58,
+        "attribute": "points",
+        "reviewed": "614.8326991643158,450.5512105868738 689.5917973715394,384.1301117791161 776.2569747486265,431.16765041997866 701.4978765414029,497.5887492277364",
+        "fixed": "614.832699164316,450.5512105868738 689.5917973715395,384.1301117791161 776.2569747486266,431.16765041997866 701.497876541403,497.5887492277364",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 59,
+        "attribute": "points",
+        "reviewed": "689.5917973715394,384.1301117791161 764.350895578763,440.3712482778051 851.0160729558502,487.40878691866766 776.2569747486265,431.16765041997866",
+        "fixed": "689.5917973715395,384.1301117791161 764.3508955787631,440.3712482778051 851.0160729558503,487.40878691866766 776.2569747486266,431.16765041997866",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 60,
+        "attribute": "points",
+        "reviewed": "764.350895578763,440.3712482778051 839.1099937859867,373.95014947004734 925.7751711630738,420.9876881109099 851.0160729558502,487.40878691866766",
+        "fixed": "764.3508955787631,440.3712482778051 839.1099937859868,373.95014947004734 925.7751711630739,420.98768811090986 851.0160729558503,487.40878691866766",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 61,
+        "attribute": "points",
+        "reviewed": "839.1099937859867,373.95014947004734 913.8690919932103,430.19128596873634 1000.5342693702974,477.2288246095989 925.7751711630738,420.9876881109099",
+        "fixed": "839.1099937859868,373.95014947004734 913.8690919932104,430.19128596873634 1000.5342693702975,477.22882460959886 925.7751711630739,420.98768811090986",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/middle",
+        "frame": 503,
+        "element": 74,
+        "attribute": "opacity",
+        "reviewed": "0.9594367555555555",
+        "fixed": "0.9594367555555554",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-7.289118720000007 -30)",
+        "fixed": "translate(-7.289118720000001 -30)",
+        "max_numeric_difference": 6.217248937900877e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 22,
+        "attribute": "points",
+        "reviewed": "230,265 337.23297905351706,235.69621056289705 407.49215951836817,292.1033136116568 300.2591804648511,321.4071030487597",
+        "fixed": "230,265 337.23297905351706,235.69621056289708 407.49215951836817,292.1033136116568 300.2591804648511,321.4071030487597",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 23,
+        "attribute": "points",
+        "reviewed": "337.23297905351706,235.69621056289705 444.4659581070341,250.39806242675513 514.7251385718853,306.80516547551485 407.49215951836817,292.1033136116568",
+        "fixed": "337.23297905351706,235.69621056289708 444.46595810703417,250.39806242675513 514.7251385718853,306.80516547551485 407.49215951836817,292.1033136116568",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 24,
+        "attribute": "points",
+        "reviewed": "444.4659581070341,250.39806242675513 551.6989371605512,221.09427298965215 621.9581176254022,277.50137603841193 514.7251385718853,306.80516547551485",
+        "fixed": "444.46595810703417,250.39806242675513 551.6989371605512,221.0942729896522 621.9581176254022,277.50137603841193 514.7251385718853,306.80516547551485",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 25,
+        "attribute": "points",
+        "reviewed": "551.6989371605512,221.09427298965215 658.9319162140682,235.79612485351024 729.1910966789193,292.20322790227 621.9581176254022,277.50137603841193",
+        "fixed": "551.6989371605512,221.0942729896522 658.9319162140683,235.79612485351024 729.1910966789193,292.20322790227 621.9581176254022,277.50137603841193",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 26,
+        "attribute": "points",
+        "reviewed": "658.9319162140682,235.79612485351024 766.1648952675853,206.4923354164073 836.4240757324364,262.89943846516707 729.1910966789193,292.20322790227",
+        "fixed": "658.9319162140683,235.79612485351024 766.1648952675854,206.49233541640731 836.4240757324366,262.89943846516707 729.1910966789193,292.20322790227",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 27,
+        "attribute": "points",
+        "reviewed": "766.1648952675853,206.4923354164073 873.3978743211024,221.19418728026537 943.6570547859535,277.6012903290251 836.4240757324364,262.89943846516707",
+        "fixed": "766.1648952675854,206.49233541640731 873.3978743211024,221.19418728026537 943.6570547859535,277.6012903290251 836.4240757324366,262.89943846516707",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 28,
+        "attribute": "points",
+        "reviewed": "873.3978743211024,221.19418728026537 980.6308533746194,191.89039784316242 1050.8900338394708,248.2975008919222 943.6570547859535,277.6012903290251",
+        "fixed": "873.3978743211024,221.19418728026537 980.6308533746195,191.89039784316245 1050.8900338394708,248.2975008919222 943.6570547859535,277.6012903290251",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 29,
+        "attribute": "points",
+        "reviewed": "980.6308533746194,191.89039784316242 1087.8638324281364,206.5922497070205 1158.1230128929876,262.99935275578025 1050.8900338394708,248.2975008919222",
+        "fixed": "980.6308533746195,191.89039784316245 1087.8638324281367,206.59224970702047 1158.1230128929878,262.99935275578025 1050.8900338394708,248.2975008919222",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 30,
+        "attribute": "points",
+        "reviewed": "300.2591804648511,321.4071030487597 407.49215951836817,292.1033136116568 386.8185518255728,354.7015852158308 279.58557277205574,384.0053746529337",
+        "fixed": "300.2591804648511,321.4071030487597 407.49215951836817,292.1033136116568 386.81855182557274,354.7015852158308 279.5855727720557,384.0053746529337",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 31,
+        "attribute": "points",
+        "reviewed": "407.49215951836817,292.1033136116568 514.7251385718853,306.80516547551485 494.05153087908985,369.40343707968884 386.8185518255728,354.7015852158308",
+        "fixed": "407.49215951836817,292.1033136116568 514.7251385718853,306.80516547551485 494.0515308790899,369.40343707968884 386.81855182557274,354.7015852158308",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 32,
+        "attribute": "points",
+        "reviewed": "514.7251385718853,306.80516547551485 621.9581176254022,277.50137603841193 601.2845099326069,340.0996476425859 494.05153087908985,369.40343707968884",
+        "fixed": "514.7251385718853,306.80516547551485 621.9581176254022,277.50137603841193 601.2845099326069,340.0996476425859 494.0515308790899,369.40343707968884",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 33,
+        "attribute": "points",
+        "reviewed": "621.9581176254022,277.50137603841193 729.1910966789193,292.20322790227 708.5174889861239,354.801499506444 601.2845099326069,340.0996476425859",
+        "fixed": "621.9581176254022,277.50137603841193 729.1910966789193,292.20322790227 708.517488986124,354.801499506444 601.2845099326069,340.0996476425859",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 34,
+        "attribute": "points",
+        "reviewed": "729.1910966789193,292.20322790227 836.4240757324364,262.89943846516707 815.750468039641,325.49771006934105 708.5174889861239,354.801499506444",
+        "fixed": "729.1910966789193,292.20322790227 836.4240757324366,262.89943846516707 815.7504680396411,325.497710069341 708.517488986124,354.801499506444",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 35,
+        "attribute": "points",
+        "reviewed": "836.4240757324364,262.89943846516707 943.6570547859535,277.6012903290251 922.9834470931581,340.1995619331991 815.750468039641,325.49771006934105",
+        "fixed": "836.4240757324366,262.89943846516707 943.6570547859535,277.6012903290251 922.9834470931581,340.1995619331991 815.7504680396411,325.497710069341",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 36,
+        "attribute": "points",
+        "reviewed": "943.6570547859535,277.6012903290251 1050.8900338394708,248.2975008919222 1030.216426146675,310.89577249609613 922.9834470931581,340.1995619331991",
+        "fixed": "943.6570547859535,277.6012903290251 1050.8900338394708,248.2975008919222 1030.2164261466753,310.89577249609613 922.9834470931581,340.1995619331991",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 37,
+        "attribute": "points",
+        "reviewed": "1050.8900338394708,248.2975008919222 1158.1230128929876,262.99935275578025 1137.4494052001921,325.5976243599542 1030.216426146675,310.89577249609613",
+        "fixed": "1050.8900338394708,248.2975008919222 1158.1230128929878,262.99935275578025 1137.4494052001924,325.5976243599542 1030.2164261466753,310.89577249609613",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 38,
+        "attribute": "points",
+        "reviewed": "279.58557277205574,384.0053746529337 386.8185518255728,354.7015852158308 457.0777322904239,411.10868826459057 349.84475323690685,440.4124777016935",
+        "fixed": "279.5855727720557,384.0053746529337 386.81855182557274,354.7015852158308 457.0777322904239,411.1086882645905 349.84475323690685,440.41247770169343",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 39,
+        "attribute": "points",
+        "reviewed": "386.8185518255728,354.7015852158308 494.05153087908985,369.40343707968884 564.310711343941,425.8105401284486 457.0777322904239,411.10868826459057",
+        "fixed": "386.81855182557274,354.7015852158308 494.0515308790899,369.40343707968884 564.310711343941,425.81054012844857 457.0777322904239,411.1086882645905",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 40,
+        "attribute": "points",
+        "reviewed": "494.05153087908985,369.40343707968884 601.2845099326069,340.0996476425859 671.543690397458,396.5067506913457 564.310711343941,425.8105401284486",
+        "fixed": "494.0515308790899,369.40343707968884 601.2845099326069,340.0996476425859 671.5436903974579,396.50675069134564 564.310711343941,425.81054012844857",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 41,
+        "attribute": "points",
+        "reviewed": "601.2845099326069,340.0996476425859 708.5174889861239,354.801499506444 778.7766694509751,411.20860255520375 671.543690397458,396.5067506913457",
+        "fixed": "601.2845099326069,340.0996476425859 708.517488986124,354.801499506444 778.776669450975,411.2086025552037 671.5436903974579,396.50675069134564",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 42,
+        "attribute": "points",
+        "reviewed": "708.5174889861239,354.801499506444 815.750468039641,325.49771006934105 886.0096485044921,381.90481311810083 778.7766694509751,411.20860255520375",
+        "fixed": "708.517488986124,354.801499506444 815.7504680396411,325.497710069341 886.0096485044922,381.9048131181008 778.776669450975,411.2086025552037",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 43,
+        "attribute": "points",
+        "reviewed": "815.750468039641,325.49771006934105 922.9834470931581,340.1995619331991 993.2426275580092,396.6066649819589 886.0096485044921,381.90481311810083",
+        "fixed": "815.7504680396411,325.497710069341 922.9834470931581,340.1995619331991 993.2426275580092,396.60666498195883 886.0096485044922,381.9048131181008",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 44,
+        "attribute": "points",
+        "reviewed": "922.9834470931581,340.1995619331991 1030.216426146675,310.89577249609613 1100.4756066115265,367.30287554485597 993.2426275580092,396.6066649819589",
+        "fixed": "922.9834470931581,340.1995619331991 1030.2164261466753,310.89577249609613 1100.4756066115265,367.3028755448559 993.2426275580092,396.60666498195883",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 45,
+        "attribute": "points",
+        "reviewed": "1030.216426146675,310.89577249609613 1137.4494052001921,325.5976243599542 1207.7085856650433,382.004727408714 1100.4756066115265,367.30287554485597",
+        "fixed": "1030.2164261466753,310.89577249609613 1137.4494052001924,325.5976243599542 1207.7085856650435,382.00472740871396 1100.4756066115265,367.3028755448559",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 46,
+        "attribute": "points",
+        "reviewed": "349.84475323690685,440.4124777016935 457.0777322904239,411.10868826459057 436.4041245976285,473.7069598687645 329.1711455441114,503.0107493058674",
+        "fixed": "349.84475323690685,440.41247770169343 457.0777322904239,411.1086882645905 436.4041245976285,473.7069598687645 329.1711455441114,503.0107493058674",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 47,
+        "attribute": "points",
+        "reviewed": "457.0777322904239,411.10868826459057 564.310711343941,425.8105401284486 543.6371036511456,488.40881173262255 436.4041245976285,473.7069598687645",
+        "fixed": "457.0777322904239,411.1086882645905 564.310711343941,425.81054012844857 543.6371036511456,488.40881173262255 436.4041245976285,473.7069598687645",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 48,
+        "attribute": "points",
+        "reviewed": "564.310711343941,425.8105401284486 671.543690397458,396.5067506913457 650.8700827046627,459.10502229551963 543.6371036511456,488.40881173262255",
+        "fixed": "564.310711343941,425.81054012844857 671.5436903974579,396.50675069134564 650.8700827046625,459.10502229551963 543.6371036511456,488.40881173262255",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 49,
+        "attribute": "points",
+        "reviewed": "671.543690397458,396.5067506913457 778.7766694509751,411.20860255520375 758.1030617581797,473.8068741593777 650.8700827046627,459.10502229551963",
+        "fixed": "671.5436903974579,396.50675069134564 778.776669450975,411.2086025552037 758.1030617581798,473.8068741593777 650.8700827046625,459.10502229551963",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 50,
+        "attribute": "points",
+        "reviewed": "778.7766694509751,411.20860255520375 886.0096485044921,381.90481311810083 865.3360408116968,444.50308472227476 758.1030617581797,473.8068741593777",
+        "fixed": "778.776669450975,411.2086025552037 886.0096485044922,381.9048131181008 865.3360408116969,444.5030847222747 758.1030617581798,473.8068741593777",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 51,
+        "attribute": "points",
+        "reviewed": "886.0096485044921,381.90481311810083 993.2426275580092,396.6066649819589 972.5690198652139,459.2049365861328 865.3360408116968,444.50308472227476",
+        "fixed": "886.0096485044922,381.9048131181008 993.2426275580092,396.60666498195883 972.5690198652139,459.2049365861328 865.3360408116969,444.5030847222747",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 52,
+        "attribute": "points",
+        "reviewed": "993.2426275580092,396.6066649819589 1100.4756066115265,367.30287554485597 1079.8019989187308,429.90114714902984 972.5690198652139,459.2049365861328",
+        "fixed": "993.2426275580092,396.60666498195883 1100.4756066115265,367.3028755448559 1079.801998918731,429.90114714902984 972.5690198652139,459.2049365861328",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 53,
+        "attribute": "points",
+        "reviewed": "1100.4756066115265,367.30287554485597 1207.7085856650433,382.004727408714 1187.0349779722478,444.6029990128879 1079.8019989187308,429.90114714902984",
+        "fixed": "1100.4756066115265,367.3028755448559 1207.7085856650435,382.00472740871396 1187.034977972248,444.6029990128879 1079.801998918731,429.90114714902984",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 56,
+        "attribute": "points",
+        "reviewed": "543.6371036511456,488.40881173262255 650.8700827046627,459.10502229551963 721.1292631695137,515.5121253442794 613.8962841159967,544.8159147813824",
+        "fixed": "543.6371036511456,488.40881173262255 650.8700827046625,459.10502229551963 721.1292631695137,515.5121253442794 613.8962841159967,544.8159147813824",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 57,
+        "attribute": "points",
+        "reviewed": "650.8700827046627,459.10502229551963 758.1030617581797,473.8068741593777 828.3622422230308,530.2139772081375 721.1292631695137,515.5121253442794",
+        "fixed": "650.8700827046625,459.10502229551963 758.1030617581798,473.8068741593777 828.3622422230308,530.2139772081375 721.1292631695137,515.5121253442794",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 58,
+        "attribute": "points",
+        "reviewed": "758.1030617581797,473.8068741593777 865.3360408116968,444.50308472227476 935.5952212765479,500.9101877710345 828.3622422230308,530.2139772081375",
+        "fixed": "758.1030617581798,473.8068741593777 865.3360408116969,444.5030847222747 935.595221276548,500.9101877710345 828.3622422230308,530.2139772081375",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 59,
+        "attribute": "points",
+        "reviewed": "865.3360408116968,444.50308472227476 972.5690198652139,459.2049365861328 1042.8282003300649,515.6120396348925 935.5952212765479,500.9101877710345",
+        "fixed": "865.3360408116969,444.5030847222747 972.5690198652139,459.2049365861328 1042.8282003300649,515.6120396348925 935.595221276548,500.9101877710345",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 60,
+        "attribute": "points",
+        "reviewed": "972.5690198652139,459.2049365861328 1079.8019989187308,429.90114714902984 1150.0611793835822,486.3082501977896 1042.8282003300649,515.6120396348925",
+        "fixed": "972.5690198652139,459.2049365861328 1079.801998918731,429.90114714902984 1150.0611793835822,486.3082501977896 1042.8282003300649,515.6120396348925",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 61,
+        "attribute": "points",
+        "reviewed": "1079.8019989187308,429.90114714902984 1187.0349779722478,444.6029990128879 1257.294158437099,501.01010206164773 1150.0611793835822,486.3082501977896",
+        "fixed": "1079.801998918731,429.90114714902984 1187.034977972248,444.6029990128879 1257.2941584370992,501.0101020616477 1150.0611793835822,486.3082501977896",
+        "max_numeric_difference": 2.2737367544323206e-13
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 822,
+        "element": 84,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 837,
+        "element": 21,
+        "attribute": "transform",
+        "reviewed": "translate(-3.8407219199999965 -30)",
+        "fixed": "translate(-3.840721920000003 -30)",
+        "max_numeric_difference": 6.661338147750939e-15
+      },
+      {
+        "key": "handoffs-that-carry-the-work/ending",
+        "frame": 837,
+        "element": 84,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/opening",
+        "frame": 185,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(409.3492798353909 370)",
+        "fixed": "translate(409.349279835391 370)",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/middle",
+        "frame": 476,
+        "element": 22,
+        "attribute": "transform",
+        "reviewed": "translate(477.733586962963 345)",
+        "fixed": "translate(477.73358696296293 345)",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/middle",
+        "frame": 476,
+        "element": 37,
+        "attribute": "transform",
+        "reviewed": "translate(829.532826074074 270)",
+        "fixed": "translate(829.5328260740741 270)",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/middle",
+        "frame": 503,
+        "element": 22,
+        "attribute": "transform",
+        "reviewed": "translate(472.13801096296294 345)",
+        "fixed": "translate(472.138010962963 345)",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/middle",
+        "frame": 503,
+        "element": 37,
+        "attribute": "transform",
+        "reviewed": "translate(840.7239780740741 270)",
+        "fixed": "translate(840.723978074074 270)",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/ending",
+        "frame": 822,
+        "element": 50,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "integrity-bound-yarn-pnp-for-bazel/ending",
+        "frame": 837,
+        "element": 50,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(203.97794238683127 231.7027950617284)",
+        "fixed": "translate(203.97794238683127 231.70279506172838)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 20,
+        "attribute": "transform",
+        "reviewed": "translate(183.31495198902607 215.58566255144035)",
+        "fixed": "translate(183.31495198902604 215.58566255144032)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 23,
+        "attribute": "transform",
+        "reviewed": "translate(162.65196159122087 199.46853004115226)",
+        "fixed": "translate(162.65196159122084 199.46853004115226)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 26,
+        "attribute": "transform",
+        "reviewed": "translate(141.98897119341564 183.3513975308642)",
+        "fixed": "translate(141.98897119341564 183.35139753086418)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 30,
+        "attribute": "transform",
+        "reviewed": "translate(121.32598079561043 167.23426502057612)",
+        "fixed": "translate(121.32598079561042 167.23426502057612)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "typed-svg-dom/opening",
+        "frame": 162,
+        "element": 33,
+        "attribute": "transform",
+        "reviewed": "translate(100.66299039780522 151.11713251028806)",
+        "fixed": "translate(100.6629903978052 151.11713251028806)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 17,
+        "attribute": "transform",
+        "reviewed": "translate(283.48654933333336 293.71950848000006)",
+        "fixed": "translate(283.4865493333333 293.71950848)",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 20,
+        "attribute": "transform",
+        "reviewed": "translate(249.57212444444448 267.2662570666667)",
+        "fixed": "translate(249.57212444444446 267.26625706666664)",
+        "max_numeric_difference": 5.684341886080802e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 23,
+        "attribute": "transform",
+        "reviewed": "translate(215.65769955555558 240.81300565333336)",
+        "fixed": "translate(215.65769955555555 240.81300565333333)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 26,
+        "attribute": "transform",
+        "reviewed": "translate(181.74327466666668 214.35975424000003)",
+        "fixed": "translate(181.74327466666665 214.35975424)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 30,
+        "attribute": "transform",
+        "reviewed": "translate(147.8288497777778 187.90650282666667)",
+        "fixed": "translate(147.82884977777778 187.90650282666667)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 452,
+        "element": 33,
+        "attribute": "transform",
+        "reviewed": "translate(113.9144248888889 161.45325141333333)",
+        "fixed": "translate(113.91442488888889 161.45325141333333)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 503,
+        "element": 20,
+        "attribute": "transform",
+        "reviewed": "translate(285.8028644444445 295.52623426666673)",
+        "fixed": "translate(285.8028644444444 295.5262342666666)",
+        "max_numeric_difference": 1.1368683772161603e-13
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 503,
+        "element": 23,
+        "attribute": "transform",
+        "reviewed": "translate(244.64229155555557 263.42098741333336)",
+        "fixed": "translate(244.64229155555554 263.42098741333336)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 503,
+        "element": 30,
+        "attribute": "transform",
+        "reviewed": "translate(162.3211457777778 199.21049370666668)",
+        "fixed": "translate(162.32114577777776 199.21049370666668)",
+        "max_numeric_difference": 2.842170943040401e-14
+      },
+      {
+        "key": "typed-svg-dom/middle",
+        "frame": 503,
+        "element": 33,
+        "attribute": "transform",
+        "reviewed": "translate(121.1605728888889 167.10524685333334)",
+        "fixed": "translate(121.16057288888888 167.10524685333334)",
+        "max_numeric_difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 822,
+        "element": 29,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 822,
+        "element": 60,
+        "attribute": "opacity",
+        "reviewed": "0.12148531200000012",
+        "fixed": "0.12148531200000001",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 822,
+        "element": 64,
+        "attribute": "opacity",
+        "reviewed": "0.8785146879999999",
+        "fixed": "0.878514688",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 837,
+        "element": 29,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 837,
+        "element": 60,
+        "attribute": "opacity",
+        "reviewed": "0.06401203199999994",
+        "fixed": "0.06401203200000005",
+        "max_numeric_difference": 1.1102230246251565e-16
+      },
+      {
+        "key": "typed-svg-dom/ending",
+        "frame": 837,
+        "element": 64,
+        "attribute": "opacity",
+        "reviewed": "0.9359879680000001",
+        "fixed": "0.935987968",
+        "max_numeric_difference": 1.1102230246251565e-16
+      }
+    ],
+    "canonical_differences_only_opacity": true,
+    "max_opacity_difference": 1.1102230246251565e-16
+  },
+  "normalizer_sha256": "083d288301d3a812a8ce84dd5f97f686862a84aad767432b0b0e5ccf52e2fe4a",
+  "source_sha256": "a57c71175967460b74752a48a3749aaa36360bcb4cb1c050fc100dd1a6c57db4"
+}

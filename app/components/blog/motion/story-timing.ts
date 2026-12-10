@@ -3,7 +3,11 @@ import { motionStories, storyDuration, type MotionStory } from "@/app/data/artic
 export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 export function ease(value: number) {
   const t = clamp(value);
-  return t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+  // Keep cubic easing deterministic across JavaScript engines. Exponentiation
+  // can differ in the final floating-point bit between supported Node versions.
+  const n = t < .5 ? t : -2 * t + 2;
+  const cube = n * n * n;
+  return t < .5 ? 4 * cube : 1 - cube / 2;
 }
 export const between = (frame: number, start: number, end: number) => ease((frame - start) / (end - start));
 export const chapterFrames = [0, 300, 650] as const;

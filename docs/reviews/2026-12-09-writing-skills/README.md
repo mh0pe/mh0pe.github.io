@@ -65,6 +65,7 @@ The user's request authorizes preparing a coherent, reviewable revision. The ski
 - [Independent editorial and dependency review](final-editorial-review.md)
 - [Export fidelity verification](portable-content-verification.md)
 - [Forward-frame comparison with the original site](forward-hash-audit.json)
+- [Release runtime correction and cross-version verification](runtime-rendering-correction.md)
 - [Complete article previews](articles/README.md)
 - [Browser review captures](screenshots/README.md)
 - [Integration and verification](verification.md)

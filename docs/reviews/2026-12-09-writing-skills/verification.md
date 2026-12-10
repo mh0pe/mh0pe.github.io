@@ -21,7 +21,7 @@ Read the [complete article previews](articles/README.md), the [editorial decisio
 | Independent export comparison | 940 equality checks passed | All 45 blocks across 13 HTML articles, 13 Markdown companions, and RSS. All 12 negative controls detected the injected in-memory mismatch. |
 | Full viewport audit | 360 combinations, 0 contract failures | 30 routes, light and dark themes, and widths of 320, 390, 720, 768, 1024, and 1440 pixels. |
 | Focused evidence browser audit | 52 page combinations and 180 block checks, 0 failures | All 13 articles in both themes at 390 and 1440 pixels. Exact block inventory, readable text, bounded page width, keyboard focus, horizontal scrolling, native table headers, and captions. |
-| Forward SVG regression | All 29 accepted ranges passed | 19 ranges are identical to the frozen baseline. Ten contain the reviewed transpiler, MCP, and cloud changes. Two separately proven stale baseline fixtures were repaired. |
+| Forward SVG regression | All 29 accepted ranges passed | The local review passed under Node 24. Release CI exposed a Node 22 rounding difference; the subsequent deterministic-easing correction passes all 29 ranges under both runtimes. See the runtime correction below. |
 
 The full regression suite and 360-case audit preceded the final transparent-fill correction in the CDK opening. The affected opening was rebuilt and checked separately afterward; the article data and portable evidence renderer did not change. The final follow-up results are recorded below.
 
@@ -39,7 +39,7 @@ The [independent content comparison](portable-content-verification.md) checks ex
 
 The final article previews are copied from the static Markdown export. Their manifest binds each preview to its HTML counterpart and the RSS feed. Historical measurements in the essays retain their original scope. This editorial task did not rerun the external scanner suites, compiler proofs, compatibility matrices, or hardware experiments cited by those essays.
 
-The [forward-frame audit](forward-hash-audit.json) retains the pre-correction fixture hashes, frozen-baseline render hashes, current render hashes, and accepted ranges. The two repairs match baseline source output; they are not a claim that unexplained new geometry was accepted.
+The [forward-frame audit](forward-hash-audit.json) retains the pre-correction fixture hashes, frozen-baseline render hashes, current render hashes, and accepted ranges. The original comparison was performed under Node 24. The later release found that the two original values were valid under Node 22; the stale-fixture interpretation is withdrawn. [The runtime correction](runtime-rendering-correction.md) explains the deterministic arithmetic repair and exact verification across both runtimes.
 
 ## Local build environment
 
@@ -51,6 +51,10 @@ The normal source build required host-specific accommodations in this workspace:
 - The preview server and browser ran in the same process tree because separately launched tool sessions could not connect to one another's loopback ports. The runner checked that the server returned a real page with `main` and `h1` before starting the audit.
 
 These temporary runtime helpers are not part of the production site. They do not alter article content, expected test results, or static asset semantics.
+
+## Release runtime follow-up
+
+The first release attempt passed 1,012 tests and failed the forward-SVG snapshot check under Node 22.23.3. This was a last-bit arithmetic difference from the local Node 24.22.3 runtime. The correction preserves the same cubic curve and strict normalizer, and all 29 ranges now produce identical hashes in both runtimes. See [runtime-rendering-correction.md](runtime-rendering-correction.md) for the complete frame comparison and correction of the earlier stale-fixture diagnosis.
 
 ## Remaining maintenance and release boundary
 

@@ -403,5 +403,10 @@
       "currentMatchesStored": true,
       "timingUnchanged": true
     }
-  ]
+  ],
+  "runtimeCorrection": {
+    "originalRuntime": "Node 24.22.3",
+    "interpretation": "Historical local comparison only. The stale-fixture diagnosis is withdrawn; Node 22 reproduced the original values.",
+    "supersedingRecord": "runtime-rendering-correction.json"
+  }
 }

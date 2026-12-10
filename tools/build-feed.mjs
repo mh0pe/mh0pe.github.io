@@ -1,8 +1,12 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { articleDates, modifiedDate, newestByPublished } from "../app/data/article-dates.ts";
 import { articlePath, blogArticles, blogTopics } from "../app/data/blog.ts";
+import { articleSectionContent } from "../app/data/article-content.ts";
+import { ArticleEvidence } from "../app/components/blog/ArticleEvidence.tsx";
 import { articleLinkedInThreads, linkedinWriting } from "../app/data/linkedin-writing.ts";
 import { socialOrigin, socialPage } from "../app/data/social.ts";
 
@@ -31,8 +35,8 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-// Feed readers show the whole essay: its prose, step lists and sources, from
-// the same catalog the page renders. The illustrations stay on the page.
+// Feed readers receive the prose, technical evidence, step lists and sources.
+// Evidence uses the page's static renderer; motion stays on the page.
 export function feedContent(article) {
   const url = socialOrigin + articlePath(article);
   const paragraphs = (texts) => texts.map((text) => `<p>${escapeHtml(text)}</p>`);
@@ -52,7 +56,9 @@ export function feedContent(article) {
     ...paragraphs(article.intro),
     ...article.sections.flatMap((section) => [
       `<h2>${escapeHtml(section.title)}</h2>`,
-      ...paragraphs(section.paragraphs),
+      ...articleSectionContent(section).map(item => item.kind === "paragraph"
+        ? `<p>${escapeHtml(item.paragraph)}</p>`
+        : renderToStaticMarkup(createElement(ArticleEvidence, { block: item.block, sources: article.sources }))),
       ...(section.detail
         ? [
             `<p><strong>${escapeHtml(section.detail.title)}</strong></p>`,

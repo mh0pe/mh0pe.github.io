@@ -21,7 +21,7 @@ test("the journal has thirteen distinct, illustrated, source-backed essays", () 
     assert.ok(blogTopics.some((topic) => topic.id === article.topic));
     assert.ok(article.intro.length >= 2);
     assert.ok(article.sections.length >= 3);
-    assert.ok(article.sections.some((section) => section.detail?.caption.length > 20));
+    assert.ok(article.sections.some((section) => section.blocks?.some(block => block.caption.length > 20)), article.slug + " includes a captioned technical example");
     assert.ok(article.diagram.caption.length > 30);
     assert.ok(article.takeaway.length > 30);
     assert.ok(article.tags.length >= 2);
@@ -30,7 +30,10 @@ test("the journal has thirteen distinct, illustrated, source-backed essays", () 
       const url = new URL(source.href);
       assert.equal(url.protocol, "https:");
       assert.equal(url.hostname, "github.com");
-      assert.ok(!source.href.includes("/private/"));
+      // A public repository can have an implementation folder named private
+      // (rules_js/npm/private/pnp). Visibility is checked against the source;
+      // it cannot be inferred from a directory name in an otherwise valid URL.
+      assert.match(url.pathname, /^\/[^/]+\/[^/]+\/(?:pull|blob|tree|releases|commit)\//);
     }
     for (const section of article.sections) {
       for (const id of section.sources ?? []) assert.ok(article.sources.some((source) => source.id === id), article.slug + ": " + id);
@@ -103,8 +106,16 @@ for (const article of blogArticles) {
     assert.equal(schema.dateModified, `${dates.updated ?? dates.published}T12:00:00Z`);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, "all SVG and article IDs are unique");
+    const evidenceLanguages = article.sections.flatMap(section => section.blocks ?? [])
+      .filter(block => block.kind !== "table" && block.language).map(block => `language-${block.language}`);
+    const exportedLanguages = [...html.matchAll(/<code class="(language-[^"]+)">/g)].map(match => match[1]);
+    assert.deepEqual(exportedLanguages, evidenceLanguages, "code language metadata follows the declared examples");
     for (const match of html.matchAll(/class="([^"]*)"/g)) {
-      for (const name of match[1].split(/\s+/).filter(Boolean)) assert.ok(includesRouteClass("blog", name), name);
+      for (const name of match[1].split(/\s+/).filter(Boolean)) {
+        // Language classes label exported code fences; inherited code styling
+        // does not need one CSS selector for each language.
+        assert.ok(includesRouteClass("blog", name) || evidenceLanguages.includes(name), name);
+      }
     }
     assert.equal(schema.discussionUrl, article.linkedinPost?.href);
   });

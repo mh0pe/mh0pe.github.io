@@ -41,14 +41,14 @@ export default function ProofPage() {
           <div className="source-principles source-principles--work">
             <article>
               <span>01</span><h3>Security in the tools teams already use.</h3>
-              <p>One security workflow connects with fifteen AI coding tools through shared integrations.</p>
-              <a className="hope-text-link" href="/blog/one-definition-many-agent-tools/">Read how the integrations fit together</a>
+              <p>The original ASH transpiler change generated integrations for fifteen coding tools. Its backends map shared input into each format, with separate checks for drift, schemas, and supported native tools.</p>
+              <a className="hope-text-link" href="/blog/one-definition-many-agent-tools/">Compare the shared input, generated outputs, and checks</a>
               <SourceLink sourceId="ashPr331">Read the integration review</SourceLink>
               <SourceLink sourceId="ashRelease370">Explore the ASH release</SourceLink>
             </article>
             <article>
-              <span>02</span><h3>Richer graphics for browser automation.</h3>
-              <p>Lightpanda contributions add browser-compatible SVG behavior, from object relationships to shape geometry.</p>
+              <span>02</span><h3>Live SVG values and geometry queries.</h3>
+              <p>Lightpanda contributions add typed SVG objects, live attribute values, and geometry queries. These are document-model capabilities; the article shows the tested behavior and its rendering limits.</p>
               <a className="hope-text-link" href="/blog/typed-svg-dom/">Read the Lightpanda SVG story</a>
               <SourceLink sourceId="lightpandaPr3012">Read the SVG foundation review</SourceLink>
               <SourceLink sourceId="lightpandaPr3033">Explore the geometry work</SourceLink>

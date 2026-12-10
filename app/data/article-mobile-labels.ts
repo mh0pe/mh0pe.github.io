@@ -64,14 +64,14 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
   ],
   "one-definition-many-agent-tools": [
     {
-      orientation: "One large diamond sits inside a ring of fifteen editions. The diamond inside each edition carries the same meaning.",
+      orientation: "One large diamond sits inside a ring of fifteen editions from the original integration scope. The diamonds represent shared guidance; individual settings still need format-specific mappings.",
       parts: [
         { label: "Shared definition", location: "Large central diamond", meaning: "The guidance is written once." },
         { label: "Native editions", location: "Fifteen surrounding shapes", meaning: "Each tool receives its own packaging." },
       ],
     },
     {
-      orientation: "Three wrappers open below the shared diamond. Their outlines differ; the diamond inside each stays the same.",
+      orientation: "Three wrappers open below the shared diamond. Their outlines differ. The common mark represents shared guidance, not a guarantee that every setting survives each conversion.",
       parts: [
         { label: "Document", location: "Left, folded corner", meaning: "Guidance packaged as a document." },
         { label: "Folder", location: "Middle, tabbed edge", meaning: "Guidance packaged as a folder." },
@@ -213,7 +213,7 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
     {
       orientation: "The upper-right image window is highlighted. An outlined asset is selected before a separate output appears.",
       parts: [
-        { label: "Inspect assets", location: "Left side of the image window", meaning: "Identify the image content before choosing an output." },
+        { label: "Inspect assets", location: "Left side of the image window", meaning: "Inventory the images before choosing which assets to export." },
         { label: "Selected output", location: "Dashed box, right side", meaning: "Extraction is an explicit choice, separate from inspection." },
       ],
     },
@@ -235,32 +235,31 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
   ],
   "cloud-runtime": [
     {
-      orientation: "Four contribution areas stay in place. Preview, in the upper left, shows a template and a readable change preview without replacing unknowns.",
+      orientation: "Failure, in the upper left, compares the documented helper path with the package error it produces. The remaining windows show the correction, a check and related work.",
       parts: [
-        { label: "Template", location: "Left sheet in Preview", meaning: "A loop is part of the intended change." },
-        { label: "Change preview", location: "Right sheet in Preview", meaning: "Describe additions and changes in terms the author uses." },
-        { label: "Unresolved stays unknown", location: "Question marks on both sheets", meaning: "An unknown collection is not replaced with an invented count." },
+        { label: "jest-cleanup", location: "Left sheet in Failure", meaning: "The documented aws-cdk-lib/testhelpers/jest-cleanup path was not exported." },
+        { label: "ERR_PACKAGE_PATH_NOT_EXPORTED", location: "Right sheet in Failure", meaning: "The package resolver rejects that path before Jest setup can use it." },
       ],
     },
     {
-      orientation: "Iterate, in the upper right, connects supported QuickSight resources to a shared Cloud Control handler. This is a development hotswap path, not a deployment." ,
+      orientation: "Correction, in the upper right, replaces the wrong helper name with the exported path.",
       parts: [
-        { label: "QuickSight", location: "Left card in Iterate", meaning: "The supported resource types being updated." },
-        { label: "Cloud Control", location: "Right card in Iterate", meaning: "A shared handler replaces repeated resource-specific handling." },
+        { label: "jest-cleanup", location: "Left card in Correction", meaning: "The old documentation named this nonexistent export." },
+        { label: "jest-autoclean", location: "Right card in Correction", meaning: "The corrected setup path names the helper the package exports." },
       ],
     },
     {
-      orientation: "Learn, in the lower left, brings the example path beside the actual export. The generic package / feature labels illustrate the comparison; the linked work contains the real paths.",
+      orientation: "Check, in the lower left, places the corrected example beside the package's exported path. Both name testhelpers/jest-autoclean.",
       parts: [
-        { label: "Example path", location: "Left sheet in Learn", meaning: "The import shown in a documented example." },
-        { label: "Actual export", location: "Right sheet in Learn", meaning: "The path the package makes available." },
+        { label: "Docs example", location: "Left sheet in Check", meaning: "The documented setup path is an input to the added check." },
+        { label: "Package exports", location: "Right sheet in Check", meaning: "The check verifies that the documented path resolves through the package's exports." },
       ],
     },
     {
-      orientation: "Execute, in the lower right, settles four internal mechanisms inside an unchanged external-contract frame.",
+      orientation: "Related work, in the lower right, names separate jsii changes. These are context for the article, not stages of the CDK import fix.",
       parts: [
-        { label: "Promises / types / members / bundle", location: "Four inner boxes in Execute", meaning: "The jsii mechanisms improved by these changes." },
-        { label: "External contract", location: "Unchanged outer frame in Execute", meaning: "Behavior and diagnostic names stay intact." },
+        { label: "Promises / types / members / bundle", location: "Four inner boxes in Related work", meaning: "The jsii mechanisms covered by the separately linked reviews." },
+        { label: "Related runtime changes", location: "Outer frame in Related work", meaning: "Each change has its own implementation and evidence." },
       ],
     },
   ],

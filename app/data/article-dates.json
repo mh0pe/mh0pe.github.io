@@ -21,7 +21,8 @@
           "source": "ash-reporting",
           "date": "2026-08-26"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "one-definition-many-agent-tools": {
       "published": "2026-10-08",
@@ -34,7 +35,8 @@
           "source": "ash-integrations",
           "date": "2026-08-20"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "reproducible-security-checks": {
       "published": "2026-10-08",
@@ -47,7 +49,8 @@
           "source": "ash-nix",
           "date": "2026-09-02"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "security-feedback-where-you-work": {
       "published": "2026-10-08",
@@ -68,7 +71,8 @@
           "source": "ash-capability-branch",
           "date": "2026-10-07"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "handoffs-that-carry-the-work": {
       "published": "2026-10-08",
@@ -85,7 +89,8 @@
           "source": "carl-startup",
           "date": "2026-08-01"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "integrity-bound-yarn-pnp-for-bazel": {
       "published": "2026-10-08",
@@ -98,7 +103,8 @@
           "source": "pnp-review",
           "date": "2026-08-01"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "typed-svg-dom": {
       "published": "2026-10-08",
@@ -135,7 +141,8 @@
           "source": "svg-text",
           "date": "2026-07-27"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "aws-labs-mcp": {
       "published": "2026-10-08",
@@ -160,7 +167,8 @@
           "source": "mcp-browser",
           "date": "2026-03-25"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "cloud-runtime": {
       "published": "2026-10-08",
@@ -197,7 +205,8 @@
           "source": "jsii-bundle",
           "date": "2026-04-09"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "zero-findings": {
       "published": "2026-11-21",
@@ -214,7 +223,8 @@
           "source": "ash-freshness",
           "date": "2026-10-01"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "slowest-shard": {
       "published": "2026-11-21",
@@ -227,7 +237,8 @@
           "source": "ash-balanced-tests",
           "date": "2026-11-19"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "support-is-a-matrix": {
       "published": "2026-11-21",
@@ -240,7 +251,8 @@
           "source": "esp-bindings-matrix",
           "date": "2026-03-29"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     },
     "where-the-proof-stops": {
       "published": "2026-11-28",
@@ -301,7 +313,8 @@
           "source": "upstream-recursion",
           "date": "2026-11-28"
         }
-      ]
+      ],
+      "updated": "2026-12-09"
     }
   }
 }

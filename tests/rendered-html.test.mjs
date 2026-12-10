@@ -350,9 +350,10 @@ test("renders the work index with outcomes, audience, role, and linked implement
 
   assert.equal((html.match(/<dt>My role<\/dt>/g) ?? []).length, 4);
   assert.equal((html.match(/<dt>Who it helps<\/dt>/g) ?? []).length, 4);
-  assert.match(html, /Teams can coordinate security across many projects without losing control/i);
+  assert.match(html, /ASH can scan projects in a shared workspace and retain each project.*identity, configuration, and result/i);
   assert.match(html, /available in the linked public fork and branches/i);
-  assert.match(html, /available as working implementations across the linked public projects/i);
+  assert.match(html, /Session setup and portability changes are implemented in the linked public forks/i);
+  assert.match(html, /BASE state synchronization remains an open draft contribution/i);
   for (const [id, headline] of [
     ["automated-security-helper", "Security at scale, with ownership intact."],
     ["cloudformation-guard", "Policy results that preserve intent."],
@@ -369,14 +370,14 @@ test("renders case pages with an outcome H1 and a six-stage operating path", asy
       "/work/automated-security-helper",
       "Automated Security Helper",
       "Security at scale, with ownership intact.",
-      "Teams can coordinate security across many projects without losing control of ownership, boundaries, or failures.",
+      "ASH can scan projects in a shared workspace and retain each project's identity, configuration, and result in the combined report.",
       "Public contribution activity · 2024 to 2026",
     ],
     [
       "/work/cloudformation-guard",
       "CloudFormation Guard",
       "Policy results that preserve intent.",
-      "Teams can trust that a policy verdict keeps the meaning its author intended, from evaluation through the result an operator sees.",
+      "The verdict correction makes the tested policy failures visible through evaluation and reporting, with regressions that identify which rule failed and why.",
       "Public contribution activity · 2026",
     ],
     [

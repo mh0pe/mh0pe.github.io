@@ -26,7 +26,7 @@ const scenes: Record<string, CapabilityScene> = {
   "ash-transpiler": {
     start: { label: "Shared guidance", detail: "One agent definition" },
     addition: { label: "Configuration generator", detail: "Translate the definition for each tool" },
-    result: { label: "15 coding tools", detail: "Tool-specific configurations" }, outputCount: 15,
+    result: { label: "15 coding tools", detail: "Original integration scope" }, outputCount: 15,
   },
   "ash-workspace": {
     start: { label: "Related projects", detail: "Each with its own security context" },
@@ -88,7 +88,7 @@ function project(id: ContributionGraphId, title: string, name: string, href: str
 // Dates are the latest included commit in each saved change, not release dates.
 export const capabilityProjects = [
   project("automated-security-helper", "Security that travels", "Automated Security Helper", "/work/automated-security-helper/", [
-    { id: "ash-transpiler", short: "Define once", title: "One definition, fifteen agent integrations", meaning: "A shared definition becomes the configuration each coding tool needs. Teams can carry the same guidance into different working environments.", layers: ["connections", "tools"], destinations: ["Shared definition", "15 coding tools"] },
+    { id: "ash-transpiler", short: "Define once", title: "One definition, fifteen original integrations", meaning: "The original change generated configurations for fifteen coding tools. Explicit backends map shared guidance and MCP settings into each format, with checks that vary by output.", layers: ["connections", "tools"], destinations: ["Shared definition", "15 coding tools"] },
     { id: "ash-workspace", short: "Check together", title: "Security checks across a workspace", meaning: "Run checks across related projects and bring the results together, while keeping each project's identity and policy context.", layers: ["connections", "tools"], destinations: ["Related projects", "One workspace report"] },
     { id: "ash-distributed", short: "Run at scale", title: "Deploy checks into cloud pipelines", meaning: "Connect cloud deployment, distributed scanning, and a CDK pipeline step so teams can run the checks where they build and deliver.", layers: ["connections", "tools", "foundations"], destinations: ["Build pipeline", "Distributed scanners", "Combined results"] },
   ]),

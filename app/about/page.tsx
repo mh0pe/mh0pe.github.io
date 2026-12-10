@@ -40,7 +40,7 @@ export default function AboutPage() {
         visual={<AboutPortrait />}
       >
         <p className="experience-first-scope"><strong>Amazon Web Services.</strong> Organizational scope includes cloud infrastructure, application security, and developer tools.</p>
-        <p>In Automated Security Helper, I helped keep findings tied to their projects when several scans appeared in one report.</p>
+        <p>In Automated Security Helper, I kept each project’s identity with its results when several scans appeared in one report. The case study follows the planning, execution, and reporting changes.</p>
         <div className="experience-case-links">
           <a className="hope-text-link" href="/work/automated-security-helper/">Read the Automated Security Helper case study</a>
           <SourceLink sourceId="linkedinMadison">View on LinkedIn</SourceLink>
@@ -99,8 +99,8 @@ export default function AboutPage() {
         <div className="shell case-close__grid">
           <p className="section-code">02 / Carry it forward</p>
           <div>
-            <h2 id="about-close-title">Range matters when it changes the architecture.</h2>
-            <p>Security, regulation, scale, customer experience, and platform ownership create different constraints. The work is to turn those constraints into systems teams can keep using.</p>
+            <h2 id="about-close-title">The constraint should explain the decision.</h2>
+            <p>A combined security report still needs project ownership. A Windows build path still needs to honor the shared build contract. My project stories connect constraints like these to the implementation and the checks behind it.</p>
             <div className="button-row">
               <a className="text-action" href="/method/">Read my philosophy <Arrow /></a>
             </div>

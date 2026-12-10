@@ -9,7 +9,7 @@
 [data-explainer-actor="file-through-gate"] { --explainer-from: -175px 0; }
 [data-explainer-actor="radius-growth"]     { --explainer-start-size: .5; }
 [data-explainer-actor="selected-image"]    { --explainer-from: -324px 17px; --explainer-start-size: .82; }
-[data-explainer-actor="loop-in-diff"]      { --explainer-from: -182px 19px; }
+[data-explainer-actor="corrected-import"]  { --explainer-from: -182px 19px; }
 [data-explainer-actor="receipt-inspection"] { --explainer-from: 0 -162px; }
 [data-explainer-actor="reassigned-shard"]  { --explainer-from: 175.6px -266px; }
 [data-explainer-actor="fixture-selector"]  { --explainer-from: 0 87px; }

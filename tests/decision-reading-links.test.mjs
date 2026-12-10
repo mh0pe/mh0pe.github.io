@@ -12,7 +12,7 @@ const page = parser.parse(renderToStaticMarkup(createElement(DecisionsPage)));
 
 const expectedReading = {
   "guard-fail-closed": ["/work/cloudformation-guard/", /Madison’s role in the Guard fix/],
-  "generate-agent-integrations": ["/blog/one-definition-many-agent-tools/", /one definition became 15 agent tools/],
+  "generate-agent-integrations": ["/blog/one-definition-many-agent-tools/", /one MCP input through two outputs and their validation/],
   "reviewable-svg-stack": ["/blog/typed-svg-dom/", /SVG work was divided into seven changes/],
 };
 

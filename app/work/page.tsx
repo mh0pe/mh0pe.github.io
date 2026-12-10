@@ -11,7 +11,7 @@ import { publicWorkbenchNotes } from "../data/recent-public-notes";
 export const metadata = routeMetadata(
   "/work/",
   "Selected open-source systems",
-  "Four systems that turn difficult security, infrastructure, portability, and agent coordination problems into results teams can use.",
+  "Contributions to Automated Security Helper, CloudFormation Guard, Nix on Windows, and agent workflows, with implementation scope and public sources.",
 );
 
 export default function WorkPage() {
@@ -22,8 +22,8 @@ export default function WorkPage() {
       <RouteIntro
         pressId="work"
         code="Work / 04 systems"
-        title="Four systems, built for the next team."
-        summary="Four open-source projects that make systems easier to secure, extend, or hand off."
+        title="Four systems, with the changes explained."
+        summary="My contributions to security scanning, policy evaluation, Nix on Windows, and agent workflows. Each case identifies the change, its evidence, and where it is available."
       >
         <div className="work-index-lead">
           <p><strong>Automated Security Helper.</strong> Run security checks across projects and keep ownership visible in one report.</p>

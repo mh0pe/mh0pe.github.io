@@ -9,7 +9,7 @@ export const explainerHeroes = {
   },
   "one-definition-many-agent-tools": {
     title: "One definition, fifteen wrappers",
-    description: "Every wrapper carries the same diamond: the shared guidance. Rules files, skill directories and plugins still need to be checked against the tools that receive them.",
+    description: "The fifteen wrappers represent the original integration scope. Shared guidance travels into different formats; each format still needs its own mapping and validation checks.",
     alt: "Fifteen file, directory and plugin shapes surround one central definition. Their silhouettes differ; each contains the same diamond mark. The symbols illustrate formats, not a count by format.",
   },
   "reproducible-security-checks": {
@@ -43,9 +43,9 @@ export const explainerHeroes = {
     alt: "A document contact sheet contains three images. A selected leaf image is traced to its single output file; the unselected images are not written.",
   },
   "cloud-runtime": {
-    title: "Show the loop. Leave its size unknown.",
-    description: "The change preview can name an added CloudFormation loop even when its collection hasn’t resolved. It describes the template change, not a deployment or a resource count.",
-    alt: "An Fn::ForEach loop passes from a template into the diff as an addition. A question mark stays with the unresolved collection; the preview does not expand it into an invented number of resources.",
+    title: "An example must name an exported path.",
+    description: "The CDK documentation named jest-cleanup; the package exported jest-autoclean. The fix corrects that path and checks documented imports against the package's exports.",
+    alt: "A documentation sheet names aws-cdk-lib/testhelpers/jest-cleanup, which is not exported. The package sheet shows aws-cdk-lib/testhelpers/jest-autoclean. The corrected example matches that exported path.",
   },
   "zero-findings": {
     title: "What the zero leaves out",

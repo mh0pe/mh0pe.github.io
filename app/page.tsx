@@ -36,9 +36,9 @@ export const metadata: Metadata = {
 
 const stories = [
   { project: automatedSecurityHelperFlagship, kind: "security", title: "One report, with every finding in context.", description: "I helped bring security checks across multiple projects into one report without losing where each finding came from.", layer: "Security & delivery" },
-  { project: cloudFormationGuardCaseStudy, kind: "policy", title: "A result you can act on.", description: cloudFormationGuardCaseStudy.operatingResult, layer: "Developer tools" },
-  { project: nixWindowsCaseStudy, kind: "windows", title: "Open another place to build.", description: "Nix merged my minimal Windows builder. The wider runtime, including builds that start other builds, is in my public fork.", layer: "Infrastructure" },
-  { project: agentSystemsCaseStudy, kind: "continuity", title: "Let the next session pick up the work.", description: caseReaderRecords["agent-systems"].decision, layer: "AI workflows" },
+  { project: cloudFormationGuardCaseStudy, kind: "policy", title: "Keep the failing rule visible.", description: cloudFormationGuardCaseStudy.operatingResult, layer: "Developer tools" },
+  { project: nixWindowsCaseStudy, kind: "windows", title: "Give Nix a Windows build path.", description: "Nix merged my minimal Windows builder. The wider runtime, including builds that start other builds, is in my public fork.", layer: "Infrastructure" },
+  { project: agentSystemsCaseStudy, kind: "continuity", title: "Give a new session its configuration.", description: caseReaderRecords["agent-systems"].decision, layer: "AI workflows" },
 ] as const;
 
 const legacyWritingEntries = legacyEntryPoints.filter((entry) => entry.kind === "article").map((entry) => ({
@@ -113,8 +113,9 @@ export default function HomePage() {
                     <div className="landing-details__body">
                       {index === 0 ? (
                         <>
-                          <h4>One definition, fifteen coding tools.</h4>
-                          <p>A shared definition becomes the configuration each tool needs, so teams can carry the same guidance across working environments.</p>
+                          <h4>One definition, tool-specific configurations.</h4>
+                          <p>The original ASH integration change targeted fifteen coding tools. The transpiler maps shared guidance and MCP settings into each tool’s format; the article follows one input through two outputs and their different checks.</p>
+                          <a className="landing-link" href="/blog/one-definition-many-agent-tools/">Follow the configuration example</a>
                           <SourceLink sourceId="ashPr331">Integrations for 15 coding tools: ASH PR #331</SourceLink>
                           <ContributionScene kind="guidance" />
                           <section className="landing-recent" aria-label="Recent contributions to Automated Security Helper">
@@ -135,7 +136,7 @@ export default function HomePage() {
           <p className="shell landing-work__more"><a className="landing-link" href="/work/">Browse all projects and shorter write-ups</a></p>
           <div className="shell ash-stack-context">
             <div><h3>Where the projects fit</h3><p>I help teams make AI, security, and cloud platforms work together at enterprise scale.</p>
-              <p className="opening-proof">In Automated Security Helper I also turned a shared definition into <a href="/blog/one-definition-many-agent-tools/">configurations for 15 AI coding tools</a>.</p>
+              <p className="opening-proof">In Automated Security Helper I also built a generator for <a href="/blog/one-definition-many-agent-tools/">tool-specific agent configurations</a>. The original change targeted fifteen platforms.</p>
               <a className="ash-source" href={publicSources.linkedinMadison.href}>Connect on LinkedIn</a></div>
             <ArchitectureHero />
           </div>
@@ -242,7 +243,7 @@ export default function HomePage() {
           <header>
             <p className="landing-label">Writing</p>
             <h2 id="writing-title">The decisions behind the work.</h2>
-            <p>Illustrated essays on how a platform comes together, where a boundary belongs, and what makes software useful to the next person.</p>
+            <p>Engineering essays with the code, inputs, and results behind each design decision. Follow a configuration through a generator, inspect a scan record, or trace a live SVG value.</p>
             <a className="landing-link" href="/blog/">Explore all writing</a>
           </header>
           <div className="landing-writing__entries">

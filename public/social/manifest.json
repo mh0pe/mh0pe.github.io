@@ -1,11 +1,11 @@
 {
   "kind": "Rendered static sharing graphics, not webpage screenshots",
   "renderer": "Remotion 4.0.520",
-  "sourceHash": "f4a0b5868f7eeccac5f3ab46e69889750cfc71e3c6d9cf9c210711ce8b38dbfe",
+  "sourceHash": "f68245ba3f48d970a4fb881cdcacc80d76c043b52d744024cb4d2e7ea991740c",
   "inputs": [
     {
       "file": "app/data/social-pages.json",
-      "sha256": "501db30237385d3db77a1dd5bbbe19fe3c37edbb81b98ed77d3249543a62cc70"
+      "sha256": "445019570891c3c42e7f6a986250f24fef7c817d2de469cd13fa881952ec080e"
     },
     {
       "file": "app/data/social.ts",
@@ -13,19 +13,19 @@
     },
     {
       "file": "app/data/blog.ts",
-      "sha256": "0f2b36285bc897fb7570603324d7b13126807749adda7e361bbab7bcfee5bf22"
+      "sha256": "5b403edd433e5c00a4c7af9e6eec99e86666318fcf054a5a2da83a13250ea855"
     },
     {
       "file": "app/data/zero-findings.ts",
-      "sha256": "9a2cc4be361c3e189c08da230631cdc74200376788b7884c9198b4048448d837"
+      "sha256": "293c469884c9bc0ad05f38429f17c08dd5f74eaa0523eb0900f566b76f872b55"
     },
     {
       "file": "app/data/new-engineering-essays.ts",
-      "sha256": "a66fecb8f3febd76de28f92ead4a2460602f6415e613f4b1076920e511059c34"
+      "sha256": "df5ef2aaed4ae891d347477f2bc178763cc4bc20ffd9f580cea41d9406dbcc56"
     },
     {
       "file": "app/data/article-motion.ts",
-      "sha256": "2dc249adce5f083ccf8138579e37dc2a863af576bd086e7fcb5625772ce2cbaf"
+      "sha256": "a513d0209314975d49a8eda6df9f622bc045304c5214c8eb800b25d342e92d86"
     },
     {
       "file": "app/data/credentials.ts",
@@ -57,7 +57,7 @@
     },
     {
       "file": "app/data/turbolean-essay.ts",
-      "sha256": "559ed9b1b5cdec6a9a9a94b783e0230ca3e987f5536c31a78216d5ad06d324d5"
+      "sha256": "69e70ec5d7102ae588ef103965dc2b8dd395bbb76e0f392bc325c3b891b34b03"
     },
     {
       "file": "app/data/turbolean-evidence.ts",
@@ -73,7 +73,7 @@
     },
     {
       "file": "app/components/blog/motion/CapabilityScenes.tsx",
-      "sha256": "658f4299d5ce3dfe198e84e7e6548f2b395ddfa97744353a6963e59f1fa4438a"
+      "sha256": "c8018e198dcf6705d7df26b75b3eac354b061bad1cb90f860967c2574fee2daf"
     },
     {
       "file": "app/components/blog/motion/ScanReceiptWorld.tsx",
@@ -203,100 +203,100 @@
       "path": "/blog/workspace-security/",
       "file": "workspace-security.jpg",
       "art": "workspace-security",
-      "title": "Workspace security in ASH | Madison Hope Steiner",
-      "alt": "A shared view. Local context. Three separate project territories illustrate workspace security in Automated Security Helper.",
+      "title": "Workspace security plans in ASH | Madison Hope Steiner",
+      "alt": "Plan the scope. Keep each project visible. Separate project territories illustrate identity and scope in an ASH workspace.",
       "width": 1200,
       "height": 630,
-      "bytes": 47701,
-      "sha256": "cb23bfdac7391db8ecfe03ca6986952b91cf73933c8a747da50ade0e25cd2a20"
+      "bytes": 53746,
+      "sha256": "6ef3b543eb3f9cfa29420eb8ea8704fff99fcd013e495ead691c6d4376918fde"
     },
     {
       "path": "/blog/one-definition-many-agent-tools/",
       "file": "one-definition-many-agent-tools.jpg",
       "art": "one-definition-many-agent-tools",
-      "title": "One definition, 15 agent tools | Madison Hope Steiner",
-      "alt": "One definition. Fifteen native forms. A shared diamond-shaped definition is surrounded by platform-specific packages.",
+      "title": "ASH MCP configuration generation | Madison Hope Steiner",
+      "alt": "Shared input. Native agent configurations. Fifteen editions represent the original integration scope; the essay follows Claude and OpenCode.",
       "width": 1200,
       "height": 630,
-      "bytes": 63059,
-      "sha256": "4d334af4717794c4b1f82b8af903f8747dfd77612e0618b825bc65506bf311df"
+      "bytes": 66767,
+      "sha256": "c2fbbfd12c53249d6f7f9fe0e2f7680a7a5b9ce0c201f39e4adfed23f00d0001"
     },
     {
       "path": "/blog/reproducible-security-checks/",
       "file": "reproducible-security-checks.jpg",
       "art": "reproducible-security-checks",
-      "title": "Reproducible ASH checks | Madison Hope Steiner",
-      "alt": "The tools are part of the result. A fixed tool collar sits beside separate code, rules, and external-data inputs.",
+      "title": "Nix scanner environments in ASH | Madison Hope Steiner",
+      "alt": "Four missing scanners became one in a recorded ASH comparison. A pinned tool environment sits beside separate code, rules, and database inputs.",
       "width": 1200,
       "height": 630,
-      "bytes": 58017,
-      "sha256": "0140303ed3f4bf2793a43419f549cf8f9eae1401ea4f2667a30788418e1584df"
+      "bytes": 62122,
+      "sha256": "8cb32c7758baf28fe1f6aea23100960eba0f1a4573610dd678f816416b83666b"
     },
     {
       "path": "/blog/security-feedback-where-you-work/",
       "file": "security-feedback-where-you-work.jpg",
       "art": "security-feedback-where-you-work",
-      "title": "Security feedback at work | Madison Hope Steiner",
-      "alt": "Security feedback, where the work happens. The illustration shows the installed ASH package and external dependencies as separate inspection boundaries.",
+      "title": "From SARIF to editor diagnostics | Madison Hope Steiner",
+      "alt": "One finding. From SARIF to the editor. The illustration shows the installed ASH package and external dependencies as separate inspection boundaries.",
       "width": 1200,
       "height": 630,
-      "bytes": 53656,
-      "sha256": "2c989a34c8017d14a1a5c27f464e91f74e2e6f9c50d786910adf63b14baa16a6"
+      "bytes": 51400,
+      "sha256": "5b915d803a754c0ad251499b96bfcdd523e6eefc3d3365b31a57c8220814435f"
     },
     {
       "path": "/blog/handoffs-that-carry-the-work/",
       "file": "handoffs-that-carry-the-work.jpg",
       "art": "handoffs-that-carry-the-work",
-      "title": "Handoffs for people and agents | Madison Hope Steiner",
-      "alt": "Carry the work, not just the conversation. A folded handoff sheet keeps Why, Now, and Next together.",
+      "title": "Recoverable agent handoffs | Madison Hope Steiner",
+      "alt": "Save the state. Carry the reason. A handoff sheet retains the decision, current state, and next action.",
       "width": 1200,
       "height": 630,
-      "bytes": 66025,
-      "sha256": "15cc55bb27d1ab51e4b6555e8f49f45dfbee84b2fda945dcf19421bf31511921"
+      "bytes": 60968,
+      "sha256": "9ca41b3d71eb066d6c68fcac8e41b27b42bd3226e4677d6c0e5d51831e1c3b13"
     },
     {
       "path": "/blog/integrity-bound-yarn-pnp-for-bazel/",
       "file": "integrity-bound-yarn-pnp-for-bazel.jpg",
       "art": "integrity-bound-yarn-pnp-for-bazel",
-      "title": "Yarn PnP integrity in Bazel | Madison Hope Steiner",
-      "alt": "Make the build prove what it loaded. Interlocking inspection rings illustrate file identity before a resolver can load.",
+      "title": "Verifying Yarn PnP inputs in Bazel | Madison Hope Steiner",
+      "alt": "Verify inputs before the resolver loads. Inspection rings represent file identity checks in an experimental Yarn PnP importer for Bazel.",
       "width": 1200,
       "height": 630,
-      "bytes": 54782,
-      "sha256": "bc7c7a2037c0673909b248233e21474624f82c6c615a706973931ce67cde9d62"
+      "bytes": 57714,
+      "sha256": "6ad7d3939def64865ccf3b4d1db63fc58475c8784867b2bc950fcc80ff092fd4"
     },
     {
       "path": "/blog/typed-svg-dom/",
       "file": "typed-svg-dom.jpg",
       "art": "typed-svg-dom",
-      "title": "Building SVG in Lightpanda | Madison Hope Steiner",
-      "alt": "A browser capability, built in layers. Transparent strata reveal the SVG document-model anatomy beneath a letterform.",
+      "title": "Live SVG values in Lightpanda | Madison Hope Steiner",
+      "alt": "A live value. An attached attribute. Layers illustrate SVG document-model behavior, not a browser rendering benchmark.",
       "width": 1200,
       "height": 630,
-      "bytes": 64323,
-      "sha256": "5bf203151cdf783d25f178d78c1daa96672551fb916f1591f4dd93b0d3a02acc"
+      "bytes": 63044,
+      "sha256": "8c49b081e6a07b90cbda85805b3e7978b070bd98d8af3114ea8c9819fd208c68"
     },
     {
       "path": "/blog/aws-labs-mcp/",
       "file": "aws-labs-mcp.jpg",
       "art": "aws-labs-mcp",
-      "title": "AWS Labs MCP contributions | Madison Hope Steiner",
-      "alt": "Useful tools. Clear boundaries. Separate rooms represent documents, images, connection, and session capabilities.",
+      "title": "Inspecting document assets with MCP | Madison Hope Steiner",
+      "alt": "Inspect assets. Choose one. Then extract. Separate panels distinguish document, image, connection, and session capabilities.",
       "width": 1200,
       "height": 630,
-      "bytes": 67540,
-      "sha256": "ae4c315468a3946ed6e9895971e30f6a6716fd3ad75d57c24e803c3110c093df"
+      "bytes": 72444,
+      "sha256": "f9b02e36e986e098fdb456fed13ba52d63e4a03be1b90632bf153513c2940c2f"
     },
     {
       "path": "/blog/cloud-runtime/",
       "file": "cloud-runtime.jpg",
       "art": "cloud-runtime",
-      "title": "AWS CDK and jsii feedback | Madison Hope Steiner",
-      "alt": "Developer feedback is part of the platform. An illustrated preview distinguishes intended change from unresolved values.",
+      "title": "Checking AWS CDK documentation examples | Madison Hope Steiner",
+      "alt": "A path in docs. A missing export. Panels follow an invalid documented package path through correction and an automated check.",
       "width": 1200,
       "height": 630,
-      "bytes": 80618,
-      "sha256": "a571cce79350a38da8042e035a298f2e565e86b752b4589062ad468c51591767"
+      "bytes": 74845,
+      "sha256": "397d411dabccc077f166da38b42daa7df03c6dbfe1ce93d3df219791887bc923"
     },
     {
       "path": "/work/",

@@ -1,0 +1,163 @@
+{
+  "reviewDate": "2026-12-09",
+  "baseCommit": "e708d225e5388925edcd030b051c5708aeea008d",
+  "articleCount": 13,
+  "blockCount": 45,
+  "feedSha256": "2b2282aa0678fd4b4a2fbc06a46df0ac7489404eab5cafee9efef2535907a9f0",
+  "articles": [
+    {
+      "slug": "workspace-security",
+      "title": "What belongs in a workspace security plan?",
+      "blocks": 3,
+      "kinds": {
+        "code": 2,
+        "table": 1
+      },
+      "htmlSha256": "56b5afcb1ddbe5e5f8a1c8ff11351d2571427739a659fd67f871f80a141e3814",
+      "markdownSha256": "09545ee52f6715e9aa12f9e6730ed4578ff215fefe2703b404683ed7b6a9bb6c",
+      "preview": "workspace-security.md"
+    },
+    {
+      "slug": "one-definition-many-agent-tools",
+      "title": "One ASH definition, two different agent configurations",
+      "blocks": 6,
+      "kinds": {
+        "code": 4,
+        "table": 2
+      },
+      "htmlSha256": "45a5e475920141e4e5b281229e1f2b33bef2226ebcda2af542685da617557c26",
+      "markdownSha256": "63a0f3f1784bce75fa4e5a95b174e33dcf7bd9b74109036fa20fde59884e9670",
+      "preview": "one-definition-many-agent-tools.md"
+    },
+    {
+      "slug": "reproducible-security-checks",
+      "title": "Four missing scanners became one. What did Nix change?",
+      "blocks": 3,
+      "kinds": {
+        "table": 1,
+        "code": 1,
+        "output": 1
+      },
+      "htmlSha256": "ab19bfce1a95bc1f1fbe4f9f5b01bc6c0bf30c9cca10f2d079c9d0f21802e2d4",
+      "markdownSha256": "d8093a583bbda9cf84d10a64a04a5be6c761061664951934dff5ee15311633cd",
+      "preview": "reproducible-security-checks.md"
+    },
+    {
+      "slug": "security-feedback-where-you-work",
+      "title": "A security finding has to reach the Problems panel",
+      "blocks": 2,
+      "kinds": {
+        "code": 1,
+        "table": 1
+      },
+      "htmlSha256": "fd0a7a42e5e1ba56b9c3ec4ffea06af11995e7ee41462a4385d44aa56a2ac776",
+      "markdownSha256": "d67856435dec45508c406ae776f0942e1b0a77d54fbc19fadfb0e825b3f9d159",
+      "preview": "security-feedback-where-you-work.md"
+    },
+    {
+      "slug": "handoffs-that-carry-the-work",
+      "title": "When two state files disagree, which one does the next session inherit?",
+      "blocks": 2,
+      "kinds": {
+        "code": 2
+      },
+      "htmlSha256": "a91997826890f2a19bd26296c44745e080ba4f489494c6bf0c21f0715af587bd",
+      "markdownSha256": "f38cdadc91c7311b4c6422636e2eb9ebfc603cc04e7685e6599a95f2426bf9ed",
+      "preview": "handoffs-that-carry-the-work.md"
+    },
+    {
+      "slug": "integrity-bound-yarn-pnp-for-bazel",
+      "title": "Make Bazel verify the Yarn state it will load",
+      "blocks": 4,
+      "kinds": {
+        "code": 3,
+        "table": 1
+      },
+      "htmlSha256": "4d2318d28839fc0b8eea3b8d01db54ca9c96ba9364b0d904f92d120a30fed2c1",
+      "markdownSha256": "020a34f8280f0e0ac96ea0e0928fcd6180fa775b6c095fc883220431197f3d26",
+      "preview": "integrity-bound-yarn-pnp-for-bazel.md"
+    },
+    {
+      "slug": "typed-svg-dom",
+      "title": "A live SVG width is more than a number",
+      "blocks": 4,
+      "kinds": {
+        "code": 4
+      },
+      "htmlSha256": "2bb2e5212dcaed1a01a03541b93716a82e40087014f073cd9837319e5414532f",
+      "markdownSha256": "a117707c0d123fe790b96b99dbbc65fa28fb9656631949fc7eaa1c21678df94d",
+      "preview": "typed-svg-dom.md"
+    },
+    {
+      "slug": "aws-labs-mcp",
+      "title": "Inspect the document before extracting its images",
+      "blocks": 3,
+      "kinds": {
+        "code": 3
+      },
+      "htmlSha256": "97a0a232a2a0c2aab5063912d6dbb414653539e11faece52d7662be84538fd49",
+      "markdownSha256": "b35954247829f0be2ecb3e864acf71ecc4e6fec17ea6f1e847d9515c5551cf1d",
+      "preview": "aws-labs-mcp.md"
+    },
+    {
+      "slug": "cloud-runtime",
+      "title": "The CDK example named a module that never existed",
+      "blocks": 5,
+      "kinds": {
+        "code": 2,
+        "output": 3
+      },
+      "htmlSha256": "ffb69ab5494b473bef3d1d97d6cc254e402f4cee4c7316d5834b1a0d58ff58c7",
+      "markdownSha256": "b330c656cad64cc97adc34808f5de800930f5d18dabd049f502316a70ffc4ae7",
+      "preview": "cloud-runtime.md"
+    },
+    {
+      "slug": "zero-findings",
+      "title": "What does “zero findings” actually mean?",
+      "blocks": 4,
+      "kinds": {
+        "table": 3,
+        "code": 1
+      },
+      "htmlSha256": "63e01b4d23956b8b717386d217aaab0eff69d2e9b2ba37cbbe6355c378e903a3",
+      "markdownSha256": "48e42ef4b3a72019d548187a9bc76a0c5c8bb2cb3f5b0bc88874567f30b47d05",
+      "preview": "zero-findings.md"
+    },
+    {
+      "slug": "slowest-shard",
+      "title": "The slowest shard is the build.",
+      "blocks": 3,
+      "kinds": {
+        "table": 1,
+        "code": 2
+      },
+      "htmlSha256": "340c5b83d467032cc959205d767feae72b0044ba3e4d909b9ea5af6f5124277a",
+      "markdownSha256": "18dbf4f14b36e0223ecf9288f0be053c05a25adb77ad55b4a4782cbf26ae3560",
+      "preview": "slowest-shard.md"
+    },
+    {
+      "slug": "support-is-a-matrix",
+      "title": "Support is a matrix, not a version number.",
+      "blocks": 2,
+      "kinds": {
+        "code": 1,
+        "table": 1
+      },
+      "htmlSha256": "ddb325664442ff9f46074e367f3fd44e4301542f0a7e54e3d28f21c7cb31ba6c",
+      "markdownSha256": "797e01cdade77d542a196dcc6d48fa2494d7f39cc028a4e2c1dc685a27ca2f58",
+      "preview": "support-is-a-matrix.md"
+    },
+    {
+      "slug": "where-the-proof-stops",
+      "title": "Where does the proof stop?",
+      "blocks": 4,
+      "kinds": {
+        "code": 2,
+        "table": 2
+      },
+      "htmlSha256": "20c72fba5253dabd6df85fb934cfc29607bc6119b447d9c4298cd9eeafabaeaf",
+      "markdownSha256": "692323de2d716636d6c8fbf5bf01f855498bdc49d71a681e2272d1f1704afb63",
+      "preview": "where-the-proof-stops.md"
+    }
+  ]
+}

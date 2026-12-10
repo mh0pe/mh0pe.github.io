@@ -33,19 +33,23 @@ const artifactRect = (html, artifact) => {
 };
 const translation = tag => tag.transform.match(/^translate\(([-\d.]+) ([-\d.]+)\)/).slice(1).map(Number);
 
-const outcomesParagraph = "It also keeps different outcomes distinct. A scan with no findings, an incomplete scan, a cancelled run, and an unavailable report are not interchangeable editor states. The implementation preserves that distinction while letting a person cancel work and return to it later.";
+const securityArticle = blogArticles.find(article => article.slug === "security-feedback-where-you-work");
+const outcomesParagraph = securityArticle.sections.find(section => section.id === "outcomes").paragraphs[0];
 const articleSections = html => new Map([...html.matchAll(/<section\b(?=[^>]* class="[^"]*\barticle-section\b[^"]*")(?=[^>]* id="([^"]+)")[^>]*>([\s\S]*?)<\/section>/g)].map(match => [match[1], match[2]]));
 function assertSecurityOutcomePlacement(html) {
   const sections = articleSections(html);
   assert.deepEqual([...sections.keys()], ["installation", "editor", "outcomes", "trust"], "Keep legacy anchors and insert outcomes before permission.");
   const outcomes = sections.get("outcomes");
+  assert.match(outcomesParagraph, /zero.*missing report.*cancelled process.*scanners that never ran/);
+  assert.match(outcomesParagraph, /explicit status.*Only ok and incomplete leave findings on screen/);
+  assert.match(outcomesParagraph, /clear the previous scan's diagnostics.*old results are not presented as evidence/);
   assert.ok(outcomes.includes('<p>' + escaped(outcomesParagraph) + '</p><figure class="article-story article-story--ending"'), "The ending must immediately follow the actual outcomes explanation, not an inferred metadata paragraph.");
-  assert.equal(html.split('<p>' + escaped(outcomesParagraph) + '</p>').length - 1, 1, "Move the existing paragraph without duplicating it.");
+  assert.equal(html.split('<p>' + escaped(outcomesParagraph) + '</p>').length - 1, 1, "Present the outcomes explanation exactly once.");
   assert.doesNotMatch(sections.get("editor"), /data-story-stage="ending"/);
   assert.doesNotMatch(sections.get("trust"), /data-story-stage=/, "Permission prose does not carry the unrelated outcomes graphic.");
-  assert.match(sections.get("trust"), /The editor does not run a scan in an untrusted workspace\./);
+  assert.match(sections.get("trust"), /refuses to scan an untrusted workspace.*imports Python plugin modules/);
   assert.match(html, /data-story-focus="editor" data-story-resolve="outcomes"/, "Focus and resolution keep distinct meaningful anchors.");
-  for (const id of ["editor", "outcomes", "trust"]) {
+  for (const id of ["installation", "editor", "outcomes", "trust"]) {
     assert.ok(html.includes('href="#' + id + '"'), "Contents retain a working link to " + id);
     assert.equal((html.match(new RegExp(' id="' + id + '"', 'g')) ?? []).length, 1);
   }
@@ -55,23 +59,45 @@ function assertSecurityOutcomePlacement(html) {
 }
 
 test("security outcomes sit beside their exact explanation while legacy anchors remain", () => {
-  const article = blogArticles.find(article => article.slug === "security-feedback-where-you-work");
-  assertSecurityOutcomePlacement(renderToStaticMarkup(React.createElement(ArticlePage, { article })));
+  assertSecurityOutcomePlacement(renderToStaticMarkup(React.createElement(ArticlePage, { article: securityArticle })));
 });
 
 test("the generated security document preserves the outcomes reading order", async () => {
   assertSecurityOutcomePlacement(await read("pages-dist/blog/security-feedback-where-you-work/index.html"));
 });
 
-test("security editorial relocation preserves accepted prose, sources and all motion values", () => {
-  const article = blogArticles.find(article => article.slug === "security-feedback-where-you-work");
+test("security evidence covers known findings, empty results and execution boundaries without changing motion", () => {
+  const article = securityArticle;
   const fingerprint = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
-  // Frozen from accepted HaxojP, not regenerated from the successor under test.
-  assert.equal(fingerprint({ ...article, sections: article.sections.flatMap(section => section.paragraphs) }), "8b2accb3c18395cd5829268570cb9c43467c9ec4992b025e2052844e405652ae", "All six paragraphs stay verbatim and in order, with all other article facts and sources unchanged.");
-  assert.equal(fingerprint(article.sections.find(section => section.id === "installation")), "b25b160934eb451cdfb92f5cb1a48e6b71720f04d408bd8afaf5266ff5c022ad");
-  assert.equal(fingerprint(article.sections.find(section => section.id === "trust")), "242c75ff6195ae4ad6f843729016f949554dc41fbd9a807c8ac8463d50c0d843");
+  const section = id => article.sections.find(section => section.id === id);
+  assert.match(article.intro.join(" "), /three findings.*line 2 of planted_secret\.py/);
+  assert.match(section("installation").paragraphs.join(" "), /probes --version.*automated-security-helper.*ashx.*never substitutes a configured executable/);
+  assert.match(section("editor").paragraphs.join(" "), /three rule IDs.*detect-secrets.*line 2/);
+  assert.match(section("editor").paragraphs.join(" "), /second fixture empties results.*zero diagnostics/);
+  assert.match(section("outcomes").paragraphs.join(" "), /deletes prior reports.*modification-time checks/);
+  assert.match(section("outcomes").paragraphs.join(" "), /18 cases checked against both the extension and ASH's Python rule/);
+  assert.match(section("trust").paragraphs.join(" "), /real extension host.*CLI replays captured reports.*real-ASH mode.*VSIX path/);
+  assert.match(article.implementationNotes.join(" "), /inspected in source.*no new editor or package run/);
+  const pinnedPaths = {
+    "ash-vscode": "editors/vscode/README.md",
+    "ash-vscode-fixture": "editors/vscode/test/fixtures/planted-secret.sarif",
+    "ash-vscode-tests": "editors/vscode/test/sarif.test.ts",
+    "ash-coverage-cases": "editors/vscode/test/fixtures/coverage-cases/cases.json",
+  };
+  for (const [id, path] of Object.entries(pinnedPaths)) {
+    assert.equal(article.sources.find(source => source.id === id)?.href,
+      "https://github.com/awslabs/automated-security-helper/blob/bd1ce7de6f797548a603ca43d3bf6ab497d3fcee/" + path);
+  }
+  const report = section("editor").blocks.find(block => block.id === "editor-sarif-result");
+  assert.equal(report.provenance, "source-excerpt");
+  assert.deepEqual(report.sourceIds, ["ash-vscode-fixture"]);
+  const result = JSON.parse(report.code);
+  assert.equal(result.ruleId, "SECRET-AWS-ACCESS-KEY");
+  assert.deepEqual(result.locations[0].physicalLocation.region,
+    { startLine: 2, endLine: 2, charOffset: -1, byteOffset: -1 });
   const story = motionStories[article.slug];
   assert.equal(story.chapters.at(-1).section, "outcomes");
+  // Frozen motion recipe from accepted HaxojP, not regenerated from this revision.
   assert.equal(fingerprint({ ...story, chapters: story.chapters.map(chapter => chapter.moment === "ending" ? { ...chapter, section: "trust" } : chapter) }), "e4d49406e543debf3b36ce8e6ce4cdbe146b7175ae5c60bdd30d04fefb0ab827", "The Wada press recipe, timing, captions and source IDs remain exact with the earlier section anchor.");
 });
 
@@ -190,7 +216,9 @@ test("four-part capability scenes keep four windows, one active accent and brows
   assert.match(mcp, /Session closed/);
   assert.match(mcp, /Browser infrastructure · operator-managed/);
   const cloud = scene("cloud-runtime", 70);
-  for (const word of ["Preview", "Iterate", "Learn", "Execute", "collection: ?", "Hotswap is a development workflow."]) assert.ok(cloud.includes(word));
+  for (const word of ["Failure", "Correction", "Check", "Related work", "jest-cleanup", "jest-autoclean", "ERR_PACKAGE_PATH_", "NOT_EXPORTED"]) assert.ok(cloud.includes(word));
+  assert.deepEqual(motionStories["cloud-runtime"].chapters.slice(0, 3).map(beat => beat.sourceIds), [["cdk-examples"], ["cdk-examples"], ["cdk-examples"]]);
+  assert.match(motionStories["cloud-runtime"].chapters[2].caption, /without claiming to test every example's behavior/);
   assert.doesNotMatch(cloud, /Deployed|Deployment complete|All checks passed/);
 });
 
@@ -435,6 +463,6 @@ test("mobile capability scenes keep their four primary titles without exposing t
   for (const story of ["cloud-runtime", "aws-labs-mcp"]) {
     const html = scene(story, 70);
     const labels = [...html.matchAll(/<text\b[^>]*data-mobile-label="true"[^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
-    assert.deepEqual(labels, story === "cloud-runtime" ? ["Preview", "Iterate", "Learn", "Execute"] : ["Documents", "Images", "Connection", "Session"]);
+    assert.deepEqual(labels, story === "cloud-runtime" ? ["Failure", "Correction", "Check", "Related work"] : ["Documents", "Images", "Connection", "Session"]);
   }
 });

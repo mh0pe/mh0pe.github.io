@@ -67,7 +67,7 @@ test("the exported feed lists every article once, newest posting first, under it
   const latest = Object.values(articleDates).map((dates) => dates.updated ?? dates.published).sort().at(-1);
   assert.equal(element(feed, "lastBuildDate"), feedDate(latest));
   assert.equal(feedDate("2026-10-08"), "Thu, 08 Oct 2026 00:00:00 GMT");
-  assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;|quot;|apos;)/, "every ampersand is escaped");
+  assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;|quot;|apos;|#[0-9]+;|#x[0-9a-f]+;)/i, "every ampersand is escaped");
   const journal = await read("pages-dist/blog/index.html");
   const recent = journal.match(/<section[^>]*aria-labelledby="journal-recent-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(recent, "Writing has a recent essays section");

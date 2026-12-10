@@ -1,6 +1,8 @@
 import { pressRun } from "../../data/wada-press";
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-css-tags -- Native links and stylesheet preserve the non-hydrated static article export. */
 import { articlePath, relatedArticles, topicFor, type BlogArticle } from "../../data/blog";
+import { articleSectionContent } from "../../data/article-content";
+import { ArticleEvidence } from "./ArticleEvidence";
 import { StructuredData, breadcrumbList, sectionBreadcrumb } from "../v2/StructuredData";
 import { RouteFrame } from "../v2/RouteFrame";
 import { artFor, artStyle } from "../../data/article-art";
@@ -66,6 +68,7 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
       }} />
       <link rel="stylesheet" href="/living-feature.css?v=20261202-linkedin-threads" precedence="living-feature" />
       <link rel="stylesheet" href="/article-mobile-labels.css" precedence="article-mobile-labels" />
+      <link rel="stylesheet" href="/article-evidence.css" precedence="article-evidence" />
       {story === "zero-findings" ? <ReaderStyles /> : null}
       <link rel="stylesheet" href="/edition-paper.css" precedence="edition-paper" />
       <link rel="stylesheet" href="/editorial-motion.css" precedence="editorial-motion" />
@@ -117,17 +120,21 @@ export default function ArticlePage({ article }: { readonly article: BlogArticle
             <div className="article-introduction">{article.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             {article.sections.map((section, sectionIndex) => {
               const visualBeats = chapters.filter(chapter => chapter.section === section.id);
-              const otherSources = section.sources?.filter(id => !visualBeats.some(chapter => chapter.sourceIds.includes(id)));
+              const otherSources = section.sources?.filter(id =>
+                !visualBeats.some(chapter => chapter.sourceIds.includes(id))
+                && !section.blocks?.some(block => block.sourceIds?.includes(id)));
               const pose = sectionPoses[sectionIndex];
               return (
               <section className="article-section edition-section" id={section.id} key={section.id} aria-labelledby={section.id + "-title"}
                 data-edition-chapter={section.id} data-edition-index={pose} data-edition-moment={chapters[pose].moment}>
                 <EditionPaper slug={story} phase="seam" index={pose} />
                 <h2 id={section.id + "-title"}>{section.title}</h2>
-                {section.paragraphs.map((paragraph, index) => <div className="article-section__beat" key={paragraph}>
-                  <p>{paragraph}</p>
-                  {visualBeats[index] ? <StoryStage story={story} moment={visualBeats[index].moment} sources={article.sources} /> : null}
-                </div>)}
+                {articleSectionContent(section).map(item => item.kind === "block"
+                  ? <ArticleEvidence block={item.block} sources={article.sources} key={item.block.id} />
+                  : <div className="article-section__beat" key={`paragraph-${item.paragraphIndex}`}>
+                    <p>{item.paragraph}</p>
+                    {visualBeats[item.paragraphIndex] ? <StoryStage story={story} moment={visualBeats[item.paragraphIndex].moment} sources={article.sources} /> : null}
+                  </div>)}
                 {section.detail ? <details className="article-implementation"><summary>{section.detail.title}</summary>
                   <ol>{section.detail.steps.map((item) => <li key={item}>{item}</li>)}</ol><p>{section.detail.caption}</p>
                 </details> : null}

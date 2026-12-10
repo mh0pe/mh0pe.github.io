@@ -1223,10 +1223,10 @@ export const outcomeSummaries = [
   {
     id: "agent-integration-contract",
     value: "15",
-    label: "AI coding tools, one shared workflow",
-    title: "Bring one security workflow to fifteen AI coding tools.",
+    label: "AI coding tools in the original integration change",
+    title: "Generate native configurations from shared input.",
     summary:
-      "One tested source keeps packaging, installation, and behavior aligned without maintaining fifteen separate copies.",
+      "Explicit backends map shared guidance and MCP settings into each tool's format. Drift checks, schemas, and available native validators test different parts of the result.",
     sourceIds: ["ashPr331"],
     proofKind: "pull-request",
   },
@@ -1234,7 +1234,7 @@ export const outcomeSummaries = [
     id: "reviewable-svg-stack",
     value: "7",
     label: "Graphics capabilities integrated into Lightpanda",
-    title: "Bring richer graphics support to browser automation.",
+    title: "Add typed SVG values and geometry queries.",
     summary:
       "Lightpanda merged all seven ordered layers, so each capability could be tested and reviewed independently.",
     sourceIds: [
@@ -1352,7 +1352,7 @@ export const automatedSecurityHelperFlagship = {
   period: "Public contribution activity · 2024 to 2026",
   cardHeadline: "Security at scale, with ownership intact.",
   plainResult:
-    "Teams can coordinate security across many projects without losing control of ownership, boundaries, or failures.",
+    "ASH can scan projects in a shared workspace and retain each project's identity, configuration, and result in the combined report.",
   audience:
     "Platform and security teams responsible for many projects, tools, and agent-driven workflows.",
   proofState:
@@ -1407,12 +1407,12 @@ export const automatedSecurityHelperFlagship = {
     },
     {
       id: "ash-agent-integrations",
-      outcome: "One validated contract produces integrations for fifteen agent platforms.",
+      outcome: "The original ASH #331 change generated integrations for fifteen agent platforms from shared input.",
       contribution: "Implemented",
       state: "Merged",
       availability: "Available in the upstream ASH project.",
       adoption: "Merged upstream in ASH #331.",
-      maturity: "Validated by generated-package smoke tests and external schemas.",
+      maturity: "Drift checks cover generated files; schema and native-tool checks cover selected outputs. Those checks establish different things.",
       sourceIds: ["ashPr331"],
       observedAt: "2026-09-03",
       publicOnly: true,
@@ -1590,7 +1590,7 @@ export const automatedSecurityHelperFlagship = {
       index: "02",
       title: "Workspace scale still needs exact boundaries.",
       body:
-        "Workspace support had to preserve project identity, confine agent-selected paths to operator-approved roots, remain portable across operating systems, and distinguish scanner failure from a genuinely clean result.",
+        "Workspace support had to preserve project identity, confine agent-selected paths to operator-approved roots, remain portable across operating systems, and distinguish scanner failure from a completed check with no findings.",
       points: [
         "Keep each project execution isolated while retaining workspace policy.",
         "Resolve paths canonically and reject symlink escapes.",
@@ -1613,7 +1613,7 @@ export const automatedSecurityHelperFlagship = {
       index: "03",
       title: "Model the workspace before any tool runs.",
       body:
-        "The architecture resolves workspace definitions before execution, gives each project a scoped run, and aggregates typed results afterward. The same control-plane approach uses one validated contract for agent integrations and explicit boundaries for tools, scanners, and failures.",
+        "The architecture resolves workspace definitions before execution, gives each project a scoped run, and aggregates typed results afterward. Agent integrations use shared input with explicit format-specific mappings and checks. The article shows where those checks differ.",
       sourceIds: ["ashPr460", "ashPr462", "ashPr331", "ashPr477"],
       claimIds: ["ash-workspace-release", "ash-agent-integrations"],
     },
@@ -1625,10 +1625,10 @@ export const automatedSecurityHelperFlagship = {
         "The implementation connects workspace planning, per-project execution, agent tooling, and reproducible scanner supply. Shared configuration keeps policy reusable, code-aware exceptions preserve intent, and reviewed output examples make interface changes explicit.",
       points: [
         "Plan validated workspaces and retain project identity through aggregate reports.",
-        "Generate integrations for fifteen agent platforms and provide installable skills from one source of truth.",
+        "Generate tool-specific integrations from shared input; the original transpiler change targeted fifteen agent platforms.",
         "Let agents resolve and scan local workspaces while preserving project-level progress and result identity.",
         "Confine MCP targets to configured roots with session-aware isolation.",
-        "Pin all ten scanner binaries across Linux and macOS, x86-64 and ARM, with nine participating end to end through Nix mode.",
+        "Define pinned scanner environments for Linux and macOS on x86-64 and ARM. The recorded Linux run had nine of ten scanners participate; that run does not establish all four platforms.",
         "Apply nested ignore rules to the correct subtree and stabilize finding paths across Windows drives.",
         "Split scanners across AgentCore, ECS Fargate, Lambda, or CodePipeline targets and combine their results.",
         "Show skipped projects without counting them as vulnerabilities, and match accepted risks to the exact package version and installation path.",
@@ -1792,7 +1792,7 @@ export const cloudFormationGuardCaseStudy = {
   period: "Public contribution activity · 2026",
   cardHeadline: "Policy results that preserve intent.",
   plainResult:
-    "Teams can trust that a policy verdict keeps the meaning its author intended, from evaluation through the result an operator sees.",
+    "The verdict correction makes the tested policy failures visible through evaluation and reporting, with regressions that identify which rule failed and why.",
   audience:
     "Cloud platform and security teams that rely on policy checks to make safe infrastructure decisions.",
   proofState:
@@ -2068,7 +2068,7 @@ export const agentSystemsCaseStudy = {
   audience:
     "Engineering organizations building durable workflows around coding agents and coordinated agent teams.",
   proofState:
-    "The connected systems are available as working implementations across the linked public projects.",
+    "Session setup and portability changes are implemented in the linked public forks. BASE state synchronization remains an open draft contribution, with its fixtures available for review.",
   operatingResult:
     "In my CARL fork, I made plugin sessions start with the configuration their hooks need.",
   responsibility:
@@ -2096,7 +2096,7 @@ export const agentSystemsCaseStudy = {
       state: "Open",
       availability: "Available from the linked public pull-request branch.",
       adoption: "Implemented in BASE #2 and available from the mh0pe public fork.",
-      maturity: "Working public implementation with state and integration checks.",
+      maturity: "Open draft implementation with state and integration fixtures; the proposal is not merged.",
       sourceIds: ["basePr2", "baseRepository"],
       observedAt: "2026-09-03",
       publicOnly: true,
@@ -2153,7 +2153,7 @@ export const agentSystemsCaseStudy = {
       index: "05",
       title: "The system spans recoverable state and cross-tool integration.",
       body:
-        "CARL seeds and recalls session state, PAUL carries planning policy across coding tools, and SEED turns those plans into typed delivery handoffs. BASE extends the same system with synchronized state and hygiene controls. The complete set is available across the linked public fork lineages.",
+        "CARL's startup configuration and the PAUL and SEED portability changes live in the linked public forks. The BASE proposal adds synchronized state and hygiene controls on an open draft branch. Its fixtures show the intended state transitions; its review status remains separate from the merged fork changes.",
       sourceIds: ["basePr2", "carlPr2", "carlPr3", "paulPr1", "seedPr1"],
       claimIds: ["agent-portability-merged", "agent-state-hardening-open"],
     },
@@ -2226,12 +2226,12 @@ export const architectureDecisions = [
     question:
       "How can fifteen agent integrations stay aligned without maintaining fifteen independent copies?",
     decision:
-      "Make one validated model the source of truth, then generate platform-specific packages through explicit backends and verify them with smoke tests and external schema validators.",
+      "Keep shared guidance and MCP input in one place, then map them into each platform's format. Check generated-file drift separately from output schemas and native-tool validation.",
     consequence:
-      "One contract now produces integrations for fifteen agent platforms in the upstream ASH project.",
+      "The original change merged into ASH with integrations for fifteen agent platforms. The worked example shows Claude preserving command and arguments while OpenCode combines them into a command array.",
     tradeoff:
-      "The generator, schema cache, and backend validators become infrastructure that must be maintained, while cross-platform drift becomes visible and correctable in one place.",
-    reading: { href: "/blog/one-definition-many-agent-tools/", label: "See how one definition became 15 agent tools" },
+      "Each backend must state which fields it maps, drops, or fixes to a value. A reproducible generated file still needs the receiving tool's validation, and a missing native CLI can leave that check unperformed.",
+    reading: { href: "/blog/one-definition-many-agent-tools/", label: "Trace one MCP input through two outputs and their validation" },
     sourceIds: ["ashPr331"],
     statusIds: [
       "available-upstream",
@@ -2365,9 +2365,9 @@ export const capabilityIndexRows = [
     capability:
       "Public implementation work that makes agent-team state and integrations more recoverable, compatible, and portable.",
     availability:
-      "Recoverable state and cross-tool integrations are available across the linked public fork lineages.",
+      "Session and portability changes are available in public forks. The BASE state-synchronization proposal is available on its open draft branch.",
     adoption:
-      "CARL, PAUL, and SEED integrate the operating model, with BASE hardening available alongside them.",
+      "The linked reviews distinguish merged fork changes in CARL, PAUL, and SEED from BASE's open draft proposal.",
     statusIds: [
       "available-public-fork",
       "merged-portfolio",
@@ -2414,9 +2414,9 @@ export const capabilityIndexRows = [
     capability:
       "Resolver, cache, unplugged file, type, and executable-mode evidence is integrity-bound without running Yarn or constructing node_modules.",
     availability:
-      "The complete implementation is available in the linked public fork branch.",
+      "The experimental importer is available in the linked public fork. Its final direct verification and earlier Bazel run have different scopes; the final full Bazel gate is not recorded as passing.",
     adoption:
-      "The complete public implementation incorporates maintainer feedback and remains available from the linked branch after upstream review concluded.",
+      "The proposal incorporates maintainer feedback. Upstream PR #2957 closed without merging; the branch remains available for inspection.",
     statusIds: [
       "available-public-fork",
       "upstream-review-closed",
@@ -2461,7 +2461,7 @@ export const capabilityIndexRows = [
     availability:
       "Richer document loading is available upstream. The transport, asset, and browser-session implementations remain available in the public fork.",
     adoption:
-      "Document loading is integrated upstream. The other three capabilities remain complete public implementations in the fork.",
+      "Document loading is integrated upstream. The other three implementations remain in the public fork; the asset-extraction proposal closed without merging upstream.",
     statusIds: [
       "available-upstream",
       "available-public-fork",
@@ -2498,7 +2498,7 @@ export const capabilityIndexRows = [
     contribution:
       "Visible infrastructure changes, shared Cloud Control API hotswap, leaner jsii runtime paths, and a public extension for looped resources in CDK.",
     capability:
-      "Cloud changes become easier to inspect and faster to iterate while documentation and language-runtime contracts stay aligned with shipped code.",
+      "Developers can inspect supported template changes, use a shared development hotswap path, and check documented package paths against actual exports.",
     availability: "The inspection, hotswap, documentation, and runtime changes are available upstream. Looped-resource construction is available in the linked public implementation.",
     adoption: "The existing CDK, CDK CLI, and jsii changes merged upstream. CDK #36801 extends that work with Fn::ForEach constructs and references.",
     statusIds: [

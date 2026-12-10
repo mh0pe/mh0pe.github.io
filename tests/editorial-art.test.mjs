@@ -73,8 +73,9 @@ test("every exported figure gives captions a valid figure relationship", async (
     const result = captionRelationships(html), dom = htmlParser.parse(html);
     const supplemental = dom.querySelectorAll("details:not([open]) figure.ash-plate--essay");
     assert.ok(supplemental.length <= (article.slug === "zero-findings" ? 1 : 0));
-    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + 1 + supplemental.length,
-      article.slug + " captions its opening explainer, every chapter still and any optional scan detail.");
+    const evidence = article.sections.flatMap(section => section.blocks ?? []);
+    assert.equal(result.captions.length, motionStories[article.slug].chapters.length + 1 + supplemental.length + evidence.length,
+      article.slug + " captions its opening explainer, chapter stills, technical evidence and any optional scan detail.");
   }
   const collection = captionRelationships(await read("pages-dist/blog/index.html"));
   assert.equal(collection.captions.length, 2, "Both collection figure captions remain present.");

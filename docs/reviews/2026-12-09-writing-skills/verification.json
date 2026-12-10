@@ -1,0 +1,135 @@
+{
+  "review_date": "2026-12-09",
+  "base_commit": "e708d225e5388925edcd030b051c5708aeea008d",
+  "article_inventory": {
+    "articles": 13,
+    "evidence_blocks": 45,
+    "code": 28,
+    "output": 4,
+    "table": 13
+  },
+  "full_suite": {
+    "command": "node --test tests/*.test.mjs",
+    "tests": 1013,
+    "passed": 1012,
+    "failed": 0,
+    "skipped": 1,
+    "skip_reason": "Local preview has no PostHog analytics configuration."
+  },
+  "full_viewport_audit": {
+    "cases": 360,
+    "routes": 30,
+    "widths": [
+      320,
+      390,
+      720,
+      768,
+      1024,
+      1440
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "failures": [],
+    "contract": "tools/viewport-audit-contract.mjs",
+    "scope": "Document width, broken images, reading/component clipping, article spreads, one main, one h1, and font loading."
+  },
+  "evidence_browser_audit": {
+    "page_cases": 52,
+    "block_checks": 180,
+    "failures": [],
+    "screenshots": [
+      "transpiler-shared-input-1440-light.png",
+      "transpiler-setting-map-1440-light.png",
+      "nix-forwarded-invocation-1440-light.png",
+      "pnp-resolver-integrity-record-1440-light.png",
+      "cdk-corrected-example-1440-light.png",
+      "two-zero-finding-records-1440-light.png",
+      "local-call-theorem-statement-1440-light.png",
+      "pinned-coverage-receipt-1440-light.png",
+      "transpiler-shared-input-390-dark.png",
+      "transpiler-setting-map-390-dark.png",
+      "nix-forwarded-invocation-390-dark.png",
+      "pnp-resolver-integrity-record-390-dark.png",
+      "cdk-corrected-example-390-dark.png",
+      "two-zero-finding-records-390-dark.png",
+      "local-call-theorem-statement-390-dark.png",
+      "pinned-coverage-receipt-390-dark.png"
+    ],
+    "widths": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "log_sha256": {
+    "final-tests.log": "c06e7013d2421cd79c2bcd6b5e6c855b696934e534c8d9d1e619791c97e17bcc",
+    "final-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-lint.log": "ed69af7c3ab934b56adfe0dbf15687817f14101d2ec80dd969d0a7b5f25d3534",
+    "viewports-final/report.json": "e9cc143ac0a4ad49db6705af6a0aaf5274a7d2fa283fb0a42ea89fc681756729",
+    "evidence-viewports/evidence-report.json": "391b03804bbdbb5ce2fa50df6b3fa0284e9c48fdb4b194403a1e54ae0d8d6fdf",
+    "final-build.log": "67c0b06ff253179f6bee797a6cf32ec5a2c067ecf7c1ff21428a11b081e176b1",
+    "final-illustration-tests.log": "ae9e2a5e01638ee0f3000c493ceeece62c566e0c79e1aacfb8b98079686127b0",
+    "viewports-cloud-final/report.json": "e540f4aeebcf23c6894deefc109fc80dc585abf56fee54e805505fe39f6a4b95"
+  },
+  "build": {
+    "exit_code": 0,
+    "elapsed_seconds": 165,
+    "command": "npm run build:pages",
+    "rayon_threads": 2
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exit_code": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "errors": 0,
+    "baseline_warnings": 2,
+    "warning_file": "docs/reviews/feature-edition/plates.mjs"
+  },
+  "validation_sequence": "Full suite and full viewport audit completed before the final transparent outline correction. Final build and 67 related regression tests plus 12 affected-route browser combinations passed afterward. Article data and evidence rendering were unchanged by that correction.",
+  "final_illustration_follow_up": {
+    "command": "node --test tests/edition-paper.test.mjs tests/editorial-art.test.mjs tests/article-story-contract.test.mjs tests/editorial-execution.test.mjs",
+    "tests": 67,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "browser_cases": 12,
+    "browser_failures": [],
+    "visually_inspected": "screenshots/cloud-runtime-phone-dark.png"
+  },
+  "screenshots": {
+    "screenshots/cloud-runtime-phone-dark.png": "c9150c5b0bbda616e3a0d8c6a0e4c980ac00195e5b558ca8bc8ff150a3e5ad64",
+    "screenshots/pinned-coverage-receipt-1440-light.png": "fef8fccdc68a49725968517f24cb15634e1bbcb64dcb5d2515f27be3ed50f9b2",
+    "screenshots/pnp-resolver-integrity-record-390-dark.png": "6b11945cd48dc97776de179af76aaa591f2806d3ec0d954eb1c9afe1fb7b2efe",
+    "screenshots/transpiler-setting-map-390-dark.png": "14c592f33af4126c445cb7159b509212c2112df389099abcca40c74dfab9beec",
+    "screenshots/transpiler-shared-input-390-dark.png": "687b9e40d236712c96c85d4498050eb7c8ec8fe654eb3d63bba75ff5fe7b01fd"
+  },
+  "portable_content": {
+    "articles": 13,
+    "blocks": 45,
+    "kind_counts": {
+      "code": 28,
+      "table": 13,
+      "output": 4
+    },
+    "equality_checks": 940,
+    "failures": [],
+    "negative_controls_detected": 12,
+    "negative_controls_total": 12,
+    "receipt_sha256": "c9c29021f250e583009812dc1275c048d3478e4c4dcf00dbac57fa0b862daec2",
+    "article_preview_manifest_sha256": "339fc55ae93a866222413c387eb2dd097c0642d81c2af448f1188b21ec5951ee"
+  },
+  "baseline_dependency_audit": {
+    "critical_package_entries": 2,
+    "high_package_entries": 12,
+    "moderate_package_entries": 14,
+    "dependency_files_changed": false,
+    "status": "Open preexisting maintenance finding; no dependency patch claimed."
+  }
+}

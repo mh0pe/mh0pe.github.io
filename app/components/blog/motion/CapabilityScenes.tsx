@@ -64,8 +64,8 @@ function Picture({ p, x, y, w = 100, h = 66 }: {
   </g>;
 }
 
-// Four separate contribution areas share a reading surface, not an execution
-// pipeline. Their panels and labels stay in place; only local artifacts change.
+// The documentation failure, correction and check share a reading surface with
+// related runtime context. The panels stay in place; only local artifacts change.
 export function CloudRuntimeWorld({ p, frame }: CapabilityWorldProps) {
   const chapter = currentChapter(frame);
   const preview = anchoredPhase(frame, 0, 70), iterate = anchoredPhase(frame, 1, 320);
@@ -73,41 +73,41 @@ export function CloudRuntimeWorld({ p, frame }: CapabilityWorldProps) {
   const previewEntry = prefix(frame, 0, 70), iterateEntry = prefix(frame, 1, 320);
   const learnEntry = prefix(frame, 2, 560), executeEntry = prefix(frame, 3, 820);
   return <g data-capability-world="cloud-runtime" data-capability-chapter={chapter}>
-    <Label x={90} y={87} p={p} size={44} weight={650}>Developer feedback, across the work.</Label>
-    <Window p={p} x={90} y={142} title="Preview" scope="AWS CDK" selected={chapter === 0} name="preview"
-      footer="A preview explains intent before action.">
+    <Label x={90} y={87} p={p} size={44} weight={650}>Check the path a reader will copy.</Label>
+    <Window p={p} x={90} y={142} title="Failure" scope="AWS CDK" selected={chapter === 0} name="preview"
+      footer="The documented path cannot resolve.">
       <Paper p={p} x={24} y={86} w={196} h={132}>
-        <Label x={16} y={31} p={p}>Template</Label>
-        <Label x={16} y={76} p={p} size={33} weight={650}>for each</Label>
-        <Label x={16} y={112} p={p} size={23}>collection: ?</Label>
+        <Label x={16} y={31} p={p}>Docs path</Label>
+        <Label x={16} y={76} p={p} size={23}>testhelpers/</Label>
+        <Label x={16} y={112} p={p} size={23} weight={650}>jest-cleanup</Label>
       </Paper>
       <path d="M224 153h20m-7-7 7 7-7 7" stroke={p.ink} strokeWidth="2" fill="none" />
       <g transform={`translate(${(1 - preview) * 16 - previewEntry * 14} ${(1 - preview) * 7 - previewEntry * 20}) rotate(${(1 - preview) * 1.5} 375 145)`}>
         <Paper p={p} x={250} y={86} w={256} h={132}>
-          <Label x={14} y={31} p={p}>Change preview</Label>
-          <Label x={14} y={68} p={p} size={26}>+ loop added</Label>
-          <Label x={14} y={96} p={p} size={24}>~ properties changed</Label>
-          <Label x={14} y={122} p={p} size={23}>collection: ?</Label>
+          <Label x={14} y={31} p={p}>Not exported</Label>
+          <Label x={14} y={68} p={p} size={20}>ERR_PACKAGE_PATH_</Label>
+          <Label x={14} y={96} p={p} size={20}>NOT_EXPORTED</Label>
+          <Label x={14} y={122} p={p} size={23}>Jest setup fails</Label>
         </Paper>
       </g>
     </Window>
-    <Window p={p} x={660} y={142} title="Iterate" scope="AWS CDK" selected={chapter === 1} name="iterate"
-      footer="Hotswap is a development workflow.">
+    <Window p={p} x={660} y={142} title="Correction" scope="AWS CDK" selected={chapter === 1} name="iterate"
+      footer="Use the helper the package exports.">
       <rect x="24" y="92" width="186" height="122" rx="4" fill={p.material} stroke={p.ink} />
-      <Label x={40} y={137} p={p} size={30} weight={650}>QuickSight</Label>
-      <Label x={40} y={175} p={p} size={23}>Resource types</Label>
+      <Label x={40} y={137} p={p} size={23} weight={650}>jest-cleanup</Label>
+      <Label x={40} y={175} p={p} size={23}>Old path</Label>
       <path d="M216 153h29m-7-7 7 7-7 7" stroke={p.ink} strokeWidth="2" fill="none" />
       <g transform={`translate(${(1 - iterate) * 12 + iterateEntry * 10} ${(1 - iterate) * -8 - iterateEntry * 16})`}>
         <rect x="254" y="92" width="252" height="122" rx="4" fill={p.paper} stroke={p.ink} strokeWidth="2" />
-        <Label x={273} y={136} p={p} size={28} weight={650}>Cloud Control</Label>
-        <Label x={273} y={174} p={p}>Shared handler</Label>
+        <Label x={273} y={136} p={p} size={25} weight={650}>jest-autoclean</Label>
+        <Label x={273} y={174} p={p} size={24}>Exported helper</Label>
       </g>
     </Window>
-    <Window p={p} x={90} y={436} title="Learn" scope="AWS CDK" selected={chapter === 2} name="learn"
-      footer="Compare the path, not just the prose.">
+    <Window p={p} x={90} y={436} title="Check" scope="AWS CDK" selected={chapter === 2} name="learn"
+      footer="Check documented paths against exports.">
       <g transform={`translate(${(1 - learn) * -8 - learnEntry * 12} ${(1 - learn) * -6 - learnEntry * 12})`}>
         <Paper p={p} x={24} y={87} w={218} h={131}>
-          <Label x={16} y={32} p={p}>Example path</Label>
+          <Label x={16} y={32} p={p}>Docs example</Label>
           <Label x={16} y={77} p={p} size={23}>testhelpers/</Label>
           <Label x={16} y={111} p={p} size={23}>jest-autoclean</Label>
         </Paper>
@@ -115,23 +115,23 @@ export function CloudRuntimeWorld({ p, frame }: CapabilityWorldProps) {
       <Label x={262 - learnEntry * 12} y={165 - learnEntry * 12} p={p} size={37} anchor="middle">=</Label>
       <g transform={`translate(${(1 - learn) * 8 - learnEntry * 12} ${(1 - learn) * 6 - learnEntry * 12})`}>
         <Paper p={p} x={282} y={87} w={224} h={131}>
-          <Label x={16} y={32} p={p}>Actual export</Label>
+          <Label x={16} y={32} p={p} size={24}>Package exports</Label>
           <Label x={16} y={77} p={p} size={23}>testhelpers/</Label>
           <Label x={16} y={111} p={p} size={23}>jest-autoclean</Label>
         </Paper>
       </g>
     </Window>
-    <Window p={p} x={660} y={436} title="Execute" scope="jsii" selected={chapter === 3} name="execute"
-      footer="Behavior and diagnostic names stay.">
+    <Window p={p} x={660} y={436} title="Related work" scope="jsii" selected={chapter === 3} name="execute"
+      footer="Separate changes with their own reviews.">
       <rect x="24" y="87" width="482" height="131" rx="4" fill="none" stroke={p.ink} strokeWidth="3" />
-      <Label x={40} y={120} p={p} size={26} weight={650}>The external contract</Label>
+      <Label x={40} y={120} p={p} size={26} weight={650}>Related runtime changes</Label>
       {["Promises", "Types", "Members", "Bundle"].map((name, i) => <g key={name}
         transform={`translate(${37 + i * 114 + executeEntry * 10} ${150 + (1 - execute) * (i % 2 ? 9 : -9) - executeEntry * 16}) scale(${.97 + execute * .03})`}>
         <rect width="106" height="46" rx="3" fill={p.material} stroke={p.ink} />
         <Label x={53} y={31} p={p} size={22} anchor="middle">{name}</Label>
       </g>)}
     </Window>
-    <Label x={640} y={757} p={p} size={27} anchor="middle">Four responsibilities, not a required sequence.</Label>
+    <Label x={640} y={757} p={p} size={27} anchor="middle">One checked import, with related runtime work.</Label>
   </g>;
 }
 
@@ -157,7 +157,7 @@ export function MCPWorld({ p, frame }: CapabilityWorldProps) {
     </Window>
     <Window p={p} x={660} y={132} title="Images" selected={chapter === 1} name="images"
       footer="Inspect first. Extract by choice.">
-      <Label x={36} y={110} p={p} size={21} weight={650}>Inspect without writing</Label>
+      <Label x={36} y={110} p={p} size={21} weight={650}>Inspect before export</Label>
       <rect x="36" y="125" width="193" height="89" rx="3" fill="none" stroke={p.ink} />
       <Picture p={p} x={49} y={139} w={76} h={59} />
       <Picture p={p} x={138} y={139} w={76} h={59} />

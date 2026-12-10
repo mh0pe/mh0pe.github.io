@@ -133,6 +133,52 @@ function yamlString(value) {
   return JSON.stringify(value);
 }
 
+// Normalize layout whitespace only outside fenced examples. The spaces and
+// empty lines inside code and recorded output are part of the evidence.
+export function cleanMarkdownProse(markdown) {
+  const lines = markdown.split("\n");
+  const protectedBlocks = [];
+  const prose = [];
+  let marker = "\u0000ARTICLE_FENCE_";
+  while (markdown.includes(marker)) marker += "_";
+  let fenced = null;
+  let fence = null;
+  const protectFence = () => {
+    prose.push(`${marker}${protectedBlocks.length}\u0000`);
+    protectedBlocks.push(fenced.join("\n"));
+    fenced = null;
+    fence = null;
+  };
+  for (const line of lines) {
+    if (fenced) {
+      fenced.push(line);
+      const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+      if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) {
+        protectFence();
+      }
+      continue;
+    }
+    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (opening && (opening[1][0] !== "`" || !opening[2].includes("`"))) {
+      fence = opening[1];
+      fenced = [line];
+    } else {
+      prose.push(line);
+    }
+  }
+  if (fenced) protectFence();
+  let cleaned = prose.join("\n")
+    .replace(/(\*\*[^*\n]+\*\*)(?=[\p{L}\p{N}[])/gu, "$1 ")
+    .replace(/(\S)[ \t]{2,}(?=\S)/g, "$1 ")
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  protectedBlocks.forEach((block, index) => {
+    cleaned = cleaned.replace(`${marker}${index}\u0000`, () => block);
+  });
+  return cleaned;
+}
+
 /** One page as Markdown with front matter that names its canonical HTML page. */
 export function htmlToMarkdown(html, { origin, author }) {
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
@@ -152,14 +198,8 @@ export function htmlToMarkdown(html, { origin, author }) {
   const spaced = main.replace(
     /(<\/(?:a|b|em|i|small|span|strong|time)>)(?=<(?:a|b|em|i|small|span|strong|time)\b)/gi,
     "$1 ",
-  ).replace(/<\/small>(?=[^<\s])/gi, "</small> — ");
-  const body = createConverter(origin)
-    .turndown(spaced)
-    .replace(/(\*\*[^*\n]+\*\*)(?=[\p{L}\p{N}[])/gu, "$1 ")
-    .replace(/(\S)[ \t]{2,}(?=\S)/g, "$1 ")
-    .replace(/[ \t]+$/gm, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  ).replace(/<\/small>(?=[^<\s])/gi, "</small>: ");
+  const body = cleanMarkdownProse(createConverter(origin).turndown(spaced));
 
   const frontMatter = [
     "---",

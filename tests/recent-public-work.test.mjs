@@ -171,6 +171,7 @@ test("result and delivery refinements keep their operational and measurement bou
   assert.match(environment.maturity, /explicit artifact\/cache publication inventory/);
   assert.match(environment.maturity, /not every possible upload path/);
   const meaning = developmentPhilosophy.find(item => item.id === "meaning");
-  assert.match(meaning.body, /tests fail for the defect they claim to catch/);
+  assert.match(meaning.body, /which rule failed and why/);
+  assert.match(meaning.body, /any nonzero exit can pass because of an unrelated error/);
   assert.doesNotMatch(JSON.stringify(story) + JSON.stringify(developmentPhilosophy), /\u2014/);
 });

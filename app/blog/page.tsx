@@ -10,7 +10,7 @@ import { routeMetadata } from "../data/route-metadata";
 import { socialImageData } from "../data/social";
 import { ashEngineeringNotes } from "../data/recent-public-notes";
 
-export const metadata = routeMetadata("/blog/", "AI and software engineering essays", "Illustrated essays by Madison Hope Steiner on security, AI workflows, developer tools, infrastructure, and browser engineering.");
+export const metadata = routeMetadata("/blog/", "AI and software engineering essays", "Engineering essays by Madison Hope Steiner with code, worked examples, recorded results, and source links across security, AI, infrastructure, and browsers.");
 
 export default function BlogPage() {
   const featured = articleBySlug("zero-findings") ?? blogArticles[0];
@@ -46,9 +46,9 @@ export default function BlogPage() {
             <a className="journal-back" href="/">← The portfolio</a>
             <p className="journal-eyebrow">Writing</p>
             <h1>Notes from the work.</h1>
-            <p className="journal-opening__lead">Illustrated essays on the decisions behind the systems I build.</p>
+            <p className="journal-opening__lead">The decisions behind the systems I build, explained through code, worked examples, and results.</p>
             <a className="hope-text-link" href="#essay-filters">Browse by topic</a>
-            <p className="journal-question">Trying to decide what to trust? Start with the featured essay. Looking for how teams hand off work? <a href="/blog/?topic=ai-workflows#topic-ai-workflows">Browse AI workflows</a>.</p>
+            <p className="journal-question">Start with what a clean security report can hide. For a configuration walkthrough, <a href="/blog/one-definition-many-agent-tools/">follow one MCP definition into Claude and OpenCode</a>. Or <a href="/blog/?topic=ai-workflows#topic-ai-workflows">browse AI workflows</a>.</p>
           </div>
           <div className="journal-feature" data-topic={featured.topic} style={artStyle(featuredArt)}>
             <p className="journal-eyebrow">Start here <span aria-hidden="true">/</span> Security</p>
@@ -138,8 +138,8 @@ export default function BlogPage() {
           </ul>
         </section>
         <section className="shell journal-explanation" aria-labelledby="journal-explanation-section-title">
-          <h2 id="journal-explanation-section-title">Read the idea. Follow it into the work.</h2>
-          <p>The illustrations explain a design choice. Each essay links to the code, review, or documentation where that choice takes shape.</p>
+          <h2 id="journal-explanation-section-title">Inspect the example and its limits.</h2>
+          <p>Code excerpts link to their source. Recorded results state what was measured. Illustrations explain a mechanism without claiming to be a benchmark or a production capture.</p>
           <EditorialBeat direction={sharedArt} beat={sharedArt.beats[0]} id="journal-explanation" />
         </section>
       </div>

@@ -58,7 +58,8 @@ test("Experience and its career alias separate organizational scope, personal ac
     const action = employer.nextElementSibling;
     assert.equal(action.tagName, "P");
     assert.equal(action.querySelector("a"), null, "punctuation and the entire personal action must stay in one paragraph");
-    assert.match(action.text, /In Automated Security Helper, I helped keep findings tied to their projects.*one report\.$/);
+    assert.match(action.text, /In Automated Security Helper, I kept each project’s identity with its results.*one report\./);
+    assert.match(action.text, /planning, execution, and reporting changes/);
     const caseLink = action.nextElementSibling.querySelector(`a[href="${ash}"]`);
     assert.equal(caseLink.text.trim(), "Read the Automated Security Helper case study");
     assert.ok(hero.querySelector('img[alt="Portrait of Madison Hope Steiner"]'));

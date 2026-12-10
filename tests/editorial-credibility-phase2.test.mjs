@@ -113,37 +113,43 @@ test("anonymous scope contract rejects synthetic identities and unsupported clai
   mutate((contexts, career) => { career[0].scope_basis = "independently-verified-impact"; });
 });
 
-test("new motion chapters split existing article content without discarding prior section IDs", () => {
+test("MCP and cloud chapters retain stable section IDs and directly supported operation boundaries", () => {
   const mcp = articleBySlug("aws-labs-mcp");
   const cloud = articleBySlug("cloud-runtime");
   assert.deepEqual(mcp.sections.map(section => section.id), ["documents", "images", "transport", "sessions"]);
   assert.deepEqual(cloud.sections.map(section => section.id), ["preview", "iterate", "examples", "runtime"]);
-  assert.deepEqual(mcp.sections[0].sources, ["mcp-documents"]);
-  assert.deepEqual(mcp.sections[1].sources, ["mcp-assets"]);
-  assert.match(mcp.sections[1].paragraphs[0], /separating inspection from extraction/);
-  assert.equal(mcp.sections[1].detail.title, "Inspect before extracting.");
-  assert.deepEqual(cloud.sections[0].sources, ["cdk-diff"]);
-  assert.deepEqual(cloud.sections[1].sources, ["cdk-hotswap"]);
-  assert.match(cloud.sections[0].paragraphs[0], /Fn::ForEach/);
-  assert.match(cloud.sections[1].paragraphs[0], /Hotswap remains a development workflow/);
+  assert.deepEqual(mcp.sections[0].sources, ["mcp-documents", "mcp-assets-readme", "mcp-assets-server"]);
+  assert.deepEqual(mcp.sections[1].sources, ["mcp-assets-server", "mcp-assets-readme", "mcp-assets-tests"]);
+  assert.match(mcp.sections[0].paragraphs.join(" "), /Rendering uses LibreOffice/);
+  assert.match(mcp.sections[1].paragraphs[0], /inventory of assets.*output directory.*asset_indices/);
+  assert.match(mcp.sections[1].paragraphs.join(" "), /existence of every reported output file/);
+  assert.deepEqual(cloud.sections[0].sources, ["cdk-examples"]);
+  assert.deepEqual(cloud.sections[1].sources, ["cdk-examples", "cdk-corrected-doc"]);
+  const invalidExample = cloud.sections[0].blocks.find(block => block.id === "cdk-invalid-example");
+  assert.equal(invalidExample.provenance, "source-excerpt");
+  assert.match(invalidExample.code, /setupFilesAfterEnv: \['aws-cdk-lib\/testhelpers\/jest-cleanup'\]/);
+  assert.match(cloud.sections[1].paragraphs.join(" "), /jest-autoclean/);
   for (const article of blogArticles) {
     const sources = new Set(article.sources.map(source => source.id));
-    for (const section of article.sections) for (const id of section.sources ?? []) assert.ok(sources.has(id), article.slug + ": " + id);
+    for (const section of article.sections) {
+      for (const id of section.sources ?? []) assert.ok(sources.has(id), article.slug + ": " + id);
+      for (const block of section.blocks ?? []) for (const id of block.sourceIds ?? []) assert.ok(sources.has(id), article.slug + ": " + block.id + ": " + id);
+    }
     assert.equal(new Set(article.sections.map(section => section.id)).size, article.sections.length);
   }
 });
 
 test("every article takeaway names the decision or boundary discussed", () => {
   const anchors = {
-    "workspace-security": /each finding tied to the project and configuration/,
-    "one-definition-many-agent-tools": /validate each generated integration/,
-    "reproducible-security-checks": /Pin the scanner tools/,
-    "security-feedback-where-you-work": /incomplete, cancelled, or missing report/,
-    "handoffs-that-carry-the-work": /Review proposed lessons/,
-    "integrity-bound-yarn-pnp-for-bazel": /declared dependencies and locations/,
-    "typed-svg-dom": /geometry, text metrics, and browser access/,
-    "aws-labs-mcp": /clear input and lifecycle controls/,
-    "cloud-runtime": /check examples against the package/,
+    "workspace-security": /preserve project identity.*displayed policy reaches execution/,
+    "one-definition-many-agent-tools": /each adapter.*omitted.*drift.*schema.*native validation.*runtime behavior/,
+    "reproducible-security-checks": /scanner participation before findings.*toolchain.*database inputs/,
+    "security-feedback-where-you-work": /known finding.*clean control.*distinct status.*coverage/,
+    "handoffs-that-carry-the-work": /which state wins.*synchronization preserves.*proposed lessons.*approved operating rules/,
+    "integrity-bound-yarn-pnp-for-bazel": /graph, resolver, and exact files.*revision and execution mode/,
+    "typed-svg-dom": /typed property.*live document state.*APIs/,
+    "aws-labs-mcp": /rendering and asset extraction.*inspect.*files/,
+    "cloud-runtime": /copyable package path.*wrong example.*empty search/,
     "zero-findings": /what ran.*what it knew.*decision/i,
     "where-the-proof-stops": /which path it takes, which behaviors the theorem compares, and what the count leaves out/i,
     "slowest-shard": /every test still runs exactly once/i,

@@ -77,7 +77,7 @@ test("edited scene stills show the changed variable or boundary without running 
     "handoffs-that-carry-the-work": "Older inputs still exist",
     "integrity-bound-yarn-pnp-for-bazel": "Same bytes, different mode",
     "typed-svg-dom": "Live radius: 12 to 24",
-    "aws-labs-mcp": "Inspect without writing",
+    "aws-labs-mcp": "Inspect before export",
     "cloud-runtime": "jest-autoclean",
   };
   for (const [slug, label] of Object.entries(expected)) {

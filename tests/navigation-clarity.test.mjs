@@ -107,7 +107,9 @@ test("home projects expose story and code after the contribution, outside disclo
   const visible = project.slice(0, project.indexOf('<details className="landing-details"'));
   assert.match(visible, /Read the project story/);
   assert.match(visible, /<SourceLink sourceId=\{caseReaderRecords\[project\.id\]\.sourceId\}>\{caseReaderRecords\[project\.id\]\.label\}/);
-  assert.match(home, /configurations for 15 AI coding tools/);
+  assert.match(home, /original ASH integration change targeted fifteen coding tools/);
+  assert.match(home, /article follows one input through two outputs and their different checks/);
+  assert.match(home, /href="\/blog\/one-definition-many-agent-tools\/">Follow the configuration example/);
   assert.match(home, /native Windows builds in Nix/);
 });
 

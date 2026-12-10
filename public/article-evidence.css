@@ -1,0 +1,59 @@
+.hope-brand .article-evidence {
+  inline-size: min(calc(100% - 2rem), 64rem);
+  min-inline-size: 0;
+  margin: 2rem auto 3rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--hope-hairline);
+  color: var(--hope-carbon);
+  background: var(--hope-porcelain);
+  font: 400 .96rem/1.6 var(--hope-sans);
+  scroll-margin-top: 7rem;
+}
+
+.hope-brand .article-evidence__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.article-evidence__heading strong { font-weight: 600; }
+.article-evidence__provenance { color: var(--hope-ink-muted); font-size: .82rem; }
+
+.hope-brand .article-evidence pre {
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--hope-hairline);
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--hope-carbon) 4%, var(--hope-porcelain));
+  color: inherit;
+  font: 400 .88rem/1.65 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  text-align: start;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+  user-select: text;
+}
+
+.article-evidence code { font: inherit; color: inherit; white-space: inherit; }
+.article-evidence__scroll { max-inline-size: 100%; overflow-x: auto; }
+.article-evidence :is(pre, .article-evidence__scroll):focus-visible { outline: 2px solid var(--hope-blue); outline-offset: 4px; }
+.article-evidence table { inline-size: 100%; border-collapse: collapse; text-align: start; }
+.article-evidence :is(th, td) { min-inline-size: 8rem; padding: .7rem .8rem; border-bottom: 1px solid var(--hope-hairline); vertical-align: top; overflow-wrap: anywhere; }
+.article-evidence thead th { background: color-mix(in srgb, var(--hope-carbon) 5%, var(--hope-porcelain)); font-weight: 600; }
+.article-evidence tbody th { font-weight: 550; }
+.hope-brand .article-evidence__caption { margin: 1rem 0 0; max-inline-size: 72ch; font: inherit; color: var(--hope-ink-muted); }
+.hope-brand .article-evidence__sources { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding-inline-start: 1.15rem; margin: .6rem 0 0; font-size: .88rem; }
+.article-evidence__sources a { text-decoration: underline; text-underline-offset: .15em; }
+
+@media (max-width: 600px) {
+  .hope-brand .article-evidence { padding: .9rem; font-size: .9rem; }
+  .hope-brand .article-evidence pre { padding: .8rem; font-size: .875rem; }
+}

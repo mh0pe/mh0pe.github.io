@@ -13,7 +13,7 @@ export const sharedStylesheets = [
 export const supplementalStylesheets = [
   "living-systems.css", "living-architecture.css", "landing-story.css",
   "editorial-art.css", "journal.css", "living-feature.css",
-  "article-mobile-labels.css", "edition-paper.css", "editorial-motion.css", "credentials.css",
+  "article-mobile-labels.css", "article-evidence.css", "edition-paper.css", "editorial-motion.css", "credentials.css",
 ];
 
 // Compact formatting, not CSS meaning: retain selectors, declaration values,

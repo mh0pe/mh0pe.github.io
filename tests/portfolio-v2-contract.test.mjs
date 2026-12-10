@@ -188,7 +188,8 @@ test("keeps the flagship and agent-system claims inside their exact evidence", (
     assert.ok(workspaceClaim.sourceIds.includes(sourceId), sourceId);
   }
 
-  assert.match(JSON.stringify(flagship), /nine participating end to end/i);
+  assert.match(JSON.stringify(flagship), /recorded Linux run had nine of ten scanners participate/i);
+  assert.match(JSON.stringify(flagship), /that run does not establish all four platforms/i);
   assert.match(agentSystems.responsibility, /^I implemented session setup in CARL and native-plugin support in PAUL/i);
   assert.match(agentSystems.responsibility, /in my public forks/i);
   assert.match(agentSystems.responsibility, /My aim.*understand why a decision was made/i);

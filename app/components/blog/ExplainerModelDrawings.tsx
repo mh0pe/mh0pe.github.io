@@ -146,40 +146,38 @@ function SelectedImage() {
   </>;
 }
 
-function LoopPreview() {
+function DocumentedImport() {
   return <>
     <g className="explainer-hero__before">
-      <Word x={36} y={52}>Template</Word>
+      <Word x={36} y={52}>Docs example</Word>
       <path d="m36 89 234-15 36 19v324l-36-18-234 15z" fill={paper} stroke={ink} strokeWidth="2.5"/>
       <path d="m270 74 36 19v324l-36-18z" fill={stock} stroke={ink} strokeWidth="1.5"/>
       <path d="m62 92 0 318" fill="none" stroke={ink} strokeDasharray="4 6" strokeWidth="1.5"/>
       {[111, 150, 189, 228, 267, 306, 345, 384].map(y =>
         <circle key={y} cx="49" cy={y} r="4.1" fill={stock} stroke={ink} strokeWidth="1.2"/>)}
-      <Word x={80} y={142} size={29} weight={650}>Fn::ForEach</Word>
-      <path d="M181 255h-37a36 36 0 0 1 0-72h37a36 36 0 0 1 33 50"
-        fill="none" stroke={ink} strokeWidth="7"/>
-      <path d="m199 222 13 18 18-14" stroke={ink} strokeWidth="6" fill="none"/>
-      <Word x={81} y={313} size={26}>Collection</Word>
-      <Word x={80} y={376} size={57} weight={620}>?</Word>
+      <Word x={80} y={142} size={24}>testhelpers/</Word>
+      <Word x={80} y={212} size={25} weight={650}>jest-cleanup</Word>
+      <Word x={81} y={313} size={25}>Not exported</Word>
+      <Word x={80} y={376} size={57} weight={620}>×</Word>
     </g>
     <g className="explainer-hero__after">
       <path d="m306 93 235-16 23 12v323l-23-12-235 17z" fill={paper} stroke={ink} strokeWidth="2.5"/>
       <path d="m541 77 23 12v323l-23-12z" fill={stock} stroke={ink} strokeWidth="1.5"/>
-      <Word x={314} y={52}>Change preview</Word>
-      <path d="m320 160 207-14v82l-207 14z" fill={tintedPaper} stroke={ink} strokeWidth="1.5" />
-      <g data-explainer-actor="loop-in-diff">
-        <path d="M336 200h24m-12-12v24" fill="none" stroke={ink} strokeWidth="4"/>
+      <Word x={314} y={52} size={26}>Package export</Word>
+      <Word x={332} y={142} size={24}>testhelpers/</Word>
+      <g data-explainer-actor="corrected-import">
+        <path d="m320 160 207-14v82l-207 14z" fill="none" stroke={ink} strokeWidth="1.5" />
       </g>
-      <Word x={369} y={204} size={25} weight={680}>Loop added</Word>
-      <Word x={332} y={313} size={26}>Item count</Word>
-      <Word x={331} y={376} size={57} weight={620}>?</Word>
+      <Word x={332} y={204} size={24} weight={680}>jest-autoclean</Word>
+      <Word x={332} y={313} size={25}>Exported</Word>
+      <Word x={331} y={376} size={57} weight={620}>✓</Word>
     </g>
     <g className="explainer-hero__change">
       <path d="M83 157h110c31 0 42 12 54 25 13 14 29 18 61 18h10"
         fill="none" stroke={ink} strokeWidth="2.5" pathLength={1} data-explainer-trace=""/>
       <path d="M110 356h208" fill="none" stroke={ink} strokeWidth="1.8" strokeDasharray="4 7"/>
       <path d="M99 429v12h249v-12" fill="none" stroke={ink} strokeWidth="1.6"/>
-      <Word x={224} y={477} size={25} align="middle">Still unknown</Word>
+      <Word x={224} y={477} size={25} align="middle">Match the export</Word>
     </g>
   </>;
 }
@@ -189,7 +187,7 @@ export function ExplainerModelDrawing({ story }: { story: MotionStory }) {
     case "integrity-bound-yarn-pnp-for-bazel": return <FileMode />;
     case "typed-svg-dom": return <LiveRadius />;
     case "aws-labs-mcp": return <SelectedImage />;
-    case "cloud-runtime": return <LoopPreview />;
+    case "cloud-runtime": return <DocumentedImport />;
     default: return null;
   }
 }

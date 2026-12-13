@@ -9,7 +9,7 @@ export const zeroFindings = {
   project: "Automated Security Helper",
   overview: "A finding count says what a scan reported. Coverage and freshness tell me how far I can trust it.",
   intro: [
-    "Would you make the same release decision for two changes if both security reports said zero findings? I would want to know what ran before I answered. In the first scan, every planned check ran with current information. In the second, an infrastructure check never ran. The zero belongs to the checks that did. It tells me nothing about the missing one.",
+    "Two changes can both come back with zero findings and still deserve different release decisions. I would want to know what ran before I answered. In the first scan, every planned check ran with current information. In the second, an infrastructure check never ran. The zero belongs to the checks that did. It tells me nothing about the missing one.",
     "The two illustrative scan records in this article keep the count at zero while changing the evidence behind it. That distinction shaped two changes I made in Automated Security Helper, or ASH: make gaps in the run visible, and tell the operator when a supported scanner's data is past its useful age. The records explain the decision; the later source excerpts show how ASH preserves the facts.",
   ],
   diagram: {
@@ -119,7 +119,7 @@ assert [(d["name"], d["stale"], d["enforced"], d["policy"]) for d in flat] == [
       sources: ["ash-380", "ash-coverage", "ash-freshness", "ash-report-fields", "ash-flat-reporter", "ash-freshness-tests"],
     },
   ],
-  takeaway: "Before I let a result move the work forward, I ask what ran, what it knew, and whether that is enough for this decision. If the report cannot answer those questions, what are we asking a zero to prove?",
+  takeaway: "Before I let a result move the work forward, I ask what ran, what it knew, and whether that is enough for this decision. All that to say, a zero only proves something when the report can answer those questions.",
   implementationNotes: [
     "The coverage change uses the scanner statuses and target counts it receives. It does not prove completeness beyond the planned and reported checks.",
     "Freshness checks cover supported inputs. An explicit warn policy can preserve a warning without making age alone fail the run.",

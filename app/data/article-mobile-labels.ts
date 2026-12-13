@@ -146,7 +146,7 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
       ],
     },
     {
-      orientation: "The fold brings two linked cards into view above the strands. A decision travels with its reason, not the whole conversation.",
+      orientation: "The fold brings two linked cards into view above the strands. A decision travels with its reason and leaves the rest of the conversation behind.",
       parts: [
         { label: "Decision", location: "Upper-left card", meaning: "The selected decision worth carrying forward." },
         { label: "Its reason", location: "Upper-right card", meaning: "Why that decision was made." },

@@ -870,7 +870,7 @@ def mcp_mcpServers(m: Manifest, base_dir: Path) -> dict:
             id: "trust",
             title: "Test the bridge through the installed artifact.",
             paragraphs: [
-                "The extension refuses to scan an untrusted workspace because ASH can load project configuration that imports Python plugin modules. The permission boundary is the code that will execute, not just the editor settings a repository can supply. Output paths are likewise constrained to the workspace because the scan clears directories beneath its output location.",
+                "The extension refuses to scan an untrusted workspace because ASH can load project configuration that imports Python plugin modules. The permission boundary is the code that will execute, which is more than the editor settings a repository can supply. Output paths are likewise constrained to the workspace because the scan clears directories beneath its output location.",
                 "The source's integration suite drives the registered command in a real extension host. Its default CLI replays captured reports; an explicitly configured real-ASH mode performs genuine scans. A separate VSIX path installs and exercises the packaged extension. Those are different levels of evidence. When checking an editor integration, follow one known finding all the way into a diagnostic, follow an empty control, and inspect the failure status before calling the experience complete."
             ],
             sources: [

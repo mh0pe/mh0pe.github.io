@@ -126,7 +126,7 @@ def chainA (x : UInt64) : UInt64 := chainB x * 2
       },
     },
   ],
-  takeaway: "Before I repeat a claim about a verified compiler, I want to know which path it takes, which behaviors the theorem compares, and what the count leaves out. If I can't trace those answers back to the work, what exactly am I asking someone else to trust?",
+  takeaway: "Before I repeat a claim about a verified compiler, I want to know which path it takes, which behaviors the theorem compares, and what the count leaves out. If I can't trace those answers back to the work, I have nothing concrete to ask someone else to trust.",
   implementationNotes: [
     "The local-call coverage rule checks the reachable transitive set of declarations, including the call arguments and the naming conditions required by the proof.",
     "The theorem preserves a successful result and the modeled heap, under its stated conditions. It is not a termination guarantee, a proof of failure behavior, or a theorem about an executable.",

@@ -26,7 +26,7 @@ export const slowestShard = {
     {
       id: "counting", title: "Equal files are not equal work.",
       paragraphs: [
-        "I drew the workers as lanes and the tests as blocks. If two long blocks land on the same lane, the empty space in the other lanes does not help. They cannot go back in time and pick up the work. If the test job is a gate, its finish time depends on the heaviest lane, not the mean.",
+        "I drew the workers as lanes and the tests as blocks. If two long blocks land on the same lane, the empty space in the other lanes does not help. They cannot go back in time and pick up the work. If the test job is a gate, the heaviest lane sets its finish time, and the mean tells you little.",
         "That changed the question I asked of the planner. It didn't need to predict the next run down to the second. It had to make a better decision about where the expensive work went with the information we already had.",
       ],
       sources: ["ash-balanced-tests"],
@@ -74,11 +74,11 @@ export const slowestShard = {
       paragraphs: [
         "There is a straightforward way to get a faster suite that nobody wants: accidentally stop running part of it. I compared the original collection with the union collected by the new shards. The review records 7,832 integration tests and 61,601 unit tests in that check, with no dropped or duplicated tests. Matching counts alone would be too weak: one omitted test and one duplicate could cancel out. The regression fixture compares the sorted test identities, retaining duplicates, with the exact expected list.",
         "I would keep the assignment and its proof apart. Show that balancing reduces the modeled peak. Separately show that every test still has exactly one home. If one check fails, you can tell whether you lost the time savings or the meaning of the gate.",
-        "If you have already added workers and the suite still feels slow, what does the last worker know about your tests that the scheduler doesn't?",
+        "If you have already added workers and the suite still feels slow, the last worker to finish knows something about your tests that the scheduler doesn't.",
       ],
       blocks: [
         {
-          id: "membership-assertion", kind: "code", language: "python", title: "Compare identities, not only totals",
+          id: "membership-assertion", kind: "code", language: "python", title: "Compare identities as well as totals",
           provenance: "source-excerpt", sourceIds: ["ash-shard-tests"], afterParagraph: 0,
           code: `per_shard = {i: self._collected(tmp_path, i) for i in range(1, self.COUNT + 1)}
 everything = sorted(t for tests in per_shard.values() for t in tests)

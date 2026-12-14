@@ -19,7 +19,7 @@ interface CopyPlan {
   readonly releaseDay: `2026-12-${string}`;
 }
 
-// Hashnode carries every essay at the same slug. HackerNoon has all thirteen in
+// Hashnode carries every syndicated essay at the same slug. HackerNoon has these thirteen in
 // editorial review; add each URL here once HackerNoon publishes it.
 const copyPlans = {
   "where-the-proof-stops": { dev: "turbolean-compiler-proof-coverage-450b", dailyDev: "pq13t2hfe", releaseDay: "2026-12-03" },
@@ -38,6 +38,9 @@ const copyPlans = {
 } as const satisfies Record<string, CopyPlan>;
 
 export type SyndicatedSlug = keyof typeof copyPlans;
+
+/** Essays published on the site first, with no copies elsewhere yet. They show no "Also on" row. */
+export const unsyndicatedSlugs = ["ash-github-actions", "nix-on-windows"] as const;
 
 export const syndicatedSlugs = Object.keys(copyPlans) as SyndicatedSlug[];
 

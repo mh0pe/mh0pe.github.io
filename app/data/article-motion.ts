@@ -4,6 +4,7 @@ export const motionStorySlugs = [
   "security-feedback-where-you-work", "handoffs-that-carry-the-work",
   "integrity-bound-yarn-pnp-for-bazel", "typed-svg-dom", "aws-labs-mcp", "cloud-runtime", "zero-findings",
   "slowest-shard", "support-is-a-matrix", "where-the-proof-stops",
+  "ash-github-actions", "nix-on-windows",
 ] as const;
 export type MotionStory = typeof motionStorySlugs[number];
 export type StoryMoment = "opening" | "middle" | "later" | "ending";
@@ -156,6 +157,22 @@ export const motionStories: Record<MotionStory, {
       { ...beat("opening", "versions", ["esp-bindings-matrix"]), reverseFloor: 0, title: "SDK version is one column.", caption: "The SDK version describes the headers available to the build, not every capability of its target.", description: "The first column separates older and newer versions. Two targets in the newer version can still differ." },
       { ...beat("middle", "targets", ["esp-bindings-matrix"]), reverseFloor: 300, title: "The component and the chip both matter.", caption: "The camera component can be on even when the chip doesn't have the CSI peripheral.", description: "The middle columns show the camera component turned on and the CSI capability present on only one illustrated target." },
       { ...beat("ending", "proof", ["esp-bindings-matrix"]), reverseFloor: 650, title: "Say which builds the check covers.", caption: "A dashed cell marks a combination the example does not check for CSI.", description: "One cell has an included build check. The other rows are marked no CSI check, not failed." },
+    ],
+  },
+  "ash-github-actions": {
+    name: "Two jobs and a gate", ...pressRun("ash-github-actions"),
+    chapters: [
+      { ...beat("opening", "workflow", ["ash-ci-guide", "ash-actions-howto"]), reverseFloor: 0, title: "Scanners stay read-only.", caption: "The job that runs the scanners holds read access. A separate job holds the write permissions.", description: "Three job cards sit in a row: Scan with contents read, Report with two write grants, and SARIF upload with security-events. The Scan card is outlined." },
+      { ...beat("middle", "gate", ["ash-ci-guide", "ash-actions-howto"]), reverseFloor: 300, title: "Hold the gate on the command line.", caption: "Findings, missing scanners and stale databases are set where a branch can't edit them.", description: "Three tiles move out of a dashed box labelled .ash.yaml in the branch into a box labelled workflow command line." },
+      { ...beat("ending", "sarif", ["ash-actions-howto", "ash-ci-guide"]), reverseFloor: 650, title: "Upload after a failure.", caption: "The scan job fails on findings. The upload job still runs.", description: "The Scan card reads exit 2: findings. A report tile travels along a dashed line from the Scan card to the SARIF upload card." },
+    ],
+  },
+  "nix-on-windows": {
+    name: "Two routes to a store path", ...pressRun("nix-on-windows"),
+    chapters: [
+      { ...beat("opening", "wsl2", ["nix-download", "nixos-wsl"]), reverseFloor: 0, title: "WSL2 runs Linux Nix.", caption: "The supported route runs Linux Nix inside a Linux VM and builds Linux binaries.", description: "The upper lane reads Windows, WSL2, Linux Nix, Linux binary. The Native lane below it is faint." },
+      { ...beat("middle", "native", ["nix-16347", "nix-windows-demo"]), reverseFloor: 300, title: "A builder starts on Windows.", caption: "On master, nix.exe starts cmd.exe as the builder and registers what it writes.", description: "The Native lane becomes solid: Windows, nix.exe, cmd.exe. A store path tile slides out from the cmd.exe tile into its own place." },
+      { ...beat("ending", "vm", ["nix-windows-demo"]), reverseFloor: 650, title: "Check it in a VM.", caption: "A ValidationOS VM built the demo derivation. Fixed-output derivations, builtin fetches and a sandbox are not there yet.", description: "Both lanes are unchanged. Three dashed tiles appear under the Native lane: fixed-output, builtin fetch, sandbox." },
     ],
   },
 };

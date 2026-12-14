@@ -315,6 +315,44 @@
         }
       ],
       "updated": "2026-12-09"
+    },
+    "ash-github-actions": {
+      "published": "2026-12-14",
+      "work": {
+        "from": "2026-11-12",
+        "to": "2026-11-12"
+      },
+      "basis": [
+        {
+          "source": "ash-380",
+          "date": "2026-11-12"
+        }
+      ]
+    },
+    "nix-on-windows": {
+      "published": "2026-12-14",
+      "work": {
+        "from": "2026-08-26",
+        "to": "2026-12-02"
+      },
+      "basis": [
+        {
+          "source": "nix-16368",
+          "date": "2026-08-26"
+        },
+        {
+          "source": "nix-16347",
+          "date": "2026-08-27"
+        },
+        {
+          "source": "nix-16449",
+          "date": "2026-09-20"
+        },
+        {
+          "source": "nix-windows-demo",
+          "date": "2026-12-02"
+        }
+      ]
     }
   }
 }

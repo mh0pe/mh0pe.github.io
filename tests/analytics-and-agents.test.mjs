@@ -175,5 +175,5 @@ test("llms.txt points agents at the Markdown versions and the full-site file", a
   assert.ok(sources.includes("https://mh0pe.github.io/blog/zero-findings/"));
   assert.ok(sources.includes("https://mh0pe.github.io/"));
   assert.equal(new Set(sources).size, sources.length, "alias routes are not repeated");
-  assert.equal(sources.length, 27);
+  assert.equal(sources.length, 29);
 });

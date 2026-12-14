@@ -17,6 +17,8 @@ const pages = {
   "aws-labs-mcp": "/capabilities/#capability-aws-labs-mcp",
   "cloud-runtime": "/capabilities/#capability-aws-cloud-runtime",
   "support-is-a-matrix": "/work/",
+  "ash-github-actions": "/work/automated-security-helper/",
+  "nix-on-windows": "/work/nix-windows/",
 };
 
 test("an essay offers one relevant project exit and a consistent author byline without JavaScript", async () => {

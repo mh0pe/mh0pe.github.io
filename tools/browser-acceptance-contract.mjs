@@ -17,6 +17,8 @@ const EXPECTED_CHAPTERS_BY_STORY = new Map([
   ["where-the-proof-stops", FOUR_CHAPTERS],
   ["slowest-shard", THREE_CHAPTERS],
   ["support-is-a-matrix", THREE_CHAPTERS],
+  ["ash-github-actions", THREE_CHAPTERS],
+  ["nix-on-windows", THREE_CHAPTERS],
 ]);
 
 function finite(value) {

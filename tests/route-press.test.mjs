@@ -27,9 +27,9 @@ const readPage = async file => htmlParser.parse(await readFile(new URL(file, out
 const geometry = svg => JSON.stringify(svg.querySelectorAll("g[transform], path, rect, circle, ellipse, polygon, polyline, line").map(node =>
   [node.rawTagName, ...["transform", "d", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "x2", "y1", "y2", "points"].map(attr => node.getAttribute(attr))]));
 
-test("the 15 distinct press subjects, both route aliases and 13 essays exhaust the published HTML inventory", async () => {
+test("the 15 distinct press subjects, both route aliases and 15 essays exhaust the published HTML inventory", async () => {
   assert.equal(Object.keys(canonical).length, 15);
-  assert.equal(essays.length, 13);
+  assert.equal(essays.length, 15);
   assert.deepEqual(Object.keys(routePress).sort(), Object.keys(canonical).sort());
   assert.equal(new Set(Object.values(routePress).map(item => item.label)).size, 15);
   assert.equal(new Set(Object.values(routePress).map(item => item.gesture)).size, 15);

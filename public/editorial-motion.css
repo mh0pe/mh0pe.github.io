@@ -14,6 +14,8 @@
 [data-explainer-actor="reassigned-shard"]  { --explainer-from: 175.6px -266px; }
 [data-explainer-actor="fixture-selector"]  { --explainer-from: 0 87px; }
 [data-explainer-actor="modeled-program"]   { --explainer-from: -202px 0; }
+[data-explainer-actor="report-artifact"]   { --explainer-from: -272px -318px; }
+[data-explainer-actor="store-output"]      { --explainer-from: -140px 0; }
 
 @keyframes explainer-carry-part {
   from { translate: var(--explainer-from,0 0); scale: var(--explainer-start-size,1); }

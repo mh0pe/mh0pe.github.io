@@ -11,5 +11,7 @@
   "zero-findings",
   "slowest-shard",
   "support-is-a-matrix",
-  "where-the-proof-stops"
+  "where-the-proof-stops",
+  "ash-github-actions",
+  "nix-on-windows"
 ]

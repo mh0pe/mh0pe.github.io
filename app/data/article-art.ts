@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { motionStories, type MotionStory } from "./article-motion";
 
-export type ArtFamily = "reports" | "editions" | "registration" | "annotations" | "folio" | "verification" | "cutaway" | "apertures" | "revisions" | "receipts" | "shards" | "matrix" | "proof-gate";
+export type ArtFamily = "reports" | "editions" | "registration" | "annotations" | "folio" | "verification" | "cutaway" | "apertures" | "revisions" | "receipts" | "shards" | "matrix" | "proof-gate" | "workflow" | "routes";
 export type ArtMoment = "cover" | "focus" | "resolve";
 
 export interface ArticleArtDirection {
@@ -48,6 +48,8 @@ export const articleArt: Readonly<Record<string, ArticleArtDirection>> = {
   "slowest-shard": direction("slowest-shard", "shards"),
   "support-is-a-matrix": direction("support-is-a-matrix", "matrix"),
   "where-the-proof-stops": direction("where-the-proof-stops", "proof-gate"),
+  "ash-github-actions": direction("ash-github-actions", "workflow"),
+  "nix-on-windows": direction("nix-on-windows", "routes"),
 };
 
 export function artFor(slug: string): ArticleArtDirection {

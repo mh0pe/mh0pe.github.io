@@ -286,6 +286,51 @@ function SurveyMap({ phase, index }: Cut) {
   </>;
 }
 
+// A forme locked in its chase: lines of type, furniture, and one quoin that holds them.
+function LockedForme({ phase, index }: Cut) {
+  const slack = phase==="source" ? 0 : phase==="seam" ? 9-index*3 : 12;
+  return <>
+    <Far><g transform="rotate(-5 360 220)">
+      <path d="M-40 16H760V424H-40Z" fill={ink}/>
+      <path d="M-6 50H726V390H-6Z" fill={stock} stroke={ink} strokeWidth="3"/>
+      {marks(7,n=>rule(`M-6 ${92+n*43}H726`,ink,1))}
+    </g></Far>
+    <Near><g transform="rotate(-5 360 220)">
+      {marks(6,n=><g key={n} transform={`translate(22 ${70+n*52})`}>
+        <path d={`M0 0h${486-(n%3)*58}v36H0Z`} fill={phase!=="cover"&&n===index%6?accent:paper} stroke={ink} strokeWidth="2"/>
+        {rule(`M12 18h${452-(n%3)*58}`,ink,2)}
+      </g>)}
+      <path d={`M${530+slack} 64h58v312h-58Z`} fill={paper} stroke={ink} strokeWidth="2"/>
+      {rule(`M${559+slack} 78v284`,ink,1)}
+      <path d={`M${604+slack} 86l56 0-28 268Z`} fill={accent} stroke={ink} strokeWidth="2"/>
+      <path d="M690 64h22v312h-22Z" fill={stock} stroke={ink} strokeWidth="2"/>
+      {pin(701,92)}{pin(701,348)}
+    </g></Near>
+  </>;
+}
+
+// Two trays of one type case. The upper tray is full; the lower one is still being laid.
+function TypeCase({ phase, index }: Cut) {
+  const laid = phase==="source" ? 11 : phase==="seam" ? 4+index*2 : 6;
+  const tray = (top: number, fill: string) => <>
+    <path d={`M-30 ${top}H750V${top+186}H-30Z`} fill={fill} stroke={ink} strokeWidth="3"/>
+    {marks(11,n=>rule(`M${35+n*65} ${top}v186`,ink,2))}
+    {rule(`M-30 ${top+93}H750`,ink,2)}
+  </>;
+  return <>
+    <Far><g transform="rotate(-6 360 220)">
+      {tray(12,stock)}
+      {marks(24,n=><path d={`M${-12+(n%12)*65} ${34+Math.floor(n/12)*93}h30v50h-30Z`} fill={ink}/>)}
+    </g></Far>
+    <Near><g transform="rotate(-6 360 220)">
+      {tray(232,paper)}
+      {marks(24,n=>n<laid
+        ? <path d={`M${-12+(n%12)*65} ${254+Math.floor(n/12)*93}h30v50h-30Z`} fill={accent} stroke={ink} strokeWidth="2"/>
+        : <path d={`M${-12+(n%12)*65} ${254+Math.floor(n/12)*93}h30v50h-30Z`} fill="none" stroke={ink} strokeWidth="2" strokeDasharray="4 5"/>)}
+    </g></Near>
+  </>;
+}
+
 const motifs: Record<string, (cut: Cut) => ReactNode> = {
   "workspace-security": AddressBook,
   "one-definition-many-agent-tools": MasterEditions,
@@ -300,6 +345,8 @@ const motifs: Record<string, (cut: Cut) => ReactNode> = {
   "slowest-shard": CuttingTable,
   "support-is-a-matrix": RegistrationMasks,
   "where-the-proof-stops": SurveyMap,
+  "ash-github-actions": LockedForme,
+  "nix-on-windows": TypeCase,
 };
 
 // The opening is a whole object; the seam is a chapter-specific detail; the
@@ -314,6 +361,7 @@ const sightLines: Record<string, readonly number[]> = {
   "cloud-runtime":[167,143,190,327], "zero-findings":[168,314,332,355],
   "slowest-shard":[148,203,268], "support-is-a-matrix":[155,174,259],
   "where-the-proof-stops":[213,184,168,248],
+  "ash-github-actions":[140,244,296,218], "nix-on-windows":[105,279,372],
 };
 
 export function EditionMotif({ slug, phase, index = 0 }: { slug: string; phase: Phase; index?: number }) {

@@ -67,4 +67,14 @@ export const explainerHeroes = {
     description: "Under the theorem’s assumptions, a successful source run has a target run with the same value and final modeled heap. That comparison does not reach the native executable.",
     alt: "A bracket binds the modeled LCNF and LNIR runs by their value and final heap. A separate native code chip sits beyond the bracket, outside the proof.",
   },
+  "ash-github-actions": {
+    title: "Two jobs, one handoff",
+    description: "The scan job reads the code and saves its reports as an artifact. A second job, holding the one permission the first cannot, uploads the SARIF file.",
+    alt: "A scan job holding contents read and a reporting job holding two write permissions sit above a SARIF upload job that holds security-events write. A report file moves from the scan job to the upload job. A note says the upload runs when the scan fails and is skipped only when it is cancelled.",
+  },
+  "nix-on-windows": {
+    title: "Two routes to a store path",
+    description: "WSL2 runs Linux Nix inside a Linux VM. On master, a native nix.exe starts a Windows program as the builder and registers what it writes.",
+    alt: "Upper row: Windows, WSL2, Linux Nix, Linux binary. Lower row: Windows, nix.exe, cmd.exe and a store path. Three dashed boxes below read no sandbox, no fixed-output and no builtin fetch. A bracket moves from cmd.exe to the store path.",
+  },
 } satisfies Record<MotionStory, { title: string; description: string; alt: string }>;

@@ -154,6 +154,8 @@ test("every article takeaway names the decision or boundary discussed", () => {
     "where-the-proof-stops": /which path it takes, which behaviors the theorem compares, and what the count leaves out/i,
     "slowest-shard": /every test still runs exactly once/i,
     "support-is-a-matrix": /version, component, and chip boundary/i,
+    "ash-github-actions": /read-only permissions.*commits in place of tags.*gate the branch can't edit.*upload that still runs/i,
+    "nix-on-windows": /WSL2.*native port.*builder is upstream.*gaps are written down/i,
   };
   assert.equal(blogArticles.length, Object.keys(anchors).length);
   for (const article of blogArticles) assert.match(article.takeaway, anchors[article.slug], article.slug);

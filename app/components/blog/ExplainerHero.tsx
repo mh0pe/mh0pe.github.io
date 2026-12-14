@@ -181,7 +181,8 @@ function HeroDrawing({ story }: { story: MotionStory }) {
     case "security-feedback-where-you-work": return <FindingInMargin />;
     case "handoffs-that-carry-the-work": return <HandoffFold />;
     case "integrity-bound-yarn-pnp-for-bazel": case "typed-svg-dom": case "aws-labs-mcp": case "cloud-runtime": return <ExplainerModelDrawing story={story} />;
-    case "zero-findings": case "slowest-shard": case "support-is-a-matrix": case "where-the-proof-stops": return <ExplainerEvidenceDrawing story={story} />;
+    case "zero-findings": case "slowest-shard": case "support-is-a-matrix": case "where-the-proof-stops":
+    case "ash-github-actions": case "nix-on-windows": return <ExplainerEvidenceDrawing story={story} />;
   }
 }
 

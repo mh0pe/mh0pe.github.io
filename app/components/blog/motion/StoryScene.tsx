@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motionStories, type MotionStory } from "@/app/data/article-motion";
-import { CompatibilityWorld, ShardWorld } from "./EngineeringWorlds";
+import { CompatibilityWorld, NixWindowsWorld, ShardWorld, WorkflowWorld } from "./EngineeringWorlds";
 import { foldedSheet } from "@/app/components/blog/motion/miura-geometry";
 import { between, chapterAt, storyState } from "@/app/components/blog/motion/story-timing";
 import { CloudRuntimeWorld, MCPWorld } from "@/app/components/blog/motion/CapabilityScenes";
@@ -269,6 +269,7 @@ const worlds: Record<MotionStory, (props: WorldProps) => ReactNode> = {
   "zero-findings": ScanReceiptWorld,
   "where-the-proof-stops": TurboLeanWorld,
   "slowest-shard": ShardWorld, "support-is-a-matrix": CompatibilityWorld,
+  "ash-github-actions": WorkflowWorld, "nix-on-windows": NixWindowsWorld,
 };
 
 // Pure frame geometry is shared by server-rendered stills, the scroll player,

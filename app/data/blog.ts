@@ -3,6 +3,7 @@ import type { ArticleBlock } from "./article-content";
 import { zeroFindings } from "./zero-findings";
 import { slowestShard, supportMatrix } from "./new-engineering-essays";
 import { turboLeanEssay } from "./turbolean-essay";
+import { ashGithubActions, nixOnWindows } from "./search-essays";
 
 export const blogTopics = [
   { id: "security", label: "Security", description: "Checks people can understand and act on." },
@@ -1988,6 +1989,8 @@ All 803 documentation example specifier(s) resolve to an exported subpath.`,
   slowestShard,
   supportMatrix,
   turboLeanEssay,
+  ashGithubActions,
+  nixOnWindows,
 ];
 
 export const legacyEntryPoints = [

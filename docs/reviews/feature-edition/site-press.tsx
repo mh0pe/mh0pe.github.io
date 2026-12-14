@@ -41,6 +41,8 @@ const scores: Record<Key, Score> = {
   "slowest-shard": [.95,1.46,2.23,10,0,0,"Move a test block","Keep each test once"],
   "support-is-a-matrix": [.83,1.37,2.15,5,-2,-6,"Register the masks","Name the checked build"],
   "where-the-proof-stops": [.91,1.43,2.23,5,-4,2,"Follow the survey line","Stop at the proof boundary"],
+  "ash-github-actions": [.84,1.38,2.14,8,0,0,"Drive the quoin","Lock the forme"],
+  "nix-on-windows": [.86,1.40,2.16,0,6,0,"Lay the lower tray","Leave the empty boxes marked"],
 };
 const keys: Key[] = [...Object.keys(routePress) as RoutePressKey[], ...motionStorySlugs];
 if (keys.length !== 28 || new Set(keys).size !== keys.length) throw Error("Expected 28 distinct page artworks");

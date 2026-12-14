@@ -79,5 +79,17 @@ export const articleReadingNotes = {
     "Documented package path",
     "Checked package export",
     "The corrected Jest configuration names aws-cdk-lib/testhelpers/jest-autoclean. A separate preview can still leave a CloudFormation collection unresolved. Neither check is a deployment."
+  ],
+  "ash-github-actions": [
+    2,
+    "Scan job failed",
+    "Upload job still runs",
+    "The scan job exits non-zero when it finds something. The upload job's condition keeps it alive so those findings reach code scanning. A cancelled run uploads nothing."
+  ],
+  "nix-on-windows": [
+    1,
+    "Linux Nix inside WSL2",
+    "nix.exe on Windows",
+    "Both lanes start on a Windows machine. Only the lower one runs a Windows program as the builder, and on master it builds input-addressed derivations only."
   ]
 } as const satisfies Record<MotionStory, readonly [chapter: number, left: string, right: string, note: string]>;

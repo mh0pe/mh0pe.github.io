@@ -16,14 +16,14 @@ test("a shared empty combination lands on the library and can widen without losi
   assert.equal(wider.hash, "#topic-security");
   reopened.click(reopened.widen);
   assert.equal(reopened.url.href, wider.href);
-  assert.equal(reopened.visibleCount(), 3);
+  assert.equal(reopened.visibleCount(), 4);
   assert.equal(reopened.groups.find(group => group.dataset.journalGroup === "security").heading.focusCalls, 1);
   reopened.back();
   assert.equal(reopened.url.href, shared.href);
   assert.equal(reopened.empty.hidden, false);
   reopened.forward();
   assert.equal(reopened.url.href, wider.href);
-  assert.equal(reopened.visibleCount(), 3);
+  assert.equal(reopened.visibleCount(), 4);
 });
 
 test("reselecting a topic does not cost an extra Back press", async () => {

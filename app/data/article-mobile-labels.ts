@@ -352,4 +352,32 @@ export const articleMobileLabels: Record<MotionStory, ChapterGuides> = {
       ],
     },
   ],
+  "ash-github-actions": [
+    { orientation: "Three jobs sit side by side, each with the permissions it holds.", parts: [
+      { label: "Scan", location: "Left card, outlined", meaning: "Runs ASH and the scanners with read access only." },
+      { label: "Report and SARIF upload", location: "Middle and right cards", meaning: "Hold the write permissions and run nothing from the scan." },
+    ] },
+    { orientation: "Three gate settings leave the branch's config file for the workflow's command line.", parts: [
+      { label: ".ash.yaml in the branch", location: "Dashed box, lower left", meaning: "A pull request can edit this file." },
+      { label: "Workflow command line", location: "Solid box, lower right", meaning: "Findings, missing scanners and stale databases are decided here." },
+    ] },
+    { orientation: "The scan has failed, and its report still travels to the upload job.", parts: [
+      { label: "exit 2: findings", location: "Inside the Scan card", meaning: "The scan job fails because it found something." },
+      { label: "Report tile", location: "Dashed line under the cards", meaning: "The SARIF upload runs after a failed scan." },
+    ] },
+  ],
+  "nix-on-windows": [
+    { orientation: "Two lanes start from Windows. Only the upper one is solid.", parts: [
+      { label: "WSL2", location: "Upper lane", meaning: "Linux Nix in a Linux VM, producing Linux binaries." },
+      { label: "Native", location: "Lower lane, faint", meaning: "Not part of the supported route." },
+    ] },
+    { orientation: "The lower lane becomes solid and a store path leaves the builder.", parts: [
+      { label: "nix.exe and cmd.exe", location: "Lower lane, middle tiles", meaning: "Nix starts a Windows program as the builder." },
+      { label: "Store path", location: "Lower lane, last tile", meaning: "The registered output of that build." },
+    ] },
+    { orientation: "Three dashed tiles under the lower lane name what is missing.", parts: [
+      { label: "fixed-output and builtin fetch", location: "First two dashed tiles", meaning: "Without them, sources cannot be fetched the usual way." },
+      { label: "sandbox", location: "Third dashed tile", meaning: "The builder is not isolated from the machine." },
+    ] },
+  ],
 };

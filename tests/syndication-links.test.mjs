@@ -5,13 +5,20 @@ import { tsImport } from "tsx/esm/api";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const { syndicatedCopies, syndicatedSlugs, syndicationPlatforms } =
+const { syndicatedCopies, syndicatedSlugs, syndicationPlatforms, unsyndicatedSlugs } =
   await tsImport(new URL("app/data/syndication.ts", root).href, import.meta.url);
 const { blogArticles } = await tsImport(new URL("app/data/blog.ts", root).href, import.meta.url);
 const allLive = Number.MAX_SAFE_INTEGER;
 
-test("every essay has a copy plan and every plan names an essay", () => {
-  assert.deepEqual([...syndicatedSlugs].sort(), blogArticles.map((article) => article.slug).sort());
+test("every essay has a copy plan or is listed as site-only, and every plan names an essay", () => {
+  assert.deepEqual([...syndicatedSlugs, ...unsyndicatedSlugs].sort(), blogArticles.map((article) => article.slug).sort());
+  for (const slug of unsyndicatedSlugs) assert.deepEqual(syndicatedCopies(slug), [], slug);
+});
+
+test("a site-only essay shows no copies row", async () => {
+  for (const slug of unsyndicatedSlugs) {
+    assert.ok(!(await read(`pages-dist/blog/${slug}/index.html`)).includes('class="article-syndication"'), slug);
+  }
 });
 
 test("scheduled copies link only from their 17:00 UTC release", () => {

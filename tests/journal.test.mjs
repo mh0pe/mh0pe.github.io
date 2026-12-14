@@ -13,8 +13,8 @@ const articleDates = JSON.parse(await read("app/data/article-dates.json"));
 const structured = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const flatSchema = (html) => structured(html).flatMap((record) => record["@graph"] ?? [record]);
 
-test("the journal has thirteen distinct, illustrated, source-backed essays", () => {
-  assert.equal(blogArticles.length, 13);
+test("the journal has fifteen distinct, illustrated, source-backed essays", () => {
+  assert.equal(blogArticles.length, 15);
   assert.equal(new Set(slugs).size, blogArticles.length);
   assert.deepEqual(slugs, blogArticles.map((article) => article.slug));
   for (const article of blogArticles) {
@@ -164,7 +164,7 @@ test("topic and focus filters preserve URL state, reset, and browser history", a
   assert.equal(page.visibleCount(), blogArticles.length);
   assert.match(page.status.textContent, new RegExp(`${blogArticles.length} essays`));
   page.click(page.topicLinks.find((link) => link.dataset.journalTopic === "security"));
-  assert.equal(page.visibleCount(), 3);
+  assert.equal(page.visibleCount(), 4);
   assert.equal(page.url.searchParams.get("topic"), "security");
   page.select.value = "MCP"; page.select.emit("change");
   assert.equal(page.visibleCount(), 0);

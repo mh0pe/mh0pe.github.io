@@ -30,6 +30,8 @@ Madison Hope Steiner, also known on GitHub as mh0pe and awsmadi, makes difficult
 
 - Read a zero-findings result in light of scan coverage and freshness: https://mh0pe.github.io/blog/zero-findings/
 - Balance parallel tests by duration without losing test coverage: https://mh0pe.github.io/blog/slowest-shard/
+- Run Automated Security Helper (ASH) in GitHub Actions with pinned commits and a gate a branch cannot edit: https://mh0pe.github.io/blog/ash-github-actions/
+- Run Nix on Windows through WSL2, and what the native Windows builder on Nix master can build: https://mh0pe.github.io/blog/nix-on-windows/
 - Make build compatibility claims precise across SDK versions and chip capabilities: https://mh0pe.github.io/blog/support-is-a-matrix/
 
 - Preserve project ownership in a shared security workflow: https://mh0pe.github.io/blog/workspace-security/

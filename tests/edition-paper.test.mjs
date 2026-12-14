@@ -34,12 +34,12 @@ function printedArt(parent, selector, slug, phase) {
 }
 
 test("the static edition covers the complete public essay catalog", () => {
-  assert.equal(routes.length, 13);
+  assert.equal(routes.length, 15);
   assert.deepEqual([...routes].sort(), blogArticles.map(article => article.slug).sort());
   assert.deepEqual(Object.keys(explainerHeroes).sort(), [...routes].sort());
 });
 
-test("each opening explains its own subject with distinct geometry, not thirteen colorways or relabelings", async () => {
+test("each opening explains its own subject with distinct geometry, not fifteen colorways or relabelings", async () => {
   const drawings = new Map();
   const captions = new Map();
   for (const slug of routes) {

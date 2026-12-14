@@ -192,12 +192,88 @@ function ProofBoundary() {
   </>;
 }
 
+function JobBox({ x, y, h, name, grants }: { x: number; y: number; h: number; name: string; grants: readonly string[] }) {
+  return <g>
+    <rect x={x} y={y} width="262" height={h} fill={paper} />
+    <rect x={x} y={y} width="262" height={h} fill={material} fillOpacity=".4" stroke={ink} strokeWidth="2" />
+    <Label x={x + 14} y={y + 36} size={27} strong>{name}</Label>
+    {grants.map((grant, i) => <Label key={grant} x={x + 14} y={y + 70 + i * 29} size={22}>{grant}</Label>)}
+  </g>;
+}
+
+function WorkflowJobs() {
+  const handoff = "M155 196v62h290v32m-10-12 10 12 10-12";
+  return <>
+    <g className="explainer-hero__before">
+      <JobBox x={24} y={46} h={150} name="Scan job" grants={["contents: read", "exit 2 on findings"]} />
+      <JobBox x={314} y={46} h={150} name="Reporting job" grants={["checks: write", "pull-requests: write"]} />
+    </g>
+    <g className="explainer-hero__change">
+      <path d={handoff} fill="none" stroke={ink} strokeWidth="6" strokeLinejoin="round" />
+      <path d={handoff} fill="none" stroke={accent} strokeWidth="2.5" pathLength={1} data-explainer-trace="" />
+    </g>
+    <g className="explainer-hero__after">
+      <JobBox x={314} y={290} h={150} name="SARIF upload job" grants={["security-events: write"]} />
+      <path d="M328 372h150" stroke={ink} strokeWidth="3.5" fill="none" data-explainer-result="" />
+      <Label x={24} y={330} size={23}>Runs when the scan</Label>
+      <Label x={24} y={359} size={23}>fails, skipped only</Label>
+      <Label x={24} y={388} size={23}>when it is cancelled.</Label>
+      <Label x={24} y={472} size={25}>The report reaches code scanning either way.</Label>
+    </g>
+    <g data-explainer-actor="report-artifact" fill="none" strokeLinejoin="round">
+      <path d="M516 378h20l12 12v42h-32Zm6 26h20m-20 12h20" stroke={ink} strokeWidth="4.5" />
+      <path d="M516 378h20l12 12v42h-32Zm6 26h20m-20 12h20" stroke={accent} strokeWidth="2.5" />
+    </g>
+  </>;
+}
+
+const wslRoute = ["Windows", "WSL2", "Linux Nix", "Linux binary"], nativeRoute = ["Windows", "nix.exe", "cmd.exe", "store path"];
+function Route({ steps, top, heading, output = false }: { steps: readonly string[]; top: number; heading: string; output?: boolean }) {
+  return <g transform={`translate(0 ${top})`}>
+    <Label x={24} y={0} size={30} strong>{heading}</Label>
+    {steps.map((step, i) => {
+      const x = 24 + i * 140, last = output && i === steps.length - 1;
+      return <g key={step} data-explainer-step={step}>
+        <rect x={x} y={20} width="132" height="52" fill={paper} />
+        <rect x={x} y={20} width="132" height="52" fill={last ? accent : material} fillOpacity={last ? ".43" : ".55"} stroke={ink} strokeWidth="2" />
+        <Label x={x + 66} y={54} size={20} center strong>{step}</Label>
+      </g>;
+    })}
+  </g>;
+}
+
+function TwoRoutes() {
+  const turn = "M300 142v58m-10-12 10 12 10-12";
+  return <>
+    <g className="explainer-hero__before"><Route steps={wslRoute} top={49} heading="Through WSL2, supported" /></g>
+    <g className="explainer-hero__change">
+      <path d={turn} fill="none" stroke={ink} strokeWidth="6" strokeLinejoin="round" />
+      <path d={turn} fill="none" stroke={accent} strokeWidth="2.5" pathLength={1} data-explainer-trace="" />
+    </g>
+    <g className="explainer-hero__after">
+      <Route steps={nativeRoute} top={246} heading="Native, on master" output />
+      <path d="M492 330h36" stroke={ink} strokeWidth="3.5" fill="none" data-explainer-result="" />
+      {["no sandbox", "no fixed-output", "no builtin fetch"].map((gap, i) => <g key={gap}>
+        <rect x={24 + i * 187} y={360} width="178" height="44" fill="none" stroke={ink} strokeWidth="2" strokeDasharray="5 5" />
+        <Label x={113 + i * 187} y={390} size={20} center>{gap}</Label>
+      </g>)}
+      <Label x={24} y={472} size={25}>It builds on Windows. Nixpkgs needs the rest.</Label>
+    </g>
+    <g data-explainer-actor="store-output" fill="none">
+      <path d="M455 262h-13v60h13m106-60h13v60h-13" stroke={ink} strokeWidth="4.5" />
+      <path d="M455 262h-13v60h13m106-60h13v60h-13" stroke={accent} strokeWidth="2.5" />
+    </g>
+  </>;
+}
+
 export function ExplainerEvidenceDrawing({ story }: { story: MotionStory }) {
   switch (story) {
     case "zero-findings": return <ScanReceipts />;
     case "slowest-shard": return <WorkerLanes />;
     case "support-is-a-matrix": return <CompatibilityMatrix />;
     case "where-the-proof-stops": return <ProofBoundary />;
+    case "ash-github-actions": return <WorkflowJobs />;
+    case "nix-on-windows": return <TwoRoutes />;
     default: return null;
   }
 }

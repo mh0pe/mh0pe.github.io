@@ -65,3 +65,88 @@ export function CompatibilityWorld({ p, frame }: LabProps) {
     <text x="100" y="683" fontSize="35">Build coverage does not certify a board.</text>
   </g>;
 }
+
+type JobProps = { p: typeof motionStories["ash-github-actions"]; frame: number };
+const jobs = [
+  { name: "Scan", grant: "contents: read", x: 102 },
+  { name: "Report", grant: "two write grants", x: 475 },
+  { name: "SARIF upload", grant: "security-events", x: 848 },
+] as const;
+const gates = ["findings", "scanners", "database"] as const;
+
+export function WorkflowWorld({ p, frame }: JobProps) {
+  const stage = chapterAt(frame, "ash-github-actions");
+  const settle = between(frame, poses[stage], ends[stage]);
+  const carry = stage === 2 ? between(frame, 650, 820) : 0;
+  return <g fill={p.ink} fontFamily="Instrument Sans, Arial, sans-serif" fontWeight="650">
+    <text x="102" y="145" fontSize="48" data-mobile-label="">{["Scanners stay read-only", "Hold the gate", "Upload after a failure"][stage]}</text>
+    {jobs.map((job, i) => <g key={job.name} data-workflow-job={i} transform={`translate(${job.x} ${222 + 9 * (1 - between(frame, i * 12, 70))})`}>
+      <rect width="330" height="190" rx="14" fill={i === 0 ? p.material : p.paper} stroke={p.ink}
+        strokeOpacity={i === 0 ? ".7" : ".3"} strokeWidth={i === 0 && stage === 0 ? 1 + settle * 3 : 1} />
+      <text x="22" y="52" fontSize="34">{job.name}</text>
+      <text x="22" y="98" fontSize="26" fontWeight="500">{job.grant}</text>
+      {stage === 2 && i === 0 ? <text x="22" y="160" fontSize="26">exit 2: findings</text> : null}
+    </g>)}
+    {stage === 1 ? <g>
+      <rect x="102" y="452" width="430" height="150" rx="14" fill="none" stroke={p.ink} strokeOpacity=".3" strokeDasharray="8 9" />
+      <text x="124" y="492" fontSize="26" fontWeight="500">.ash.yaml in the branch</text>
+      <rect x="610" y="452" width="568" height="150" rx="14" fill={p.paper} stroke={p.ink} strokeOpacity=".3" />
+      <text x="632" y="492" fontSize="26" fontWeight="500">workflow command line</text>
+      {gates.map((gate, i) => {
+        const place = between(frame, 300 + i * 10, 428);
+        return <g key={gate} data-workflow-gate={i} transform={`translate(${124 + i * 132 + (508 + i * 50) * place} ${516 - 4 * (1 - between(frame, 430, 600))})`}>
+          <rect width={i === 0 ? 120 : 172} height="58" rx="9" fill={p.accent} stroke={p.ink} strokeWidth={1 + settle * 2} />
+          <text x={i === 0 ? 60 : 86} y="38" fontSize="24" textAnchor="middle">{gate}</text>
+        </g>;
+      })}
+    </g> : null}
+    {stage === 2 ? <g>
+      <path d="M267 412v88h746v-88" fill="none" stroke={p.ink} strokeOpacity=".28" strokeWidth="2" />
+      <path d="M267 412v88h746v-88" fill="none" stroke={p.ink} strokeWidth="3" strokeDasharray="8 9" pathLength="1"
+        opacity={.35 + .65 * carry} />
+      <g data-workflow-report="" transform={`translate(${245 + 746 * carry} 468)`}>
+        <path d="M0 0h30l14 14v50H0Z" fill={p.accent} stroke={p.ink} strokeWidth={1 + settle * 3} />
+        <path d="M9 30h26M9 44h26" stroke={p.ink} strokeWidth="2" fill="none" />
+      </g>
+    </g> : null}
+    <text x="103" y="687" fontSize="36">{["The job that runs the scanners cannot write.", "A branch can edit its config, not these three.", "The report still reaches code scanning."][stage]}</text>
+  </g>;
+}
+
+type RouteProps = { p: typeof motionStories["nix-on-windows"]; frame: number };
+const routes = [
+  { name: "WSL2", steps: ["Windows", "WSL2", "Linux Nix", "Linux binary"] },
+  { name: "Native", steps: ["Windows", "nix.exe", "cmd.exe", "store path"] },
+] as const;
+const absent = ["fixed-output", "builtin fetch", "sandbox"] as const;
+
+export function NixWindowsWorld({ p, frame }: RouteProps) {
+  const stage = chapterAt(frame, "nix-on-windows");
+  const settle = between(frame, poses[stage], ends[stage]);
+  const emerge = stage ? between(frame, 300, 428) : 0;
+  return <g fill={p.ink} fontFamily="Instrument Sans, Arial, sans-serif" fontWeight="650">
+    <text x="102" y="145" fontSize="48" data-mobile-label="">{["WSL2 runs Linux Nix", "A builder starts on Windows", "What it won't build yet"][stage]}</text>
+    {routes.map((route, r) => {
+      const y = 210 + r * 150, live = r === 0 || stage > 0;
+      return <g key={route.name} data-nix-route={r} opacity={live ? 1 : .32}>
+        <text x="103" y={y + 62} fontSize="31">{route.name}</text>
+        <rect x="235" y={y} width="932" height="104" rx="14" fill={p.paper} stroke={p.ink} strokeOpacity=".22" />
+        {route.steps.map((step, i) => {
+          const last = r === 1 && i === 3;
+          const x = 252 + i * 228 - (last ? 228 * (1 - emerge) : 0);
+          return <g key={step} data-nix-step={i} transform={`translate(${x} ${y + 20 + 9 * (1 - between(frame, i * 8, 70))})`}>
+            <rect width="212" height="64" rx="9" fill={last ? p.accent : p.material} stroke={p.ink}
+              strokeWidth={(last && stage === 1) || (r === 0 && i === 2 && stage === 0) ? 1 + settle * 3 : 1} />
+            <text x="106" y="42" fontSize="27" textAnchor="middle">{step}</text>
+          </g>;
+        })}
+      </g>;
+    })}
+    {stage === 2 ? absent.map((gap, i) => <g key={gap} data-nix-gap={i} opacity={between(frame, 650 + i * 12, 820)}
+      transform={`translate(${252 + i * 228} ${520 - 6 * (1 - between(frame, 650 + i * 12, 820))})`}>
+      <rect width="212" height="64" rx="9" fill="none" stroke={p.ink} strokeWidth={1 + settle} strokeDasharray="8 9" />
+      <text x="106" y="42" fontSize="27" textAnchor="middle" fontWeight="500">{gap}</text>
+    </g>) : null}
+    <text x="103" y="687" fontSize="36">{["The supported route today.", "On master since August 2026.", "Listed in the builder's own source."][stage]}</text>
+  </g>;
+}

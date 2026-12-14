@@ -19,6 +19,7 @@ export const editionRuns = {
   "security-feedback-where-you-work":229, "handoffs-that-carry-the-work":214,
   "integrity-bound-yarn-pnp-for-bazel":139, "typed-svg-dom":167, "aws-labs-mcp":202,
   "cloud-runtime":139, "zero-findings":190, "slowest-shard":126, "support-is-a-matrix":139, "where-the-proof-stops":167,
+  "ash-github-actions":229, "nix-on-windows":167,
 } as const;
 function mix(a: Hex,b: Hex,weight: number): Hex {
   const c = (i:number) => Math.round(parseInt(a.slice(i,i+2),16)*weight + parseInt(b.slice(i,i+2),16)*(1-weight)).toString(16).padStart(2,"0");

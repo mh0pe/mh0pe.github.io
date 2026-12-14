@@ -1,11 +1,11 @@
 {
   "kind": "Rendered static sharing graphics, not webpage screenshots",
   "renderer": "Remotion 4.0.520",
-  "sourceHash": "f68245ba3f48d970a4fb881cdcacc80d76c043b52d744024cb4d2e7ea991740c",
+  "sourceHash": "d7348fa8c1dac6469c6aaee638d0d232ae2cbbdc1435569c23d40729f173db1d",
   "inputs": [
     {
       "file": "app/data/social-pages.json",
-      "sha256": "445019570891c3c42e7f6a986250f24fef7c817d2de469cd13fa881952ec080e"
+      "sha256": "65a2f4a3d672cc69607d57c4f627e5aa1c2834c3f9046ab34fe8c8d05354fd90"
     },
     {
       "file": "app/data/social.ts",
@@ -13,19 +13,23 @@
     },
     {
       "file": "app/data/blog.ts",
-      "sha256": "5b403edd433e5c00a4c7af9e6eec99e86666318fcf054a5a2da83a13250ea855"
+      "sha256": "84bc7c91c389b3195cfd2e6212ad4939723d25d918bd8ec14aa8cc9ebef85ac4"
     },
     {
       "file": "app/data/zero-findings.ts",
-      "sha256": "293c469884c9bc0ad05f38429f17c08dd5f74eaa0523eb0900f566b76f872b55"
+      "sha256": "42da6e2664313b4ab15352c24ee40a910fe74abe9f732b1d93d3b0440ce6714c"
     },
     {
       "file": "app/data/new-engineering-essays.ts",
-      "sha256": "df5ef2aaed4ae891d347477f2bc178763cc4bc20ffd9f580cea41d9406dbcc56"
+      "sha256": "f2c6520745f1623a720525a86b60e4e0ed99bd41b5cc65bb40137f4b25a9253f"
+    },
+    {
+      "file": "app/data/search-essays.ts",
+      "sha256": "f64fdba201e335f4815720ae62404dabc58f4c385de833fec17bae78ca5e560e"
     },
     {
       "file": "app/data/article-motion.ts",
-      "sha256": "a513d0209314975d49a8eda6df9f622bc045304c5214c8eb800b25d342e92d86"
+      "sha256": "bb07f16db8a94db28212327f4f77b5c592c2feb65df2467c2f31979bd00538c5"
     },
     {
       "file": "app/data/credentials.ts",
@@ -49,15 +53,15 @@
     },
     {
       "file": "app/components/blog/motion/StoryScene.tsx",
-      "sha256": "d79d0f9dc61f1826bd49ac3a3dfccb6ff2ed6c615639732d384053e685235525"
+      "sha256": "7b39eaf976b1588618310f1b7b89aa9154055b435c0278567dbb46b993b7c76c"
     },
     {
       "file": "app/components/blog/motion/story-timing.ts",
-      "sha256": "2f2e473271486c4e75a54c7f76f567d178142191f21457b962f9194af00847ec"
+      "sha256": "a57c71175967460b74752a48a3749aaa36360bcb4cb1c050fc100dd1a6c57db4"
     },
     {
       "file": "app/data/turbolean-essay.ts",
-      "sha256": "69e70ec5d7102ae588ef103965dc2b8dd395bbb76e0f392bc325c3b891b34b03"
+      "sha256": "7d7446244defa572cd57e5c81730d459166d15ae6197f96cae7336d890c57dc2"
     },
     {
       "file": "app/data/turbolean-evidence.ts",
@@ -81,7 +85,7 @@
     },
     {
       "file": "app/components/blog/motion/EngineeringWorlds.tsx",
-      "sha256": "fc3cf599882a29b8e4d4578958e231e3460321133619edb03a7eb6926eff57f8"
+      "sha256": "e974c34129277be348aec1baa55523157b2829f82b29373a4b92831915c6fbd4"
     },
     {
       "file": "app/components/v3/LivingArchitecture.tsx",
@@ -97,7 +101,7 @@
     },
     {
       "file": "tools/render-social-cards.mjs",
-      "sha256": "9cf4c6d2ed15cf689150ae13b18445685d9feaa66b057e141f10ec69cab724bd"
+      "sha256": "2c93a0ee6b1105db6c1936e043daf03b6d05a1b010a0e2c7fd90b1711b8f7ff7"
     },
     {
       "file": "package-lock.json",
@@ -241,7 +245,7 @@
       "width": 1200,
       "height": 630,
       "bytes": 51400,
-      "sha256": "5b915d803a754c0ad251499b96bfcdd523e6eefc3d3365b31a57c8220814435f"
+      "sha256": "ca5263c6fa193e0b5a1d7328c7cb302d01c588b5522f9a2640beaa81df993889"
     },
     {
       "path": "/blog/handoffs-that-carry-the-work/",
@@ -273,8 +277,8 @@
       "alt": "A live value. An attached attribute. Layers illustrate SVG document-model behavior, not a browser rendering benchmark.",
       "width": 1200,
       "height": 630,
-      "bytes": 63044,
-      "sha256": "8c49b081e6a07b90cbda85805b3e7978b070bd98d8af3114ea8c9819fd208c68"
+      "bytes": 63039,
+      "sha256": "abb56617737a021e7a3ea84f7f0385f917470ed0bd7d097845c52d593ed42b08"
     },
     {
       "path": "/blog/aws-labs-mcp/",
@@ -440,6 +444,28 @@
       "height": 630,
       "bytes": 40224,
       "sha256": "20b2c88c8eb33bea6d383e8ea73088c85435e1ee8048b0ad340efad9d447338c"
+    },
+    {
+      "path": "/blog/ash-github-actions/",
+      "file": "ash-github-actions.jpg",
+      "art": "ash-github-actions",
+      "title": "Running ASH in GitHub Actions | Madison Hope Steiner",
+      "alt": "Three workflow jobs sit side by side. The scan job holds read access, and the reporting and upload jobs hold the write permissions.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 50089,
+      "sha256": "8fc20d66699c30d09dde2f43aa61a5dab6f8b1f12e3026d603b74ce0c7da505f"
+    },
+    {
+      "path": "/blog/nix-on-windows/",
+      "file": "nix-on-windows.jpg",
+      "art": "nix-on-windows",
+      "title": "Nix on Windows: WSL2 and the native builder | Madison Hope Steiner",
+      "alt": "Two lanes start from Windows. The upper lane runs Linux Nix through WSL2, and the lower lane is faint.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53920,
+      "sha256": "d571fe902122af08df2dfaab77c4a756d006010a756e64154ee42cb85db5243e"
     }
   ],
   "aliases": [
